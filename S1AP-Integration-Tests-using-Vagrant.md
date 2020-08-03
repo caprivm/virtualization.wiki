@@ -17,9 +17,9 @@ vagrant ssh magma_test
 
 Now, in Vagrant _magma-test_ machine run the next commands:
 ``` bash
-vagrant@magma_test$ cd ~/magma/lte/gateway/python && make
+vagrant@magma_test:~$ cd ~/magma/lte/gateway/python && make
 # Wait for make the tests in pyhton folder.
-vagrant@magma_test$ cd ~/magma/lte/gateway/python/integ_tests && make
+vagrant@magma_test:~$ cd ~/magma/lte/gateway/python/integ_tests && make
 # Wait for make the tests in integ_tests folder.
 ```
 

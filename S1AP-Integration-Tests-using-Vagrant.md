@@ -40,14 +40,14 @@ trfgen-server
 ```
 
 ## Running S1AP tests
-In `_magma-test_' machine, go to the folder `~/magma/lte/gateway/python/integ_tests` and run wither individual tests or the full suite of tests:
+In `_magma-test_` machine, go to the folder `~/magma/lte/gateway/python/integ_tests` and run wither individual tests or the full suite of tests:
 * **Individual test(s):** `make integ_test TEST=<_test(s)_to_run_>`
 * **All tests:** `make integ_tests`
 
 **Note:** The traffic tests will fail as traffic server (_magma-trfserver_ virtual machine) is not running in this setup. Look at the section below on running traffic tests.
 
 ## Running uplink/downlink traffic tests
-Is recommended disable the TCP checksumming in all virtual machines. Before, this task was realized in _magma-trfserver_ machine. Then, do the same procedure in _magma-dev_ and _magma-test_ machines:
+Is recommended disable the TCP checksumming in all virtual machines. Before, this task was performed on the _magma-trfserver_ machine. Then, do the same procedure in _magma-dev_ and _magma-test_ machines:
 ``` bash
 # Disable TCP checksumming for magma-dev. In host, execute the next command
 cd ~/magma/lte/gateway

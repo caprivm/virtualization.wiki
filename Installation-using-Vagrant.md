@@ -6,9 +6,9 @@ These are prerequesites to setting up a quick start AGW deployment. This install
 * CentOS 7 and 8.
 
 In any case, the basic system requirements for the AGW production hardware are:
-* AMD64 dual-core processor around 2GHz clock speed or faster
-* 2 vCPU
-* 4 GB RAM
+* AMD64 dual-core processor around 2GHz clock speed or faster.
+* 2 vCPU.
+* 4 GB RAM.
 * 15GB - 20GB SSD or HDD storage (minimum).
 
 ## Install Python

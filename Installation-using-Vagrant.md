@@ -1,3 +1,5 @@
+This page show how to install the AGW using Vagrant and Virtualbox. Summary, the AGW is deployed in a single VM into the host. Consider that the network interfaces configuration is designed for communicate internally the host with the orchestrator and S1ap testing virtual machines.
+
 # Prerequisites
 
 These are prerequesites to setting up a quick start AGW deployment. This installation was testing in the next OS:

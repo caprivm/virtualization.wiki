@@ -2,9 +2,11 @@ Actually, Facebook Magma provides some tests for the S1AP interface running a pr
 
 **Note:** These tests assumes that you follow the [AGW installation using Vagrant](https://github.com/caprivm/EVERIS_MAGMA/wiki/Installation-using-Vagrant) before try to test the procedures.
 
-# Provisioning _magma_test_ and _magma_trfserver_ testing virtual machines
+# Provisioning _magma_test_ and _magma_trfserver_ virtual machines
+Both virtual machines are dedicated for testing the magma-dev (AGW) machine.
 
-In the same host that you install the AGW using Vagrant, run the netx commands:
+## Provisioning _magma_test_
+In the same host that you install the AGW using Vagrant, run the next commands:
 ``` bash
 cd && sudo apt-get update
 cd ~/magma/lte/gateway
@@ -13,10 +15,28 @@ vagrant up magma_test
 vagrant ssh magma_test
 ```
 
-Now, in Vagrant magma_test run the next commands:
+Now, in Vagrant _magma_test_ machine run the next commands:
 ``` bash
 vagrant@magma_test$ cd ~/magma/lte/gateway/python && make
 # Wait for make the tests in pyhton folder.
 vagrant@magma_test$ cd ~/magma/lte/gateway/python/integ_tests && make
 # Wait for make the tests in integ_tests folder.
+```
 
+## Provisioning _magma_trfserver_
+In the same host that you install the AGW using Vagrant, run the next commands:
+``` bash
+cd && sudo apt-get update
+cd ~/magma/lte/gateway
+vagrant up magma_trfserver
+# Wait 5 to 10 minutes for provisioning.
+vagrant ssh magma_trfserver
+```
+
+Now, in Vagrant _magma_trfserver_ machine run the next commands for start the server that generate uplink/downlink traffic:
+``` bash
+cd && disable-tcp-checksumming
+trfgen-server
+```
+
+## Running S1AP tests

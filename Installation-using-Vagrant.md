@@ -95,6 +95,6 @@ vagrant@magma-dev$ make run
 Last, get the Hardware-UUID and Challenge-Key for register AGW in Orchestrator.
 ``` bash
 # Get keys for register AGW.
-cd && magitvate
+cd && magtivate
 show_gateway_info.py
 ```

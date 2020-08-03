@@ -59,3 +59,34 @@ echo "deb [arch=amd64] http://download.virtualbox.org/virtualbox/debian $(lsb_re
 sudo apt-get update
 sudo apt-get install virtualbox-6.1
 ```
+
+## Clone and install Magma AGW
+In this case, the last stable version of Magma is 1.1. For this reason, is recommended to checkout this branch.
+``` bash
+# ============
+# Clone Magma
+# ============
+cd && sudo apt-get update
+git clone https://github.com/facebookincubator/magma.git
+cd ~/magma && git checkout v1.1
+```
+
+Next, the AGW is provisioned. Execute the next commands as sudo user.
+```
+sudo -i
+cd /home/$USER/magma/lte/gateway
+vagrant up magma
+# Wait between 5 to 10 minutes for provision the AGW.
+vagrant ssh magma
+```
+
+In this part, you must be in the AGW VM installed using Vagrant and Virtualbox. For finish the installation process, in magma-dev machine execute the next commands:
+``` bash
+vagrant@magma-dev$ cd ~/magma/lte/gateway
+vagrant@magma-dev$ make run
+# Wait between 1 to 2 hours for compile all AGW.
+```
+
+Last, get the Hardware-UUID and Challenge-Key for register AGW in Orchestrator.
+cd && magitvate
+show_gateway_info.py

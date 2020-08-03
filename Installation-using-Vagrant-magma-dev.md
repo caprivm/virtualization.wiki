@@ -72,9 +72,9 @@ cd ~/magma && git checkout v1.1
 ```
 
 Next, the AGW is provisioned. Execute the next commands as sudo user.
-```
+``` bash
 sudo -i
-cd /home/$USER/magma/lte/gateway
+cd /home/$USER/magma/lte/gateway # Go to the user folder where cloned Magma.
 vagrant up magma
 # Wait between 5 to 10 minutes for provision the AGW.
 vagrant ssh magma
@@ -88,5 +88,7 @@ vagrant@magma-dev$ make run
 ```
 
 Last, get the Hardware-UUID and Challenge-Key for register AGW in Orchestrator.
+``` bash
 cd && magitvate
 show_gateway_info.py
+```

@@ -64,3 +64,11 @@ vagrant ssh magma_test
 vagrant@magma-test:~$ disable-tcp-checksumming
 vagrant@magma-test:~$ exit
 ```
+
+With the TCP checksumming disable in all machines, you can execute the `integ_tests` in _magma-test_ machine. For this, run the next commands:
+``` bash
+# In host
+cd ~/magma/lte/gateway
+vagrant ssh magma_test
+# Guarantee that all machines are up and the _magma-trfserver_ machine is running the trfgen-server
+vagrant@magma-test:~$ cd ~/magma/lte/gateway/python/integ_tests && make

@@ -9,7 +9,7 @@ In any case, the basic system requirements for the AGW production hardware are:
 * AMD64 dual-core processor around 2GHz clock speed or faster
 * 2 vCPU
 * 4 GB RAM
-* 15GB-20GB SSD storage (minumum).
+* 15GB-20GB SSD storage (minimum).
 
 ## Install Python
 ``` bash

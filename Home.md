@@ -3,6 +3,6 @@
 The purpose of this Wiki is to include all the important information about the installation and deploy of Facebook Magma. Here, you will find all the documentation generated through differente installation and deply tests of the tool.
 
 ##### Table of Contents
-1. **[Introduction to Facebook Magma](vEPC-Installation---Facebook-Magma)**
+1. **[Introduction to Facebook Magma](https://github.com/caprivm/EVERIS_MAGMA/wiki/Introduction-to-Facebook-Magma)**
 
-   1.1. **[Install Using Vagrant and Virtualbox](Installation-using-Vagrant)**
+   1.1. [Installation using Vagrant](https://github.com/caprivm/EVERIS_MAGMA/wiki/Installation-using-Vagrant)

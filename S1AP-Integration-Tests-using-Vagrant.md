@@ -1,4 +1,4 @@
-Actually, Facebook Magma provides some tests for the S1AP interface running a procedure based on 3 virtual machines. The tests are based on S1AP procedures and uplink/downlink traffic through AGW.
+Actually, Facebook Magma provides some tests for the S1AP interface running scripts that used 3 virtual machines. The tests are based on S1AP procedures and uplink/downlink traffic through AGW.
 
 **Note:** These tests assumes that you follow the [AGW installation using Vagrant](https://github.com/caprivm/EVERIS_MAGMA/wiki/Installation-using-Vagrant) before try to test the procedures.
 

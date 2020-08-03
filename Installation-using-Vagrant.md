@@ -66,13 +66,15 @@ In this case, the last stable version of Magma is 1.1. For this reason, is recom
 # ============
 # Clone Magma
 # ============
+# Clone repository.
 cd && sudo apt-get update
 git clone https://github.com/facebookincubator/magma.git
 cd ~/magma && git checkout v1.1
 ```
 
-Next, the AGW is provisioned. Execute the next commands as sudo user.
+Next, the AGW must to be provisioned. Execute the next commands as `sudo` user.
 ``` bash
+# Provisioning the AGW.
 sudo -i
 cd /home/$USER/magma/lte/gateway # Go to the user folder where cloned Magma.
 vagrant up magma
@@ -82,6 +84,7 @@ vagrant ssh magma
 
 In this part, you must be in the AGW VM installed using Vagrant and Virtualbox. For finish the installation process, in magma-dev machine execute the next commands:
 ``` bash
+# Compile AGW.
 vagrant@magma-dev$ cd ~/magma/lte/gateway
 vagrant@magma-dev$ make run
 # Wait between 1 to 2 hours for compile all AGW.
@@ -89,6 +92,7 @@ vagrant@magma-dev$ make run
 
 Last, get the Hardware-UUID and Challenge-Key for register AGW in Orchestrator.
 ``` bash
+# Get keys for register AGW.
 cd && magitvate
 show_gateway_info.py
 ```

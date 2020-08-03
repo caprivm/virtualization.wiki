@@ -6,3 +6,5 @@ The purpose of this Wiki is to include all the important information about the i
 1. **[Introduction to Facebook Magma](https://github.com/caprivm/EVERIS_MAGMA/wiki/Introduction-to-Facebook-Magma)**
 
    1.1. [Installation using Vagrant](https://github.com/caprivm/EVERIS_MAGMA/wiki/Installation-using-Vagrant)
+
+      1.1.1. [S1AP Integration Tests using Vagrant](https://github.com/caprivm/EVERIS_MAGMA/wiki/S1AP-Integration-Tests-using-Vagrant)

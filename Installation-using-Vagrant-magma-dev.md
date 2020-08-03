@@ -17,18 +17,18 @@ In any case, the basic system requirements for the AGW production hardware are:
 # Install Python 3.7.3
 # ====================
 # Use pyenv for the installation.
-$ sudo apt-get install git-all
-$ cd && git clone https://github.com/pyenv/pyenv.git ~/.pyenv
-$ echo 'export PYENV_ROOT="$HOME/.pyenv"' >> ~/.bashrc
-$ echo 'export PATH="$PYENV_ROOT/bin:$PATH"' >> ~/.bashrc
-$ echo -e 'if command -v pyenv 1>/dev/null 2>&1; then\n  eval "$(pyenv init -)"\nfi' >> ~/.bashrc
-$ exec "$SHELL"
-$ sudo apt-get update
-$ sudo apt-get install --no-install-recommends make build-essential libssl-dev zlib1g-dev libbz2-dev libreadline-dev libsqlite3-dev wget curl llvm libncurses5-dev xz-utils tk-dev libxml2-dev libxmlsec1-dev libffi-dev liblzma-dev
+sudo apt-get install git-all
+cd && git clone https://github.com/pyenv/pyenv.git ~/.pyenv
+echo 'export PYENV_ROOT="$HOME/.pyenv"' >> ~/.bashrc
+echo 'export PATH="$PYENV_ROOT/bin:$PATH"' >> ~/.bashrc
+echo -e 'if command -v pyenv 1>/dev/null 2>&1; then\n  eval "$(pyenv init -)"\nfi' >> ~/.bashrc
+exec "$SHELL"
+sudo apt-get update
+sudo apt-get install --no-install-recommends make build-essential libssl-dev zlib1g-dev libbz2-dev libreadline-dev libsqlite3-dev wget curl llvm libncurses5-dev xz-utils tk-dev libxml2-dev libxmlsec1-dev libffi-dev liblzma-dev
 # Install python 3.7.3
-$ pyenv install 3.7.3
-$ pyenv global 3.7.3
-$ pip3 install ansible fabric3 jsonpickle requests PyYAML
+pyenv install 3.7.3
+pyenv global 3.7.3
+pip3 install ansible fabric3 jsonpickle requests PyYAML
 ```
 
 ## Install Vagrant
@@ -36,10 +36,10 @@ $ pip3 install ansible fabric3 jsonpickle requests PyYAML
 # ================
 # Install Vagrant
 # ================
-$ cd && wget https://releases.hashicorp.com/vagrant/2.2.9/vagrant_2.2.9_x86_64.deb
-$ sudo dpkg -i vagrant_2.2.9_x86_64.deb
-$ vagrant --version # Validate
-$ vagrant plugin install vagrant-vbguest
+cd && wget https://releases.hashicorp.com/vagrant/2.2.9/vagrant_2.2.9_x86_64.deb
+sudo dpkg -i vagrant_2.2.9_x86_64.deb
+vagrant --version # Validate
+vagrant plugin install vagrant-vbguest
 ```
 
 ## Install Virtualbox
@@ -48,14 +48,14 @@ $ vagrant plugin install vagrant-vbguest
 # Install Virtualbox
 # ==================
 # Add repository.
-$ wget -q https://www.virtualbox.org/download/oracle_vbox_2016.asc -O- | sudo apt-key add -
-$ wget -q https://www.virtualbox.org/download/oracle_vbox.asc -O- | sudo apt-key add -
+wget -q https://www.virtualbox.org/download/oracle_vbox_2016.asc -O- | sudo apt-key add -
+wget -q https://www.virtualbox.org/download/oracle_vbox.asc -O- | sudo apt-key add -
 ```
 
 In the next line conisder the OS that you use for the installation and change the key. In this case, Debian is used.
 ``` bash
 # Install virtualbox 6.1.
-$ echo "deb [arch=amd64] http://download.virtualbox.org/virtualbox/debian $(lsb_release -cs) contrib" | sudo tee -a /etc/apt/sources.list.d/virtualbox.list
-$ sudo apt-get update
-$ sudo apt-get install virtualbox-6.1
+echo "deb [arch=amd64] http://download.virtualbox.org/virtualbox/debian $(lsb_release -cs) contrib" | sudo tee -a /etc/apt/sources.list.d/virtualbox.list
+sudo apt-get update
+sudo apt-get install virtualbox-6.1
 ```

@@ -12,7 +12,7 @@ In any case, the basic system requirements for the AGW production hardware are:
 * 15GB-20GB SSD storage (minumum).
 
 ## Install Python Essentials
-
+``` bash
 sudo apt-get install git-all
 cd && git clone https://github.com/pyenv/pyenv.git ~/.pyenv
 echo 'export PYENV_ROOT="$HOME/.pyenv"' >> ~/.bashrc
@@ -24,6 +24,7 @@ sudo apt-get install --no-install-recommends make build-essential libssl-dev zli
 pyenv install 3.7.3
 pyenv global 3.7.3
 pip3 install ansible fabric3 jsonpickle requests PyYAML
+```
 
 ## Install Vagrant
 

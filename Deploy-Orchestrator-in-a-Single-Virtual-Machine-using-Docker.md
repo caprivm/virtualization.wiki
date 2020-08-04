@@ -79,4 +79,4 @@ After the `./run.sh -all` finish, you can execute the next command for validate 
 sudo docker ps -a
 ```
 In CLI appears a text similar to the next screenshot.
-![docker ps result](docs/images/dockerpsa.PNG)
+![docker ps -a result](https://github.com/caprivm/EVERIS_MAGMA/blob/master/docs/images/dockerpsa.PNG)

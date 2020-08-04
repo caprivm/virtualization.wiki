@@ -9,6 +9,6 @@ The purpose of this Wiki is to include all the important information about the i
 
    2.1. [Access Gateway Installation using Vagrant](https://github.com/caprivm/EVERIS_MAGMA/wiki/Installation-using-Vagrant)
 
-      2.1.1. [S1AP Integration Tests using Vagrant](https://github.com/caprivm/EVERIS_MAGMA/wiki/S1AP-Integration-Tests-using-Vagrant)
+   2.2. [S1AP Integration Tests using Vagrant](https://github.com/caprivm/EVERIS_MAGMA/wiki/S1AP-Integration-Tests-using-Vagrant)
 
 3. **[Deploy Orchestrator in a Single Machine using Docker](https://github.com/caprivm/EVERIS_MAGMA/wiki/Deploy-Orchestrator-in-a-Single-Virtual-Machine-using-Docker)**

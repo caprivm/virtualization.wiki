@@ -141,14 +141,10 @@ cd && nano third_validation.sh
 
 #!/bin/bash
 # Setting up env variable, user and project path
-MAGMA_USER="magma"
 AGW_INSTALL_CONFIG="/etc/systemd/system/multi-user.target.wants/agw_installation.service"
 AGW_SCRIPT_PATH="/root/agw_install.sh"
-DEPLOY_PATH="/home/$MAGMA_USER/magma/lte/gateway/deploy"
-SUCCESS_MESSAGE="ok"
-NEED_REBOOT=0
-WHOAMI=$(whoami)
-KVERS=$(uname -r)
+
+wget --no-cache -O $AGW_SCRIPT_PATH https://raw.githubusercontent.com/facebookincubator/magma/master/lte/gateway/deploy/agw_install.sh
 
 echo "[Unit]
 Description=AGW Installation
@@ -163,3 +159,45 @@ Group=root
 WantedBy=multi-user.target" > $AGW_INSTALL_CONFIG
 chmod 644 $AGW_INSTALL_CONFIG
 reboot
+```
+Execute the `.sh` file with `sh third_validation.sh`. Wait while machine restart and continue to the next section.
+
+### Install AGW
+``` bash
+# Open a blank file
+cd && nano fourth_validation.sh
+
+# Copy the next text into file
+
+#!/bin/bash
+# Setting up env variable, user and project path
+MAGMA_USER="magma"
+DEPLOY_PATH="/home/$MAGMA_USER/magma/lte/gateway/deploy"
+
+sudo apt-get update && sudo apt-get upgrade
+cd && git clone https://github.com/facebookincubator/magma.git /home/$MAGMA_USER/magma
+cd /home/$MAGMA_USER/magma
+git checkout v1.1
+
+echo "Generating localhost hostfile for Ansible"
+echo "[ovs_build]
+127.0.0.1 ansible_connection=local
+[ovs_deploy]
+127.0.0.1 ansible_connection=local" > $DEPLOY_PATH/agw_hosts
+```
+Execute the `.sh` file with `sh fourth_validation.sh`. Next, run the ansible-playbooks:
+``` bash
+# Build OVS for Magma
+echo "Triggering ovs_build playbook"
+su - $MAGMA_USER -c "ansible-playbook -e \"MAGMA_ROOT='/home/$MAGMA_USER/magma' OUTPUT_DIR='/tmp'\" -i $DEPLOY_PATH/agw_hosts $DEPLOY_PATH/ovs_build.yml"
+```
+After running this command, securely you have the next message in CLI:
+
+TODO: IMAGE
+
+For solve this problem execute `sudo apt-get update` and next, execute `sudo dpkg -i --force-overwrite <filename>` which `<filename>`refers to the name of `.deb` package that the `update` command report as an error (execute the command for each packet with error). With this, try again to build OVS, wait for build and the expected result is in the next figure:
+
+TODO: IMAGE for expected result.
+
+Next, deploy OVS + Magma:
+``` bash

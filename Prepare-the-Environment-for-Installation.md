@@ -132,4 +132,34 @@ cd && sh second_validation.sh
 reboot
 ```
 
-### 
+### Modify the AGW Install Config
+``` bash
+# Open a blank file
+cd && nano third_validation.sh
+
+# Copy the next text into file
+
+#!/bin/bash
+# Setting up env variable, user and project path
+MAGMA_USER="magma"
+AGW_INSTALL_CONFIG="/etc/systemd/system/multi-user.target.wants/agw_installation.service"
+AGW_SCRIPT_PATH="/root/agw_install.sh"
+DEPLOY_PATH="/home/$MAGMA_USER/magma/lte/gateway/deploy"
+SUCCESS_MESSAGE="ok"
+NEED_REBOOT=0
+WHOAMI=$(whoami)
+KVERS=$(uname -r)
+
+echo "[Unit]
+Description=AGW Installation
+After=network-online.target
+Wants=network-online.target
+[Service]
+Type=oneshot
+ExecStart=/bin/sh /root/agw_install.sh
+User=root
+Group=root
+[Install]
+WantedBy=multi-user.target" > $AGW_INSTALL_CONFIG
+chmod 644 $AGW_INSTALL_CONFIG
+reboot

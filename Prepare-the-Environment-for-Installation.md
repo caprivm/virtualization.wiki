@@ -222,17 +222,15 @@ su - $MAGMA_USER -c "ansible-playbook -e \"MAGMA_ROOT='/home/$MAGMA_USER/magma' 
 ```
 After running this with `sh fifth_validation.sh`, it's possible that you have the next message in CLI:
 
-TODO: Ansible_playbook_error
+![ansible_playbook_error](https://github.com/caprivm/EVERIS_MAGMA/blob/master/docs/images/ansible_playbook_error.PNG)
 
 For fix it, you must to edit the file `/home/magma/magma/lte/gateway/deploy/agw_hosts` deleting all spaces in the beginning of all lines. The expected result is show in the next figure.
 
-TODO: Ansible_playbook_solution
+![ansible_playbook_solution](https://github.com/caprivm/EVERIS_MAGMA/blob/master/docs/images/ansible_playbook_solution.PNG)
 
 Then, you can execute again the `fifth_validation.sh` file. **It is recommended to run the file twice** before performing any troubleshooting. After the twice execution, CLI shows the next expected result:
 
-TODO: OVS_Build_Result
-
-
+![ovs_build_result](https://github.com/caprivm/EVERIS_MAGMA/blob/master/docs/images/ovs_build_result.PNG)
 
 Next, deploy OVS + Magma:
 ``` bash
@@ -252,19 +250,19 @@ su - $MAGMA_USER -c "ansible-playbook -e \"PACKAGE_LOCATION='/tmp'\" -i $DEPLOY_
 
 Execute this file with `sh sixth_validation.sh`. When the `ansible-playbook` is in `ovs_deploy : Installing magma.` task, it's possible that the CLI shows the next error.
 
-TODO: installing_magma_error_task1
+![install_magma_task_error](https://github.com/caprivm/EVERIS_MAGMA/blob/master/docs/images/installing_magma_task1.PNG)
 
 If yes, for solve this problem execute `sudo apt-get upgrade && sudo apt --fix-broken install -y` and next, execute `sudo dpkg -i --force-overwrite <filename>` which `<filename>`refers to the name of `.deb` package that the `--fix-broken install` command report as an error (execute the command for each packet with error). For example, when run this commands, CLI shows the next broken packages:
 
-TODO: broken_packages
+![broken_packages_install_magma_ansible](https://github.com/caprivm/EVERIS_MAGMA/blob/master/docs/images/broken_packages.PNG)
 
 Then, for fix these packages run first `sudo dpkg -i --force-overwrite /var/cache/apt/archives/oai-nettle_2.5-1_amd64.deb`, next `sudo apt-get upgrade` (yes for all questions during upgrade) and finish `sudo dpkg -i --force-overwrite /var/cache/apt/archives/oai-gnutls_3.1.23-1_amd64.deb` that is the other package that was broken. Before run again the `ovs_deploy`, edit the file `/home/magma/magma/lte/gateway/deploy/roles/ovs_deploy/tasks/main.yml` adding a line in the task _Installing magma_ with `force: yes` in the `apt` options as shows the next figure:
 
-TODO: force_yes
+![force_yes_ansible](https://github.com/caprivm/EVERIS_MAGMA/blob/master/docs/images/force_yes.PNG)
 
 With this, try again to deploy OVS runnning `sh sixth_validation.sh`, wait for deploy and the expected result is in the next figure:
 
-TODO: ovs_deply_result.
+![ovs_deply_result](https://github.com/caprivm/EVERIS_MAGMA/blob/master/docs/images/ovs_deploy_result.PNG)
 
 ## Finish the installation process
 Finally, it's important delete innecesary files and restart all Magma services. For this, execute the next commands as `sudo` user:
@@ -278,4 +276,6 @@ After restart services, execute the next commands for show the health of Magma s
 sudo -i
 service magma@* status
 ```
-Enjoy!
+**Note:** Some errors in status may appear due to missing connection to the orchestrator. Some of them pints messages like `Streaming from the cloud failed!`
+
+For all the rest, enjoy!

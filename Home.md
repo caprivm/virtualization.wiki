@@ -5,7 +5,7 @@ The purpose of this Wiki is to include all the important information about the i
 ##### Table of Contents
 1. **[Introduction to Facebook Magma](https://github.com/caprivm/EVERIS_MAGMA/wiki/Introduction-to-Facebook-Magma)**
 
-2. **AGW Installation using Vagrant**
+2. **AGW with Vagrant**
 
    2.1. [Access Gateway Installation using Vagrant](https://github.com/caprivm/EVERIS_MAGMA/wiki/Installation-using-Vagrant)
 

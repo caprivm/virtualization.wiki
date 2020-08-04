@@ -40,7 +40,7 @@ sudo apt-get update
 sudo apt-get install docker-ce docker-ce-cli containerd.io
 ```
 
-## Clone and install Magma AGW
+## Clone and Install Magma AGW
 In this case, the last stable version of Magma is 1.1. For this reason, is recommended to checkout this branch.
 ``` bash
 # Clone Magma repository.
@@ -67,9 +67,10 @@ Next, build the orchestrator.
 ./run.sh -all
 ```
 
-## Validate Orchestrator Installation
+## Validate Orchestrator Deployment
 After the `./run.sh -all` finish, you can execute the next command for validate the state of the containers.
 ``` bash
 sudo docker ps -a
 ```
-In CLI appears a text similar to:
+In CLI appears a text similar to the next screenshot:
+![docker ps result](https://github.com/caprivm/EVERIS_MAGMA/blob/master/dockerpsa.PNG)

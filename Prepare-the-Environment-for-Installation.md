@@ -88,7 +88,7 @@ sed -i 's/GRUB_CMDLINE_LINUX=""/GRUB_CMDLINE_LINUX="net.ifnames=0 biosdevname=0"
 grub-mkconfig -o /boot/grub/grub.cfg
 
 # Validate the name in /etc/network/interfaces
-nano /etc/network/interfaces # Change the names for eth0 (first enpXs0) and eth1 (second enpXs0) appropriate.
+nano /etc/network/interfaces # Change the names (if exists) for eth0 (first enpXs0) and eth1 (second enpXs0) appropriate.
 reboot # Reboot the machine for apply changes.
 ```
 When the VM start again, ping through the eth0 interface to `www.google.com` for validate the internet connection.

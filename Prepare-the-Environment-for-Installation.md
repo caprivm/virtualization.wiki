@@ -22,18 +22,36 @@ First, you must to download the `.iso` image from [Debian mirror](http://cdimage
 12. Only tick `ssh` server and utilities (untick every other)
 13. Connect the SGi interface (primary network interface) to the internet and select this port during the installation process to get an IP using DHCP.
 
+## Install Prerequisites
+Execute the next commands as `root` user (for access: `sudo -i` in Debian). 
+``` bash
+# Use pyenv for the installation.
+sudo apt-get install -y git-all
+cd && git clone https://github.com/pyenv/pyenv.git ~/.pyenv
+echo 'export PYENV_ROOT="$HOME/.pyenv"' >> ~/.bashrc
+echo 'export PATH="$PYENV_ROOT/bin:$PATH"' >> ~/.bashrc
+echo -e 'if command -v pyenv 1>/dev/null 2>&1; then\n  eval "$(pyenv init -)"\nfi' >> ~/.bashrc
+exec "$SHELL"
+sudo apt-get update
+sudo apt-get install -y --no-install-recommends make build-essential libssl-dev zlib1g-dev libbz2-dev libreadline-dev libsqlite3-dev wget curl llvm libncurses5-dev xz-utils tk-dev libxml2-dev libxmlsec1-dev libffi-dev liblzma-dev
+# Install python 3.7.3
+pyenv install 3.7.3
+pyenv global 3.7.3
+pip3 install ansible fabric3 jsonpickle requests PyYAML
+```
+
 ## Deploy Magma on the Host
 Once into machine, run the next scripts for deploy Magma. Consider that all scripts are running with the `root` user (`sudo -i` in Debian).
 
 ### Initial checking procedures
-First, access with `root`user and install `sudo`for Debian.
+First, access with `root`user and install `sudo` for Debian.
 ``` bash
 sudo -i
 cd && apt install -y sudo
-sudo apt update && sudo apt upgrade
+sudo apt update && sudo apt -y upgrade && sudo apt install -y git-all
 ```
 
-Next, check if the scripts are running by root user, Debian is installed and `$MAGMA_USER`("magma") user is sudoers. Keep in mind that the next commands must be copy into a `.sh` file using some file editor (`nano`,`vi`, etc.). Then, execute the `.sh` file.
+Next, check if the scripts are running by `root` user, Debian is installed and `$MAGMA_USER`("magma") user is sudoers. Keep in mind that the next commands must be copy into a `.sh` file using some file editor (`nano`,`vi`, etc.). Then, execute the `.sh` file.
 ``` bash
 # Open a blank file
 cd && nano first_validation.sh
@@ -95,7 +113,7 @@ When the VM start again, ping through the eth0 interface to `www.google.com` for
 ``` bash
 ping -c 4 -W 1 -I eth0 google.com
 ```
-If the internet connection fail, you need to do a troubleshooting for fix the issue.
+If the internet connection fail, you need to perform a troubleshooting for fix the issue.
 
 ### Checking kernel version
 ``` bash
@@ -161,6 +179,7 @@ chmod 644 $AGW_INSTALL_CONFIG
 reboot
 ```
 Execute the `.sh` file with `sh third_validation.sh`. Wait while machine restart and continue to the next section.
+**Note:** It is important to ensure that the file `/etc/systemd/system/multi-user.target.wants/agw_installation.service` has no spaces in the beginning of any line.
 
 ### Install AGW
 ``` bash
@@ -174,7 +193,7 @@ cd && nano fourth_validation.sh
 MAGMA_USER="magma"
 DEPLOY_PATH="/home/$MAGMA_USER/magma/lte/gateway/deploy"
 
-sudo apt-get update && sudo apt-get upgrade
+sudo apt-get update && sudo apt-get -y upgrade
 cd && git clone https://github.com/facebookincubator/magma.git /home/$MAGMA_USER/magma
 cd /home/$MAGMA_USER/magma
 git checkout v1.1
@@ -185,19 +204,78 @@ echo "[ovs_build]
 [ovs_deploy]
 127.0.0.1 ansible_connection=local" > $DEPLOY_PATH/agw_hosts
 ```
+**Note:** It is important to ensure that the file `$DEPLOY_PATH/agw_hosts` has no spaces in the beginning of any line.
 Execute the `.sh` file with `sh fourth_validation.sh`. Next, run the ansible-playbooks:
 ``` bash
-# Build OVS for Magma
+# Open a blank file
+cd && nano fifth_validation.sh
+
+# Copy the next text into file
+
+#!/bin/bash
+# Setting up env variable, user and project path
+MAGMA_USER="magma"
+DEPLOY_PATH="/home/$MAGMA_USER/magma/lte/gateway/deploy"
+
 echo "Triggering ovs_build playbook"
 su - $MAGMA_USER -c "ansible-playbook -e \"MAGMA_ROOT='/home/$MAGMA_USER/magma' OUTPUT_DIR='/tmp'\" -i $DEPLOY_PATH/agw_hosts $DEPLOY_PATH/ovs_build.yml"
 ```
-After running this command, securely you have the next message in CLI:
+After running this with `sh fifth_validation.sh`, it's possible that you have the next message in CLI:
 
-TODO: IMAGE
+TODO: Ansible_playbook_error
 
-For solve this problem execute `sudo apt-get update` and next, execute `sudo dpkg -i --force-overwrite <filename>` which `<filename>`refers to the name of `.deb` package that the `update` command report as an error (execute the command for each packet with error). With this, try again to build OVS, wait for build and the expected result is in the next figure:
+For fix it, you must to edit the file `/home/magma/magma/lte/gateway/deploy/agw_hosts` deleting all spaces in the beginning of all lines. The expected result is show in the next figure.
 
-TODO: IMAGE for expected result.
+TODO: Ansible_playbook_solution
+
+Then, you can execute again the `fifth_validation.sh` file. **It is recommended to run the file twice** before performing any troubleshooting. After the twice execution, CLI shows the next expected result:
+
+TODO: OVS_Build_Result
+
+
 
 Next, deploy OVS + Magma:
 ``` bash
+# Open a blank file
+cd && nano sixth_validation.sh
+
+# Copy the next text into file
+
+#!/bin/bash
+# Setting up env variable, user and project path
+MAGMA_USER="magma"
+DEPLOY_PATH="/home/$MAGMA_USER/magma/lte/gateway/deploy"
+
+echo "Triggering ovs_deploy playbook"
+su - $MAGMA_USER -c "ansible-playbook -e \"PACKAGE_LOCATION='/tmp'\" -i $DEPLOY_PATH/agw_hosts $DEPLOY_PATH/ovs_deploy.yml"
+```
+
+Execute this file with `sh sixth_validation.sh`. When the `ansible-playbook` is in `ovs_deploy : Installing magma.` task, it's possible that the CLI shows the next error.
+
+TODO: installing_magma_error_task1
+
+If yes, for solve this problem execute `sudo apt-get upgrade && sudo apt --fix-broken install -y` and next, execute `sudo dpkg -i --force-overwrite <filename>` which `<filename>`refers to the name of `.deb` package that the `--fix-broken install` command report as an error (execute the command for each packet with error). For example, when run this commands, CLI shows the next broken packages:
+
+TODO: broken_packages
+
+Then, for fix these packages run first `sudo dpkg -i --force-overwrite /var/cache/apt/archives/oai-nettle_2.5-1_amd64.deb`, next `sudo apt-get upgrade` (yes for all questions during upgrade) and finish `sudo dpkg -i --force-overwrite /var/cache/apt/archives/oai-gnutls_3.1.23-1_amd64.deb` that is the other package that was broken. Before run again the `ovs_deploy`, edit the file `/home/magma/magma/lte/gateway/deploy/roles/ovs_deploy/tasks/main.yml` adding a line in the task _Installing magma_ with `force: yes` in the `apt` options as shows the next figure:
+
+TODO: force_yes
+
+With this, try again to deploy OVS runnning `sh sixth_validation.sh`, wait for deploy and the expected result is in the next figure:
+
+TODO: ovs_deply_result.
+
+## Finish the installation process
+Finally, it's important delete innecesary files and restart all Magma services. For this, execute the next commands as `sudo` user:
+``` bash
+rm -rf /etc/systemd/system/multi-user.target.wants/agw_installation.service
+systemctl daemon-reload
+service magma@* restart
+```
+After restart services, execute the next commands for show the health of Magma services:
+``` bash
+sudo -i
+service magma@* status
+```
+Enjoy!

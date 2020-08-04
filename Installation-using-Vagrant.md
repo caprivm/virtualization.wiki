@@ -19,7 +19,7 @@ In any case, the basic system requirements for the AGW production hardware are:
 # Install Python 3.7.3
 # ====================
 # Use pyenv for the installation.
-sudo apt-get install git-all
+sudo apt-get install -y git-all
 cd && git clone https://github.com/pyenv/pyenv.git ~/.pyenv
 echo 'export PYENV_ROOT="$HOME/.pyenv"' >> ~/.bashrc
 echo 'export PATH="$PYENV_ROOT/bin:$PATH"' >> ~/.bashrc

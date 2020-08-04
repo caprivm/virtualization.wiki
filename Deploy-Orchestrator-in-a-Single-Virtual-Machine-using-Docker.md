@@ -27,7 +27,7 @@ pip3 install ansible fabric3 jsonpickle requests PyYAML
 
 ## Install Docker
 
-In this section is important considerate that the OS used for deploy the _orc8r_ is **Ubuntu**. The reason is that the key for add repository consider this OS in the `add-apt-repository`command. Change this line according to your OS.
+In this section is important considerate that the OS used for deploy the _orc8r_ is **Ubuntu 20.04 LTS**. The reason is that the key for add repository consider this OS in the `add-apt-repository`command. Change this line according to your OS.
 ``` bash
 # Install Docker essentials.
 sudo apt-get remove docker docker-engine docker.io containerd runc

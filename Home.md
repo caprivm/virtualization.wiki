@@ -13,15 +13,7 @@ The purpose of this Wiki is to include all the important information about the i
 
    2.3. Tranfer `.pcap` file for analyze in local Wireshark.
 
-3. **AGW Installation without Vagrant**
-
-   3.1. Prepare the Environment for Installation.
-
-   3.2. Guarantee the Network Interfaces Nomenclature.
-
-   3.3. Deploy the AGW.
-
-   3.4. Verify the AGW Installation. 
+3. **[AGW Installation without Vagrant](https://github.com/caprivm/EVERIS_MAGMA/wiki/Installation-without-Vagrant)**
 
 4. **[Deploy Orchestrator in a Single Machine using Docker](https://github.com/caprivm/EVERIS_MAGMA/wiki/Deploy-Orchestrator-in-a-Single-Virtual-Machine-using-Docker)**
 

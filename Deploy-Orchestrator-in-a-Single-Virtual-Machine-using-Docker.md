@@ -1,5 +1,10 @@
 The orchestrator is a cloud service that provides a simple and consistent way to configure and monitor the network. The orchestrator (_orc8r_) can be hosted on a public/provate cloud or in a single machine using [Docker](https://www.docker.com/). With the _orc8r_ it's possible acquired metrics through the AGW for see the analytics and traffic flows of the LTE users.
 
+In any case, the basic hardware requirements for the orc8r depoly in a single virtual machine are:
+* 2 vCPU.
+* 4 GB RAM.
+* 50 GB SSD or HDD storage (minimum).
+
 # Install prerequesites
 
 This part is taken from the section with the same name in the page [installation using Vagrant](https://github.com/caprivm/EVERIS_MAGMA/wiki/Installation-using-Vagrant). The difference is in Docker installation. Build the _orc8r_ only needs python, essential packages and Docker at prerequisites.

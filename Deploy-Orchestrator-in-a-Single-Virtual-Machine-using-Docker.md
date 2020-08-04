@@ -60,13 +60,13 @@ With the repository cloned in the `home/$USER` folder, the next step is build th
 ``` bash
 cd ~/magma/orc8r/cloud/docker
 ```
-If you want to execute the docker commands with your current user, add `docker` to `usermod`. Else jump this commands.
+For execute the docker commands with your current user, add `docker` to `usermod`.
 ``` bash
 sudo groupadd docker
 sudo usermod -aG docker $(whoami)
-sudo service docker start
+sudo service docker restart
 ```
-Next, build the orchestrator.
+After run this commands, restart your user session for ensure the changes in groups (run `exit` and connect again to machine). Next, build the orchestrator.
 ``` bash
 ./build.py -a
 # Wait 45 to 60 minutes for build. The time it takens depends mainly on your internet plan connection.

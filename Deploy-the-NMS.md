@@ -44,10 +44,10 @@ cd /home/ubuntu/magma/symphony
 ```
 In this point, is neccesary to create a folder that contain the SSL certificates for communicate to _orc8r_.
 ``` bash
-sudo mkdir .cache/
-sudo mkdir test_certs/
+sudo mkdir .cache/ && cd .cache/
+sudo mkdir test_certs/ && cd test_certs/
 ```
-You need to put the certificates generate by orchestrator in this folder. After that, execute the next commands for build NMS.
+You need to put the certificates generate by orchestrator in this folder `/home/ubuntu/magma/symphony/.cache/test_certs/`. After that, execute the next commands for build NMS.
 ``` bash
 docker-compose build magmalte
 # Wait 30 to 45 minutes for build.

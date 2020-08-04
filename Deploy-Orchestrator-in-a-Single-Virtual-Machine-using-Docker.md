@@ -12,10 +12,7 @@ This part is taken from the section with the same name in the page [installation
 
 ## Install Python
 ``` bash
-# ===========================================
 # Install Python 3.7.3 and Essential Packages
-# ===========================================
-# Use pyenv for the installation.
 sudo apt-get install git-all
 cd && git clone https://github.com/pyenv/pyenv.git ~/.pyenv
 echo 'export PYENV_ROOT="$HOME/.pyenv"' >> ~/.bashrc

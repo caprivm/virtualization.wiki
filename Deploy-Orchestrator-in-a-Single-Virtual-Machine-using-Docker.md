@@ -72,5 +72,5 @@ After the `./run.sh -all` finish, you can execute the next command for validate 
 ``` bash
 sudo docker ps -a
 ```
-In CLI appears a text similar to the next screenshot:
+In CLI appears a text similar to the next screenshot.
 ![docker ps result](https://github.com/caprivm/EVERIS_MAGMA/blob/master/dockerpsa.PNG)

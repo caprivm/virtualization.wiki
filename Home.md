@@ -5,6 +5,8 @@ The purpose of this Wiki is to include all the important information about the i
 ##### Table of Contents
 1. **[Introduction to Facebook Magma](https://github.com/caprivm/EVERIS_MAGMA/wiki/Introduction-to-Facebook-Magma)**
 
-   1.1. [Installation using Vagrant](https://github.com/caprivm/EVERIS_MAGMA/wiki/Installation-using-Vagrant)
+2. **[Installation using Vagrant](https://github.com/caprivm/EVERIS_MAGMA/wiki/Installation-using-Vagrant)**
 
-      1.1.1. [S1AP Integration Tests using Vagrant](https://github.com/caprivm/EVERIS_MAGMA/wiki/S1AP-Integration-Tests-using-Vagrant)
+   2.1. [S1AP Integration Tests using Vagrant](https://github.com/caprivm/EVERIS_MAGMA/wiki/S1AP-Integration-Tests-using-Vagrant)
+
+3. **[Deploy Orchestrator in a Single Machine using Docker](https://github.com/caprivm/EVERIS_MAGMA/wiki/Deploy-Orchestrator-in-a-Single-Virtual-Machine-using-Docker)**

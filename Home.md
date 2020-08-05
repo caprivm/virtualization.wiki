@@ -11,8 +11,6 @@ The purpose of this Wiki is to include all the important information about the i
 
    2.2. [S1AP Integration Tests using Vagrant](https://github.com/caprivm/EVERIS_MAGMA/wiki/S1AP-Integration-Tests-using-Vagrant)
 
-   2.3. Tranfer `.pcap` file for analyze in local Wireshark.
-
 3. **[AGW Installation without Vagrant](https://github.com/caprivm/EVERIS_MAGMA/wiki/Installation-without-Vagrant)**
 
 4. **[Deploy Orchestrator in a Single Machine using Docker](https://github.com/caprivm/EVERIS_MAGMA/wiki/Deploy-Orchestrator-in-a-Single-Virtual-Machine-using-Docker)**

@@ -7,9 +7,9 @@ The purpose of this Wiki is to include all the important information about the i
 
 2. **AGW with Vagrant**
 
-   2.1. [Access Gateway Installation using Vagrant](https://github.com/caprivm/EVERIS_MAGMA/wiki/Installation-using-Vagrant)
+   2.1. [Access Gateway Installation](https://github.com/caprivm/EVERIS_MAGMA/wiki/Installation-using-Vagrant)
 
-   2.2. [S1AP Integration Tests using Vagrant](https://github.com/caprivm/EVERIS_MAGMA/wiki/S1AP-Integration-Tests-using-Vagrant)
+   2.2. [S1AP Integration Tests](https://github.com/caprivm/EVERIS_MAGMA/wiki/S1AP-Integration-Tests-using-Vagrant)
 
 3. **[AGW Installation without Vagrant](https://github.com/caprivm/EVERIS_MAGMA/wiki/Installation-without-Vagrant)**
 

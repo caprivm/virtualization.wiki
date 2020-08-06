@@ -267,15 +267,15 @@ With this, try again to deploy OVS runnning `sh sixth_validation.sh`, wait for d
 ## Finish the installation process
 Finally, it's important delete innecesary files and restart all Magma services. For this, execute the next commands as `sudo` user:
 ``` bash
+sudo -i
 rm -rf /etc/systemd/system/multi-user.target.wants/agw_installation.service
 systemctl daemon-reload
-service magma@* restart
+sudo service magma@* restart
 ```
 After restart services, execute the next commands for show the health of Magma services:
 ``` bash
-sudo -i
-service magma@* status
+sudo service magma@* status
 ```
-**Note:** Some errors in status may appear due to missing connection to the orchestrator. Some of them pints messages like `Streaming from the cloud failed!`
+**Note:** Some errors in status may appear due to missing connection to the orchestrator. Some of them prints messages like `Streaming from the cloud failed!`
 
 For all the rest, enjoy!

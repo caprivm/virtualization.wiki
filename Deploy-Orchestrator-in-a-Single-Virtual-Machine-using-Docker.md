@@ -13,7 +13,8 @@ This part is taken from the section with the same name in the page [installation
 ## Install Python
 ``` bash
 # Install Python 3.7.3 and Essential Packages
-sudo apt-get install git-all
+sudo apt-get update && sudo apt-get upgrade
+sudo apt-get install -y git-all
 cd && git clone https://github.com/pyenv/pyenv.git ~/.pyenv
 echo 'export PYENV_ROOT="$HOME/.pyenv"' >> ~/.bashrc
 echo 'export PATH="$PYENV_ROOT/bin:$PATH"' >> ~/.bashrc
@@ -27,20 +28,25 @@ pyenv install 3.7.3
 pyenv global 3.7.3
 pip3 install ansible fabric3 jsonpickle requests PyYAML
 ```
-
 ## Install Docker
 
-In this section is important considerate that the OS used for deploy the _orc8r_ is **Ubuntu 20.04 LTS**. The reason is that the key for add repository consider this OS in the `add-apt-repository`command. Change this line according to your OS.
+In this section is important considerate that the OS used for deploy the _orc8r_ is **Ubuntu 18.04 LTS** or later. The reason is that the key for add repository consider this OS in the `add-apt-repository`command. Change this line according to your OS.
 ``` bash
 # Install Docker essentials.
 sudo apt-get remove docker docker-engine docker.io containerd runc
 sudo apt-get update
 sudo apt-get install apt-transport-https ca-certificates curl gnupg-agent software-properties-common && sudo apt install net-tools
 curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
-sudo apt-key fingerprint 0EBFCD88
+# sudo apt-key fingerprint 0EBFCD88 # Uncomment if you want validate the key
 sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable"
 sudo apt-get update
 sudo apt-get install docker-ce docker-ce-cli containerd.io
+```
+Next, install `docker-compose`.
+``` bash
+sudo curl -L "https://github.com/docker/compose/releases/download/1.26.2/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
+sudo chmod +x /usr/local/bin/docker-compose
+sudo ln -s /usr/local/bin/docker-compose /usr/bin/docker-compose
 ```
 
 ## Clone and Install Magma AGW
@@ -50,6 +56,7 @@ In this case, the last stable version of Magma is 1.1. For this reason, is recom
 cd && sudo apt-get update
 git clone https://github.com/facebookincubator/magma.git
 cd ~/magma && git checkout v1.1
+# git branch # Uncomment if you want to validate that branch "v1.1" is selected.
 ```
 
 ## Build Orchestrator
@@ -63,7 +70,7 @@ sudo groupadd docker
 sudo usermod -aG docker $(whoami)
 sudo service docker restart
 ```
-After run this commands, restart your user session for ensure the changes in groups (run `exit` and connect again to machine). Next, build the orchestrator.
+After run this commands, it's neccesary restart the current session for ensure the changes in groups (run `exit` and connect again to machine). Next, build the orchestrator.
 ``` bash
 ./build.py -a
 # Wait 45 to 60 minutes for build. The time it takens depends mainly on your internet plan connection.

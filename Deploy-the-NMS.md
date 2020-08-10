@@ -44,8 +44,7 @@ cd ~/magma/symphony
 ```
 In this point, is neccesary to create a folder that contain the SSL certificates for communicate to _orc8r_.
 ``` bash
-sudo mkdir .cache/ && cd .cache/
-sudo mkdir test_certs/ && cd test_certs/
+sudo mkdir -p .cache/test_certs/ && cd .cache/test_certs/
 sudo cp ~/magma/.cache/test_certs/* .
 ```
 You need to put the certificates generate by orchestrator in this folder `~/magma/symphony/.cache/test_certs/`. After this, execute the next commands for build NMS.

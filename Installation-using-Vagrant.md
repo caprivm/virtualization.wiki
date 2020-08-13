@@ -41,9 +41,7 @@ vagrant plugin install vagrant-vbguest
 
 ## Install Virtualbox
 ``` bash
-# ==================
 # Install Virtualbox
-# ==================
 # Add repository.
 wget -q https://www.virtualbox.org/download/oracle_vbox_2016.asc -O- | sudo apt-key add -
 wget -q https://www.virtualbox.org/download/oracle_vbox.asc -O- | sudo apt-key add -
@@ -60,9 +58,7 @@ sudo apt-get install virtualbox-6.1
 ## Clone and install Magma AGW
 In this case, the last stable version of Magma is 1.1. For this reason, is recommended to checkout this branch.
 ``` bash
-# ============
 # Clone Magma
-# ============
 # Clone repository.
 cd && sudo apt-get update
 git clone https://github.com/facebookincubator/magma.git

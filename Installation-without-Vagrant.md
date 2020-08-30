@@ -26,7 +26,7 @@ First, you must to download the `.iso` image from [Debian mirror](http://cdimage
 Execute the next commands as `root` user (for access: `sudo -i` in Debian). 
 ``` bash
 # Use pyenv for the installation.
-sudo apt-get install -y git-all
+sudo apt-get install -y git
 cd && git clone https://github.com/pyenv/pyenv.git ~/.pyenv
 echo 'export PYENV_ROOT="$HOME/.pyenv"' >> ~/.bashrc
 echo 'export PATH="$PYENV_ROOT/bin:$PATH"' >> ~/.bashrc

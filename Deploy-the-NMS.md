@@ -40,16 +40,11 @@ sudo ln -s /usr/local/bin/docker-compose /usr/bin/docker-compose
 ## Building NMS
 Supose that the magma repository it's already clone and branched, fo to the next folder and build the NMS.
 ``` bash
-cd ~/magma/symphony
+cd ~/magma/nms/app/packages/magmalte
 ```
-In this point, is neccesary to create a folder that contain the SSL certificates for communicate to _orc8r_.
+After this, execute the next commands for build NMS.
 ``` bash
-sudo mkdir -p .cache/test_certs/ && cd .cache/test_certs/
-sudo cp ~/magma/.cache/test_certs/* .
-```
-You need to put the certificates generate by orchestrator in this folder `~/magma/symphony/.cache/test_certs/`. After this, execute the next commands for build NMS.
-``` bash
-cd ~/magma/symphony/app/fbcnms-projects/magmalte
+cd ~/magma/nms/app/packages/magmalte
 docker-compose build magmalte
 # Wait 30 to 45 minutes for build.
 docker-compose up -d

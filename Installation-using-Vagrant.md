@@ -3,8 +3,8 @@ This page show how to install the AGW using Vagrant and Virtualbox. Summary, the
 # Prerequisites
 
 These are prerequesites to setting up a quick start AGW deployment. This installation was testing in the next OS:
-* **Debian 9** (recommended).
-* Ubuntu 16.04, 18.04 and 20.04 LTS.
+* Debian 9.
+* **Ubuntu 16.04, 18.04 and 20.04 LTS** (recommended).
 * CentOS 7 and 8.
 
 In any case, the basic system requirements for the AGW production hardware are:
@@ -47,7 +47,7 @@ wget -q https://www.virtualbox.org/download/oracle_vbox_2016.asc -O- | sudo apt-
 wget -q https://www.virtualbox.org/download/oracle_vbox.asc -O- | sudo apt-key add -
 ```
 
-In the next line conisder the OS that you use for the installation and change the key. In this case, Debian is used.
+In the next line conisder the OS that you use for the installation and change the key. In this case, Debian or Ubuntu is used.
 ``` bash
 # Install virtualbox 6.1.
 echo "deb [arch=amd64] http://download.virtualbox.org/virtualbox/debian $(lsb_release -cs) contrib" | sudo tee -a /etc/apt/sources.list.d/virtualbox.list

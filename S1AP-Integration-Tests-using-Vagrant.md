@@ -1,6 +1,6 @@
 Actually, Facebook Magma provides some tests for the S1AP interface running scripts based on 3 virtual machines. The tests are based on S1AP procedures and uplink/downlink traffic through AGW.
 
-**Note:** These tests assumes that you follow the [AGW installation using Vagrant](https://github.com/caprivm/EVERIS_MAGMA/wiki/Installation-using-Vagrant) before try to test the procedures.
+**Note:** These tests assumes that you follow the [AGW installation using Vagrant](https://github.com/caprivm/EVERIS_MAGMA/wiki/Installation-using-Vagrant) before try to test the procedures. It's neccesary the installation of Vagrant and Virtualbox, also deply the _magma-dev_ (AGW) virtual machine.
 
 # Provisioning _magma-test_ and _magma-trfserver_ virtual machines
 Both virtual machines are dedicated for testing the _magma-dev_ (AGW) machine.
@@ -78,7 +78,7 @@ vagrant@magma-test:~$ cd ~/magma/lte/gateway/python/integ_tests && make
 This capture consists of the simultanwous execution of the following commands. With the `trfgen-server` running in _magma-trfserver_, execute:
 ``` bash
 # In magma-dev machine
-vagrant@magma-dev:~$ sudo tcpdump -i any "not port 22" -w capture_file.pcap
+vagrant@magma-dev:~$ sudo tcpdump -i any -w capture_file.pcap
 ```
 Next, access into _magma-test_ machine and execute:
 ``` bash

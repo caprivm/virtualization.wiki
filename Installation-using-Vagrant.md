@@ -16,7 +16,7 @@ In any case, the basic system requirements for the AGW production hardware are:
 ## Install Python
 ``` bash
 # Install Python 3.7.3
-sudo apt-get install -y git-all
+sudo apt-get install -y git
 cd && git clone https://github.com/pyenv/pyenv.git ~/.pyenv
 echo 'export PYENV_ROOT="$HOME/.pyenv"' >> ~/.bashrc
 echo 'export PATH="$PYENV_ROOT/bin:$PATH"' >> ~/.bashrc
@@ -52,17 +52,17 @@ In the next line conisder the OS that you use for the installation and change th
 # Install virtualbox 6.1.
 echo "deb [arch=amd64] http://download.virtualbox.org/virtualbox/debian $(lsb_release -cs) contrib" | sudo tee -a /etc/apt/sources.list.d/virtualbox.list
 sudo apt-get update
-sudo apt-get install virtualbox-6.1
+sudo apt-get install -y virtualbox-6.1
 ```
 
 ## Clone and install Magma AGW
-In this case, the last stable version of Magma is 1.1. For this reason, is recommended to checkout this branch.
+In this case, use the master branch of Magma. For this reason, is not recommended checkout another branch.
 ``` bash
 # Clone Magma
 # Clone repository.
 cd && sudo apt-get update
 git clone https://github.com/facebookincubator/magma.git
-cd ~/magma && git checkout v1.1
+cd ~/magma
 ```
 
 Next, the AGW must to be provisioned. Execute the next commands as `sudo` user.

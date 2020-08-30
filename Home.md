@@ -1,6 +1,6 @@
 # Facebook Magma Access Gateway + Orchestrator + NMS
 
-The purpose of this Wiki is to include all the important information about the installation and deploy of Facebook Magma. Here, you will find all the documentation generated through differente installation and deply tests of the tool.
+The purpose of this Wiki is to include all the important information about the installation and deploy of Facebook Magma. Here, you will find all the documentation generated through differente installation and deploy tests of the tool. In https://www.magmacore.org/ you will find all the official documentation about Magma.
 
 ##### Table of Contents
 1. **[Introduction to Facebook Magma](https://github.com/caprivm/EVERIS_MAGMA/wiki/Introduction-to-Facebook-Magma)**

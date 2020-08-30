@@ -14,7 +14,7 @@ This part is taken from the section with the same name in the page [installation
 ``` bash
 # Install Python 3.7.3 and Essential Packages
 sudo apt-get update && sudo apt-get upgrade
-sudo apt-get install -y git-all
+sudo apt-get install -y git
 cd && git clone https://github.com/pyenv/pyenv.git ~/.pyenv
 echo 'export PYENV_ROOT="$HOME/.pyenv"' >> ~/.bashrc
 echo 'export PATH="$PYENV_ROOT/bin:$PATH"' >> ~/.bashrc
@@ -35,12 +35,12 @@ In this section is important considerate that the OS used for deploy the _orc8r_
 # Install Docker essentials.
 sudo apt-get remove docker docker-engine docker.io containerd runc
 sudo apt-get update
-sudo apt-get install apt-transport-https ca-certificates curl gnupg-agent software-properties-common && sudo apt install net-tools
+sudo apt-get install -y apt-transport-https ca-certificates curl gnupg-agent software-properties-common && sudo apt install net-tools
 curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
 # sudo apt-key fingerprint 0EBFCD88 # Uncomment if you want validate the key
 sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable"
 sudo apt-get update
-sudo apt-get install docker-ce docker-ce-cli containerd.io
+sudo apt-get install -y docker-ce docker-ce-cli containerd.io
 ```
 Next, install `docker-compose`.
 ``` bash
@@ -55,8 +55,8 @@ In this case, the last stable version of Magma is 1.1. For this reason, is recom
 # Clone Magma repository.
 cd && sudo apt-get update
 git clone https://github.com/facebookincubator/magma.git
-cd ~/magma && git checkout v1.1
-# git branch # Uncomment if you want to validate that branch "v1.1" is selected.
+cd ~/magma
+# git branch # Uncomment if you want to validate the branch selected.
 ```
 
 ## Build Orchestrator

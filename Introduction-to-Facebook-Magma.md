@@ -12,4 +12,4 @@ The solution architecture is composed by three key modules:
 
 ## Join the Magma Community
 
-Mostly, the Facebook Magma team use [this slack Channel](https://join.slack.com/t/magmacore/shared_invite/zt-g76zkofr-g6~jYiS3KRzC9qhAISUC2A) for technical and functional discussions about the Access Gateway (the main component in the architecture).
+Mostly, the Facebook Magma team use [this Slack Channel](https://join.slack.com/t/magmacore/shared_invite/zt-g76zkofr-g6~jYiS3KRzC9qhAISUC2A) for technical and functional discussions about the Access Gateway (the main component in the architecture).

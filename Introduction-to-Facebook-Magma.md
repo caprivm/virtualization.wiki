@@ -1,4 +1,4 @@
-Facebook Magma is an open-source software platform that gives network operators an open, flexible and extendable mobile core network solution. For more information, see [Official Page](https://magma.github.io/magma/docs/basics/introduction.html).
+Facebook Magma is an open-source software platform that gives network operators an open, flexible and extendable mobile core network solution. For more information, see [Official Page](https://www.magmacore.org/).
 
 The solution architecture is composed by three key modules: 
 
@@ -8,8 +8,8 @@ The solution architecture is composed by three key modules:
 
 * **Federation Gateway:** The Federation Gateway integrates the MNO core network with Magma by using standard 3GPP interfaces to existing MNO components. It acts as a proxy between the Magma AGW and the operator's network and facilitates core functions, such as authentication, data plans, policy enforcement, and charging to stay uniform between an existing MNO network and the expanded network with Magma.
 
-![Facebook Magma Architecture](https://magma.github.io/magma/docs/assets/magma_overview.png?raw=true)
+![Facebook Magma Architecture](https://www.magmacore.org/static/f76de46b7fd879cada72d491c1222f14/0e6e2/magma-converged-core.png)
 
 ## Join the Magma Community
 
-Mostly, the Facebook Magma team use [this discord Channel](https://discord.gg/WDBpebF) for technical and functional discussions about the Access Gateway (the main component in the architecture).
+Mostly, the Facebook Magma team use [this slack Channel](https://join.slack.com/t/magmacore/shared_invite/zt-g76zkofr-g6~jYiS3KRzC9qhAISUC2A) for technical and functional discussions about the Access Gateway (the main component in the architecture).

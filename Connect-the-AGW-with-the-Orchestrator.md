@@ -32,7 +32,7 @@ magma@4.3.2.1:~$ cd && show_gateway_info.py # Validate the new key
 ```
 
 ## Delete old `gateway` certificates and restart services
-I suposse that, when a new key is generated for the AGW, it's better to delete old gateway certificates.
+I suppose that, when a new key is generated for the AGW, it's better to delete old gateway certificates.
 ``` bash
 # In the AGW machine
 magma@4.3.2.1:~$ sudo rm /var/opt/magma/certs/gateway*
@@ -46,4 +46,44 @@ magma@4.3.2.1:~$ sudo service magma@magmad restart
 ```
 
 ## Add the AGW using the NMS user interface
+When you start all Magma services, the AGW is able to connect with the orchestrator. For perform this task, there are two possible ways: 1) using the API that Magma controller provides in port 9443 or 2) using the NMS interface. This time, I want to talk about the second option. First, access to the UI; you should see something like the next image.
 
+FIGURA DE LA INTERFAZ INCIAL
+
+**Note:** Consider that this section is written in 3/09/2020. Any change in Magma NMS UI after this date is not considered.
+
+Next, go to _Networks_ tab and click here. In the new interface, add a network. In this case, I add _everis_network_ like you should see in the figure.
+
+FIGURA DE ADD NETWORK
+
+With the network created, you can go to the _Network Management_ option and, next, go to the network that you created in the previous step. These steps are shown in the following figure.
+
+FIGURA DE SELECCIONAR RED
+
+In the emerged interface, go to the _Equipment_ tab and click. You should see all the Gateways (AGWs) that you add to the current network (_everis_network_). Also, you can see the health of each AGW, latency and another statistics. In the up-right part of the interface, select the _Add New_ option for add a new AGW.
+
+FIGURA DE ADD AGW
+
+You should see a form where needed some AGW information. Please follow all info considering that for Gateway:
+* **Gateway Name:** Any.
+* **Gateway ID:** Must be unique. I suggest IDs like _agw01_, _agw02_, etc.
+* **Hardware UUID:** Go to AGW VM and run `show_gateway_info.py`. 
+* **Version:** Leave it empty. The controller must be recognize the version when the AGW Check In Successful.
+* **Gateway Description:** Any.
+
+For Aggregation leave it by default.
+For Epc:
+* **Nat Enabled:** True.
+* **IP Block:** Depends on number of eNBs and users. Leave it by default if there are few.
+* **DNS Primary:** I suggest `8.8.8.8`
+* **DNS Secondary:** I suggest `8.8.4.4`
+
+For RAN leave it all by default.
+
+In Equipment tab you should see the AGW with a Good Health. For example, in this case I add the _lte_everis_ AGW with id _agw02_. You can see that, in NMS interface, this AGW has a good Health.
+
+FIGURA DE AGW STATUS
+
+Finally, you can corrobore the connnection status between AGW and Controller in `sudo service magma@* status` command. In the CLI, you should see a `200 response` in logs of `control_proxy` service.
+
+FIGURA DE 200 STATUS

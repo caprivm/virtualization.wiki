@@ -16,3 +16,5 @@ The purpose of this Wiki is to include all the important information about the i
 4. **[Deploy Orchestrator in a Single Machine using Docker](https://github.com/caprivm/EVERIS_MAGMA/wiki/Deploy-Orchestrator-in-a-Single-Virtual-Machine-using-Docker)**
 
 5. **[Deploy the NMS](https://github.com/caprivm/EVERIS_MAGMA/wiki/Deploy-the-NMS)**
+
+6. **[https://github.com/caprivm/EVERIS_MAGMA/wiki/Connect-the-AGW-with-the-Orchestrator](Connect the AGW with the Orchestrator)

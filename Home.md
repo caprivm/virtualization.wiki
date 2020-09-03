@@ -17,4 +17,4 @@ The purpose of this Wiki is to include all the important information about the i
 
 5. **[Deploy the NMS](https://github.com/caprivm/EVERIS_MAGMA/wiki/Deploy-the-NMS)**
 
-6. **[https://github.com/caprivm/EVERIS_MAGMA/wiki/Connect-the-AGW-with-the-Orchestrator](Connect the AGW with the Orchestrator)
+6. **[Connect the AGW with the Orchestrator](https://github.com/caprivm/EVERIS_MAGMA/wiki/Connect-the-AGW-with-the-Orchestrator)**

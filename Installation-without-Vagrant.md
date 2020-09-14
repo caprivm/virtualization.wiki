@@ -26,7 +26,7 @@ First, you must to download the `.iso` image from [Debian mirror](http://cdimage
 Execute the next commands as `root` user (for access: `sudo -i` in Debian). 
 ``` bash
 # Use pyenv for the installation.
-sudo apt-get install -y git
+sudo apt-get install -y git fakeroot
 cd && git clone https://github.com/pyenv/pyenv.git ~/.pyenv
 echo 'export PYENV_ROOT="$HOME/.pyenv"' >> ~/.bashrc
 echo 'export PATH="$PYENV_ROOT/bin:$PATH"' >> ~/.bashrc
@@ -34,10 +34,10 @@ echo -e 'if command -v pyenv 1>/dev/null 2>&1; then\n  eval "$(pyenv init -)"\nf
 exec "$SHELL"
 sudo apt-get update
 sudo apt-get install -y --no-install-recommends make build-essential libssl-dev zlib1g-dev libbz2-dev libreadline-dev libsqlite3-dev wget curl llvm libncurses5-dev xz-utils tk-dev libxml2-dev libxmlsec1-dev libffi-dev liblzma-dev
-# Install python 3.7.3
-pyenv install 3.7.3
-pyenv global 3.7.3
-pip3 install ansible fabric3 jsonpickle requests PyYAML
+# Install python 3.8.4
+pyenv install 3.8.4
+pyenv global 3.8.4
+sudo pip3 install ansible fabric3 jsonpickle requests PyYAML
 ```
 
 ## Deploy Magma on the Host
@@ -48,7 +48,7 @@ First, access with `root`user and install `sudo` for Debian.
 ``` bash
 sudo -i
 cd && apt install -y sudo
-sudo apt update && sudo apt -y upgrade && sudo apt install -y git-all
+sudo apt update && sudo apt -y upgrade
 ```
 
 Next, check if the scripts are running by `root` user, Debian is installed and `$MAGMA_USER`("magma") user is sudoers. Keep in mind that the next commands must be copy into a `.sh` file using some file editor (`nano`,`vi`, etc.). Then, execute the `.sh` file.
@@ -77,7 +77,7 @@ fi
 
 echo "Making sure $MAGMA_USER user is sudoers"
 if ! grep -q "$MAGMA_USER ALL=(ALL) NOPASSWD:ALL" /etc/sudoers; then
-  apt install -y sudo
+  sudo apt install -y sudo
   adduser $MAGMA_USER sudo
   echo "$MAGMA_USER ALL=(ALL) NOPASSWD:ALL" >> /etc/sudoers
 fi
@@ -126,15 +126,15 @@ cd && nano second_validation.sh
 # Setting up env variable, user and project path
 KVERS=$(uname -r)
 
-echo "Checking if the righ kernel version is installed (4.9.0-9-amd64)"
+echo "Checking if the right kernel version is installed (4.9.0-9-amd64)"
 if [ "$KVERS" != "4.9.0-9-amd64" ]; then
   # Adding the snapshot to retrieve 4.9.0-9-amd64
   if ! grep -q "deb http://snapshot.debian.org/archive/debian/20190801T025637Z" /etc/apt/sources.list; then
     echo "deb http://snapshot.debian.org/archive/debian/20190801T025637Z stretch main non-free contrib" >> /etc/apt/sources.list
   fi
-  apt update
+  sudo apt update
   # Installing prerequesites, Kvers, headers
-  apt install -y python-minimal aptitude linux-image-4.9.0-9-amd64 linux-headers-4.9.0-9-amd64
+  sudo apt install -y python-minimal aptitude linux-image-4.9.0-9-amd64 linux-headers-4.9.0-9-amd64
   # Removing dev repository snapshot from source.list
   sed -i '/20190801T025637Z/d' /etc/apt/sources.list
   # Removing incompatible Kernel version
@@ -171,11 +171,13 @@ Wants=network-online.target
 [Service]
 Type=oneshot
 ExecStart=/bin/sh /root/agw_install.sh
+TimeoutStartSec=3800
+TimeoutSec=3600
 User=root
 Group=root
 [Install]
 WantedBy=multi-user.target" > $AGW_INSTALL_CONFIG
-chmod 644 $AGW_INSTALL_CONFIG
+chmod 777 $AGW_INSTALL_CONFIG
 reboot
 ```
 Execute the `.sh` file with `sh third_validation.sh`. Wait while machine restart and continue to the next section.
@@ -196,7 +198,7 @@ DEPLOY_PATH="/home/$MAGMA_USER/magma/lte/gateway/deploy"
 sudo apt-get update && sudo apt-get -y upgrade
 cd && git clone https://github.com/facebookincubator/magma.git /home/$MAGMA_USER/magma
 cd /home/$MAGMA_USER/magma
-git checkout v1.1
+git checkout v1.2
 
 echo "Generating localhost hostfile for Ansible"
 echo "[ovs_build]

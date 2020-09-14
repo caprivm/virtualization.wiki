@@ -247,18 +247,18 @@ MAGMA_USER="magma"
 DEPLOY_PATH="/home/$MAGMA_USER/magma/lte/gateway/deploy"
 
 echo "Triggering ovs_deploy playbook"
-su - $MAGMA_USER -c "ansible-playbook -e \"PACKAGE_LOCATION='/tmp'\" -i $DEPLOY_PATH/agw_hosts $DEPLOY_PATH/ovs_deploy.yml"
+su - $MAGMA_USER -c "ansible-playbook -e \"PACKAGE_LOCATION='/tmp'\" -i $DEPLOY_PATH/agw_hosts $DEPLOY_PATH/ovs_deploy.yml --skip-tags \"skipfirstinstall\""
 ```
 
 Execute this file with `sh sixth_validation.sh`. When the `ansible-playbook` is in `ovs_deploy : Installing magma.` task, it's possible that the CLI shows the next error.
 
 ![install_magma_task_error](https://github.com/caprivm/EVERIS_MAGMA/blob/master/docs/images/installing_magma_task1.PNG)
 
-If yes, for solve this problem execute `sudo apt-get upgrade && sudo apt --fix-broken install -y` and next, execute `sudo dpkg -i --force-overwrite <filename>` which `<filename>`refers to the name of `.deb` package that the `--fix-broken install` command report as an error (execute the command for each packet with error). For example, when run this commands, CLI shows the next broken packages:
+If yes, for solving this problem execute `apt --fix-broken install -y` in `root` user and next, execute `sudo dpkg -i --force-overwrite <filename>` which `<filename>`refers to the name of `.deb` package that the `--fix-broken install` command report as an error (execute the command for each packet with error). For instance, when run this commands, CLI shows the next broken packages:
 
 ![broken_packages_install_magma_ansible](https://github.com/caprivm/EVERIS_MAGMA/blob/master/docs/images/broken_packages.PNG)
 
-Then, for fix these packages run first `sudo dpkg -i --force-overwrite /var/cache/apt/archives/oai-nettle_2.5-1_amd64.deb`, next `sudo apt-get upgrade` (yes for all questions during upgrade) and finish `sudo dpkg -i --force-overwrite /var/cache/apt/archives/oai-gnutls_3.1.23-1_amd64.deb` that is the other package that was broken. Before run again the `ovs_deploy`, edit the file `/home/magma/magma/lte/gateway/deploy/roles/ovs_deploy/tasks/main.yml` adding a line in the task _Installing magma_ with `force: yes` in the `apt` options as shows the next figure:
+Then, for fixing these packages run first `sudo dpkg -i --force-overwrite /var/cache/apt/archives/oai-nettle_2.5-1_amd64.deb`, next execute again `apt --fix-broken install -y` (yes for all questions if any is made during upgrade). Then execute `sudo dpkg -i --force-overwrite /var/cache/apt/archives/oai-gnutls_3.1.23-1_amd64.deb` for the other package and run again `apt --fix-broken install -y`. Note that the commands are executed in any order that packages broken was reported. **If necessary**, before run again the `ovs_deploy`, edit the file `/home/magma/magma/lte/gateway/deploy/roles/ovs_deploy/tasks/main.yml` adding a line in the task _Installing magma_ with `force: yes` in the `apt` options as shows the next figure:
 
 ![force_yes_ansible](https://github.com/caprivm/EVERIS_MAGMA/blob/master/docs/images/force_yes.PNG)
 
@@ -267,17 +267,24 @@ With this, try again to deploy OVS runnning `sh sixth_validation.sh`, wait for d
 ![ovs_deply_result](https://github.com/caprivm/EVERIS_MAGMA/blob/master/docs/images/ovs_deploy_result.PNG)
 
 ## Finish the installation process
-Finally, it's important delete innecesary files and restart all Magma services. For this, execute the next commands as `sudo` user:
+Finally, it's important delete unnecessary files and restart all Magma services. For this, execute the next commands as `root` user:
 ``` bash
 sudo -i
 rm -rf /etc/systemd/system/multi-user.target.wants/agw_installation.service
-systemctl daemon-reload
-sudo service magma@* restart
 ```
-After restart services, execute the next commands for show the health of Magma services:
+Next, restart the machine:
 ``` bash
+# Last machine restart
+reboot
+```
+After restart the machine, execute the next commands for show the health of Magma services:
+``` bash
+sudo service magma@* stop
+sudo service magma@magmad restart
+# Wait 10 seconds
 sudo service magma@* status
 ```
-**Note:** Some errors in status may appear due to missing connection to the orchestrator. Some of them prints messages like `Streaming from the cloud failed!`
+
+**Note:** Some errors like HTTPv2 503 in status may appear due to missing connection to the orchestrator. Some of them prints messages like `Streaming from the cloud failed!. See this [section](https://github.com/caprivm/EVERIS_MAGMA/wiki/Connect-the-AGW-with-the-Orchestrator) for connect your AGW with the orchestrator.
 
 For all the rest, enjoy!

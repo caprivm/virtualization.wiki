@@ -10,7 +10,7 @@ When you deploy the controller, in the folder `~/magma/.cache/test_certs` is gen
 ``` bash
 # In the AGW machine
 magma@4.3.2.1:~$ sudo sftp controller@1.2.3.4:/home/controller/magma/.cache/test_certs/rootCA.pem /var/opt/magma/certs/.
-magma@4.3.2.1:~$ ls -alh /var/opt/magma/certs/ # Verify that the rootCA.pem is in the folder.
+magma@4.3.2.1:~$ ls -alh /var/opt/magma/certs/ # Verify that the rootCA.pem is in the folder and has a coherent creation date
 ```
 
 ## Modify the `/etc/hosts` file
@@ -43,6 +43,7 @@ Next, restart all Magma services:
 # In the AGW machine
 magma@4.3.2.1:~$ sudo service magma@* stop
 magma@4.3.2.1:~$ sudo service magma@magmad restart
+magma@4.3.2.1:~$ sudo service magma@* status # Validate that you have 200 in HTTPv2 messages
 ```
 
 ## Add the AGW using the NMS user interface

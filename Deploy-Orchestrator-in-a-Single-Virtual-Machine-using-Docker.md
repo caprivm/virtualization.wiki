@@ -12,7 +12,7 @@ This part is taken from the section with the same name in the page [installation
 
 ## Install Python
 ``` bash
-# Install Python 3.7.3 and Essential Packages
+# Install Python 3.8.4 and Essential Packages
 sudo apt-get update && sudo apt-get upgrade
 sudo apt-get install -y git
 cd && git clone https://github.com/pyenv/pyenv.git ~/.pyenv
@@ -23,9 +23,9 @@ exec "$SHELL"
 sudo apt-get update
 # Install essential packages
 sudo apt-get install --no-install-recommends make build-essential libssl-dev zlib1g-dev libbz2-dev libreadline-dev libsqlite3-dev wget curl llvm libncurses5-dev xz-utils tk-dev libxml2-dev libxmlsec1-dev libffi-dev liblzma-dev
-# Install python 3.7.3
-pyenv install 3.7.3
-pyenv global 3.7.3
+# Install python 3.8.4
+pyenv install 3.8.4
+pyenv global 3.8.4
 pip3 install ansible fabric3 jsonpickle requests PyYAML
 ```
 ## Install Docker

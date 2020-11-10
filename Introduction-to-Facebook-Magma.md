@@ -8,7 +8,7 @@ The solution architecture is composed by three key modules:
 
 * **Federation Gateway:** The Federation Gateway integrates the MNO core network with Magma by using standard 3GPP interfaces to existing MNO components. It acts as a proxy between the Magma AGW and the operator's network and facilitates core functions, such as authentication, data plans, policy enforcement, and charging to stay uniform between an existing MNO network and the expanded network with Magma.
 
-![Facebook Magma Architecture](https://www.magmacore.org/static/f76de46b7fd879cada72d491c1222f14/0e6e2/magma-converged-core.png)
+![Facebook Magma Architecture](https://github.com/caprivm/EVERIS_MAGMA/blob/master/docs/images/Magma_Architecture.jpg)
 
 ## Join the Magma Community
 

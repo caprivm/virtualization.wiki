@@ -1,4 +1,4 @@
-This page shows the steps that you should be follow for install a Superset web server using docker. 
+This page shows the steps that you should be follow for install a Superset 0.34 web server using docker. 
 
 # Prerequesites
 

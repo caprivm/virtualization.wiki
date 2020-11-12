@@ -1,7 +1,7 @@
 # Introduction
-Even though it is not good practice, this guide is intended to explain you how use some virtualization tools for enable test environments in linux. Basically, the idea is to build architectures like the one shown in the figure. Its main intention is to create virtualized environments that allow testing applications or custom developments.
+Even though it is not good practice, this guide is intended to explain you how use some virtualization tools for enable test environments in linux. Basically, the idea is to build architectures like the example shown in the figure. Its main intention is to create virtualized environments that allow testing applications or custom developments.
 
-
+![Example of environment](https://github.com/caprivm/everis_docs/raw/master/docs/images/virtualization_example_environment_base.png?raw=true)
 
 This is an adaptation of an script using in the deployment of [AMCOP Tool](https://www.aarnanetworks.com/amcop).
 
@@ -81,7 +81,7 @@ sudo mv $IMAGE /var/lib/libvirt/images/base/
 Now, create a directory for the instance images and create the disk based on the desired image. In this example, the disk size is 50 GB.
 ```bash
 # Define variables
-export VM_NAME="ubuntu_test"
+export VM_NAME="amcop-vm-01"
 export DISK_SIZE=50
 # Create a disk image based on the Ubuntu image
 sudo mkdir /var/lib/libvirt/images/$VM_NAME

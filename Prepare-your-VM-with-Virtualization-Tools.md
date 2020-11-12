@@ -137,3 +137,12 @@ export OS_VARIANT="ubuntu18.04"
 # Starts the virtual machine
 virt-install --connect qemu:///system --name $VM_NAME --ram $(($MEM << 10)) --vcpus=$vCPU --os-type linux --os-variant $OS_VARIANT --disk path=/var/lib/libvirt/images/$VM_NAME/"$VM_NAME".qcow2,format=qcow2 --disk /var/lib/libvirt/images/$VM_NAME/$VM_NAME-cidata.iso,device=cdrom --import --network network=default --noautoconsole
 ```
+
+After the machine starts, you can access it using SSH.
+```bash
+# Get the machine name
+sudo virsh list --all 
+sudo virsh domifaddr <machine_name>
+ssh <user>@<machine_ip>
+```
+In this guide, the `machine_name` must be `amcop-vm-01` and the `user` is `ubuntu`.

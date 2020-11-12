@@ -125,7 +125,7 @@ EOF
 
 Create a disk to attach with Cloud-Init configuration.
 ```bash
-sudo genisoimage  -output /var/lib/libvirt/images/$VM_NAME/$VM_NAME-cidata.iso -volid cidata -joliet -rock $VM_CONFIG_DIR/$USER_DATA_FILE_PATH $VM_CONFIG_DIR/$META_DATA_FILE_PATH
+sudo genisoimage -output /var/lib/libvirt/images/$VM_NAME/$VM_NAME-cidata.iso -volid cidata -joliet -rock $VM_CONFIG_DIR/$USER_DATA_FILE_PATH $VM_CONFIG_DIR/$META_DATA_FILE_PATH
 ```
 
 Starts the virtual machine with two disks attached: root disk and disk with `Cloud-Init` configuration.

@@ -1,8 +1,21 @@
 # Introduction
-> Propósito de esta instalación
-> This is an adaptation of an script using in the deployment of [AMCOP Tool](https://www.aarnanetworks.com/amcop).
+Even though it is not good practice, this guide is intended to explain you how use some virtualization tools for enable test environments in linux. Basically, the idea is to build architectures like the one shown in the figure. Its main intention is to create virtualized environments that allow testing applications or custom developments.
 
-## Hardware Requeriments
+
+
+This is an adaptation of an script using in the deployment of [AMCOP Tool](https://www.aarnanetworks.com/amcop).
+
+**_Reference:_** _https://www.aarnanetworks.com/amcop_
+
+## Hardware Requirements
+This guide was build based on real experimentation on the following hardware:
+* CentOS 7
+* 8 vCPU
+* 32 GB RAM
+* 500 GB HDD Storage
+* Enable the nested virtualization
+
+As can be seen, the hardware requirements are from a relatively _big_ virtual o physic machine. However, the reason is that using the machine as a host for virtualization requires multiple vCPU and RAM. Particularly, the storage is used for the `.iso` images that will be downloaded. A quick way to validate that the nested virtualization is enabled is execute `lscpu` command and look for virtualization flags.
 
 ## Install the Virtualization Tools
 First, you need to install the virtualization tools in your VM. Remember that the goal is to create VMs inside VMs, thus you add a new virtualization level what can cause problems at the moment of tests. You must be sure that you are at an appropriate virtualization level or layer before proceeding because, although things seem to be fine as internet connection or connectivity test, adding more virtualization layers brings instability issues in downloads or connections to remote repositories.
@@ -52,7 +65,7 @@ sudo usermod -aG docker $USER
 ```
 
 ## Example: Create a VM with `Ubuntu 18.04`
-First, download the image.
+First, download the image. It is important to mention that if you have already downloaded an image you do not have to do again. In this case only execute the `export` commands.
 ```bash
 # Define variables
 export CONFIG_FOLDER_PATH=/tmp/config
@@ -67,17 +80,19 @@ sudo mv $IMAGE /var/lib/libvirt/images/base/
 
 Now, create a directory for the instance images and create the disk based on the desired image. In this example, the disk size is 50 GB.
 ```bash
+# Define variables
 export VM_NAME="ubuntu_test"
 export DISK_SIZE=50
-sudo mkdir /var/lib/libvirt/images/$VM_NAME
 # Create a disk image based on the Ubuntu image
+sudo mkdir /var/lib/libvirt/images/$VM_NAME
 sudo qemu-img create -f qcow2 -o backing_file=/var/lib/libvirt/images/base/$IMAGE /var/lib/libvirt/images/$VM_NAME/"$VM_NAME".qcow2
 # Setting size to $DISK_SIZE GB
 sudo qemu-img resize /var/lib/libvirt/images/$VM_NAME/$VM_NAME.qcow2 "$DISK_SIZE"G
 ```
 
-Next create user-data and metadata files under a temporal directory.
+Next create user-data and metadata files under a temporary directory.
 ```bash
+# Define variables
 export VM_CONFIG_DIR=$CONFIG_FOLDER_PATH/$VM_NAME
 export META_DATA_FILE_PATH=meta-data
 export USER_DATA_FILE_PATH=user-data
@@ -88,9 +103,11 @@ export DIST="ubuntu"
 mkdir -p $VM_CONFIG_DIR
 touch $VM_CONFIG_DIR/$USER_DATA_FILE_PATH
 touch $VM_CONFIG_DIR/$META_DATA_FILE_PATH
+# Create metadata
 cat >$VM_CONFIG_DIR/$META_DATA_FILE_PATH <<EOF
 local-hostname: $VM_NAME
 EOF
+# Create user-data
 cat >$VM_CONFIG_DIR/$USER_DATA_FILE_PATH <<EOF
 #cloud-config
 users:
@@ -113,8 +130,10 @@ sudo genisoimage  -output /var/lib/libvirt/images/$VM_NAME/$VM_NAME-cidata.iso -
 
 Starts the virtual machine with two disks attached: root disk and disk with `Cloud-Init` configuration.
 ```bash
+# Define variables
 export vCPU=4 # vCPU assigned to the VM.
 export MEM=16 # RAM in GiB.
 export OS_VARIANT="ubuntu18.04"
+# Starts the virtual machine
 virt-install --connect qemu:///system --name $VM_NAME --ram $(($MEM << 10)) --vcpus=$vCPU --os-type linux --os-variant $OS_VARIANT --disk path=/var/lib/libvirt/images/$VM_NAME/"$VM_NAME".qcow2,format=qcow2 --disk /var/lib/libvirt/images/$VM_NAME/$VM_NAME-cidata.iso,device=cdrom --import --network network=default --noautoconsole
 ```

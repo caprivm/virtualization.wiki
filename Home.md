@@ -24,7 +24,7 @@ The purpose of this Wiki is to include all the important information about the i
 ### Virtualization Tips
 1. **[Prepare your VM with Virtualization Tools](https://github.com/caprivm/everis_docs/wiki/Prepare-your-VM-with-Virtualization-Tools)**
 
-   1.1. **https://github.com/caprivm/everis_docs/wiki/Enable-Virtualization-Capabilities-in-a-VM-(KVM)**
+   1.1. **[Enable Virtualization Capabilities in a VM (KVM)](https://github.com/caprivm/everis_docs/wiki/Enable-Virtualization-Capabilities-in-a-VM-(KVM))**
 
 ### VOLTHA
 1. **[Deploy VOLTHA using KinD Voltha](https://github.com/caprivm/everis_docs/wiki/Deploy-VOLTHA-using-KinD-Voltha)**

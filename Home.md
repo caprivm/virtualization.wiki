@@ -17,8 +17,6 @@ The purpose of this Wiki is to include all the important information about the i
 
 5. **[Deploy the NMS](https://github.com/caprivm/EVERIS_MAGMA/wiki/Deploy-the-NMS)**
 
-6. **[Connect the AGW with the Orchestrator](https://github.com/caprivm/EVERIS_MAGMA/wiki/Connect-the-AGW-with-the-Orchestrator)**
-
 ### Apache Superset
 1. **[Superset 0.34 Installation using Docker](https://github.com/caprivm/everis_docs/wiki/Superset-0.34-Installation-using-Docker)**
 ### Virtualization Tips

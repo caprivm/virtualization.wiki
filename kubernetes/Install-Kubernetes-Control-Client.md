@@ -1,4 +1,3 @@
-# Author
 **caprivm** (jcaviede@nttdata.com)
 
 # Description
@@ -13,7 +12,6 @@ This page shows how to install some Kubernetes cluster management tools such as 
 | Home user                 | ubuntu                       |
 
 The contents of the page are:
-- [Author](#author)
 - [Description](#description)
 - [Install `kubectl`](#install-kubectl)
 

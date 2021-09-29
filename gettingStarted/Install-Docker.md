@@ -1,4 +1,3 @@
-# Author
 **caprivm** (jcaviede@nttdata.com)
 
 # Description
@@ -13,7 +12,6 @@ This page shows how to install [docker](https://www.docker.com/) and [docker-com
 | Home user                 | ubuntu                       |
 
 The contents of the page are:
-- [Author](#author)
 - [Description](#description)
 - [Install Docker](#install-docker)
 - [Install Docker Compose](#install-docker-compose)

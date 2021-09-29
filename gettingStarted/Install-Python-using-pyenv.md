@@ -1,4 +1,3 @@
-# Author
 **caprivm** (jcaviede@nttdata.com)
 
 # Description
@@ -13,7 +12,6 @@ This page shows how to install [Python](https://www.python.org/) using [`pyenv`]
 | Home user                 | ubuntu                       |
 
 The contents of the page are:
-- [Author](#author)
 - [Description](#description)
 - [Install Python usging `pyenv`](#install-python-usging-pyenv)
 - [Install basic Python Packages using `pip3`](#install-basic-python-packages-using-pip3)

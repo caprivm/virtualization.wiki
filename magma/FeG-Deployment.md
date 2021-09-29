@@ -1,4 +1,3 @@
-# Author
 **caprivm** (jcaviede@nttdata.com)
 
 # Description
@@ -14,7 +13,6 @@ This page explains all the steps required to deploy FeG in a Ubuntu VM with Dock
 | Magma Tag                 | v1.6                         |
 
 The contents of the page are:
-- [Author](#author)
 - [Description](#description)
 - [Prerequisites](#prerequisites)
   - [Environment Variables](#environment-variables)
@@ -408,7 +406,7 @@ You can validate the creation of the FeG by means of a `GET` or by executing the
 ```bash
 cd /var/opt/magma/docker
 docker-compose exec magmad /usr/local/bin/checkin_cli.py
-# 1. -- Testing TCP connection to controller.magma.test:8443 --
+# 1. -- Testing TCP connection to controller.magma.svc.cluster.local:8443 --
 # 2. -- Testing Certificate --
 # 3. -- Testing SSL --
 # 4. -- Creating direct cloud checkin --
@@ -417,7 +415,7 @@ docker-compose exec magmad /usr/local/bin/checkin_cli.py
 ```
 If an error occurs in the execution of the above command, make sure you have in your `/etc/hosts` file the IPs of the services `controller.magma.svc.cluster.local` and `bootstrapper-controller.magma.svc.cluster.local`. Also, ensure that the `control_proxy.yml` information in the `/var/opt/magma/configs/` and `/etc/magma/` folders, point to the ports that the controller exposes for the aforementioned services. In this case, the are ports `8443` and` 8444` respectively.
 
-Then, so that the FeG can be seen in the organization's interface in the NMS, it is necessary to enable it from the interface of the `master` NMS. For this, go to https://master.nms.magma.test, search for the organization `magma-test` and in its options, enable the view of the newly created FeG as shown in the following figure:
+Then, so that the FeG can be seen in the organization's interface in the NMS, it is necessary to enable it from the interface of the `master` NMS. For this, go to https://master.nms.magma.svc.cluster.local, search for the organization `magma-test` and in its options, enable the view of the newly created FeG as shown in the following figure:
 
 ![Enable FeG in NMS](https://raw.githubusercontent.com/caprivm/virtualization/master/docs/images/feg_registration_enableFeGView.PNG)
 

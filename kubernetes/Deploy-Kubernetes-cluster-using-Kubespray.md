@@ -1,4 +1,3 @@
-# Author
 **caprivm** (jcaviede@nttdata.com)
 
 # Description
@@ -24,7 +23,6 @@ For practical purposes, in this guide, **3 nodes are configured**. The nodes con
 | Home user                 | ubuntu                       |
 
 The contents of the page are:
-- [Author](#author)
 - [Description](#description)
 - [Prerequisites](#prerequisites)
   - [Environment Variables](#environment-variables)

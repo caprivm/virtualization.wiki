@@ -1,18 +1,3 @@
-<table style="border-collapse: collapse; border: none;">
-  <tr style="border-collapse: collapse; border: none;">
-    <td style="border-collapse: collapse; border: none;">
-      <a href="https://helm.sh/">
-         <img src="../images/helm-logo.svg" alt="" border=3 height=40 width=120>
-         </img>
-      </a>
-    </td>
-    <td style="border-collapse: collapse; border: none; vertical-align: center;">
-      <b><font size = "8">Install Helm v3 or Helm v2</font></b>
-    </td>
-  </tr>
-</table>
-
-# Author
 **caprivm** (jcaviede@nttdata.com)
 
 # Description
@@ -27,8 +12,9 @@ This page shows how to install some Kubernetes cluster management tools such as 
 | Home user                 | ubuntu                       |
 
 The contents of the page are:
-
-[[_TOC_]]
+- [Description](#description)
+- [Install Helm v3](#install-helm-v3)
+- [Install Helm v2](#install-helm-v2)
 
 # Install Helm v3
 Install Helm v3 in your server following the next steps:

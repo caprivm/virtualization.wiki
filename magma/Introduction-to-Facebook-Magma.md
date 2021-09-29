@@ -1,3 +1,6 @@
+**caprivm** (jcaviede@nttdata.com)
+
+# Description
 Facebook Magma is an open-source software platform that gives network operators an open, flexible and extendable mobile core network solution. For more information, see [Official Page](https://www.magmacore.org/).
 
 The solution architecture is composed by three key modules: 

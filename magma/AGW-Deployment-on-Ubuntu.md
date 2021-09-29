@@ -1,4 +1,3 @@
-# Author
 **caprivm** (jcaviede@nttdata.com)
 
 # Description
@@ -16,7 +15,6 @@ This page explains all the steps required to deploy the AGW in a Ubuntu 20.04 VM
 
 The contents of the page are:
 
-- [Author](#author)
 - [Description](#description)
 - [Prerequisites](#prerequisites)
   - [Networking prerequisites and recommendations](#networking-prerequisites-and-recommendations)

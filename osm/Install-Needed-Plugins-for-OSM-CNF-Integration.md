@@ -1,4 +1,3 @@
-# Author
 **caprivm** (jcaviede@nttdata.com)
 
 # Description
@@ -11,6 +10,14 @@ This page shows how to install the needed plugins to the Kubernetes cluster adde
 | RAM (GB)                  | 4                            |
 | Disk (GB)                 | 50                           |
 | Home user                 | ubuntu                       |
+
+The contents of the page are:
+- [Description](#description)
+- [Prerequisites](#prerequisites)
+- [Install the needed plugins for OSM integration](#install-the-needed-plugins-for-osm-integration)
+  - [Install `Flannel` CNI Network Overlay:](#install-flannel-cni-network-overlay)
+  - [Install MetalLB](#install-metallb)
+  - [Install OpenEBS as default storageClass](#install-openebs-as-default-storageclass)
 
 # Prerequisites
 Before executing the step-by-step of this guide, it is important that in the `deployment-machine` that you have to install the cluster, you have the cluster management tools installed:

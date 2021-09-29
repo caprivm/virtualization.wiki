@@ -1,4 +1,5 @@
-# Table of Contents
+**caprivm** (jcaviede@nttdata.com)
+
 On this home page you will find an index of documentation that addresses the installation, configuration or operation of different virtualization tools for **experimental or academic purposes**. 
 
 ## Tools
@@ -13,7 +14,7 @@ The purpose of this part of the Wiki is to explain the installation and configur
    3.1. **[Enable Virtualization Capabilities in a VM (KVM)](Enable-Virtualization-Capabilities-in-a-VM-(KVM))**
 
 ## Apache Superset
-The purpose of this part of the Wiki is to explain the installation and configuration of Superset. The documentation is outdated and only covers the 0.34 branch of Superset.
+The purpose of this part of the Wiki is to explain the installation and configuration of [Superset](https://superset.apache.org/docs/intro). The documentation is outdated and only covers the 0.34 branch of Superset.
 
 1. **[Superset 0.34 Installation using Docker](Superset-0.34-Installation-using-Docker)**
 
@@ -47,7 +48,7 @@ This part of this Wiki is to include all the important information about the ins
 5. **[Connect the Magma AGW with the Magma Orchestrator](Connect-AGW-with-Orchestrator)**
 
 ### srsLTE
-The purpose of this part of the Wiki is to explain the installation and configuration of the tools associated with srsLTE. The intention is to cover simulation with srsRAN (without using hardware equipment) and to extend the documentation to the use of generic radio equipment such as USRPs.
+The purpose of this part of the Wiki is to explain the installation and configuration of the tools associated with [srsLTE](https://www.srslte.com/). The intention is to cover simulation with srsRAN (without using hardware equipment) and to extend the documentation to the use of generic radio equipment such as USRPs.
 
 1. **[Install srsRAN (UE+eNB) in a Single Machine](Install-srsRAN-UE-and-eNB)**
 
@@ -59,12 +60,12 @@ The purpose of this section of the Wiki is to explain the installation and confi
 2. **[Install the UERANSIM emulator]()**
 
 ## ONF (Open Networking Foundation)
-The purpose of this part of the Wiki is the installation and configuration of ONF tools that are open source and open repositories. The documentation covers, for the moment, the deployment of VOLTHA.
+The purpose of this part of the Wiki is the installation and configuration of ONF tools that are open source and open repositories. The documentation covers, for the moment, the deployment of [VOLTHA](https://opennetworking.org/voltha/).
 
 1. **[Deploy VOLTHA using KinD Voltha](Deploy-VOLTHA-using-KinD-Voltha)**
 
 ## OSM (Open Source MANO)
-The purpose of this Wiki section is to explain the installation and configuration of an orchestration tool such as OSM (Open Source MANO). The documentation covers the installation of OSM, the plugins needed after installation and two orchestration examples, one for VNF and one for CNF.
+The purpose of this Wiki section is to explain the installation and configuration of an orchestration tool such as [OSM (Open Source MANO)](https://osm.etsi.org/docs/user-guide/index.html). The documentation covers the installation of OSM, the plugins needed after installation and two orchestration examples, one for VNF and one for CNF.
 
 1. **[Deploy OSM in a Single Machine](Install-OSM)**
 

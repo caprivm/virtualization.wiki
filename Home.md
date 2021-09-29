@@ -4,11 +4,11 @@ On this home page you will find an index of documentation that addresses the ins
 ## Kubernetes
 This part of this Wiki explains the installation and configuration of Kubernetes-oriented tools. The documentation covers everything from the deployment of a Kubernetes cluster to the deployment of applications that allow persistent storage, load balancing, ingress controller, etc.
 
-1. **[Install kubectl client](kubernetes/Install-Kubernetes-Control-Client.md)**
+1. **[Install kubectl client](Install-Kubernetes-Control-Client)**
 
-2. **[Install Helm v2 or Helm v3 Client](kubernetes/Install-Helm-Client)**
+2. **[Install Helm v2 or Helm v3 Client](Install-Helm-Client)**
 
-3. **[Deploy a Kubernetes Cluster using Kubespray](kubernetes/Deploy-Kubernetes-cluster-using-Kubespray)**
+3. **[Deploy a Kubernetes Cluster using Kubespray](Deploy-Kubernetes-cluster-using-Kubespray)**
 
 ## Magma
 This part of this Wiki is to include all the important information about the installation and deploy of [Facebook Magma core](https://www.magmacore.org/). Here, you will find all the documentation generated through differente installation and deploy tests of the tool.

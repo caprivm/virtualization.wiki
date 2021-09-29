@@ -11,6 +11,7 @@ This page shows how to install a Kubernetes Cluster, using the open source tool 
 | RAM (GB)                  | 4                            |
 | Disk (GB)                 | 50                           |
 | Home user                 | ubuntu                       |
+| Kubespray Tag             | v2.17.0                      |
 
 For practical purposes, in this guide, **3 nodes are configured**. The nodes configured for the Kubernetes cluster have the following dimensioning. It is important to mention that this dimensioning is hardly sufficient. Any added value can improve cluster performance:
 
@@ -218,7 +219,6 @@ kubectl version --short
 helm version
 # version.BuildInfo{Version:"v3.6.0", GitCommit:"7f2df6467771a75f5646b7f12afb408590ed1755", GitTreeState:"clean", GoVersion:"go1.16.3"}
 ```
-
 
 # Troubleshooting
 If any of the `kubectl` or `helm` commands fail, you may have `swap` memory configured on the device from which you launch the commands. Check and disable it:

@@ -16,7 +16,25 @@ This page explains all the steps required to deploy the AGW in a Ubuntu 20.04 VM
 
 The contents of the page are:
 
-[[_TOC_]]
+- [Author](#author)
+- [Description](#description)
+- [Prerequisites](#prerequisites)
+  - [Networking prerequisites and recommendations](#networking-prerequisites-and-recommendations)
+  - [Environment Variables](#environment-variables)
+- [Execute the Preinstall Checking](#execute-the-preinstall-checking)
+- [Create the Configuration Files for AGW Installation](#create-the-configuration-files-for-agw-installation)
+- [Perform the AGW Installation](#perform-the-agw-installation)
+- [Execute a Post-Installation Script](#execute-a-post-installation-script)
+- [Show Services Status](#show-services-status)
+- [How to restart the magma services?](#how-to-restart-the-magma-services)
+  - [Restart `sctpd` for S1 link](#restart-sctpd-for-s1-link)
+- [How to install AGW from `.deb` packages?](#how-to-install-agw-from-deb-packages)
+- [Add two `default via` for the S1 and SGi interfaces](#add-two-default-via-for-the-s1-and-sgi-interfaces)
+- [Troubleshooting](#troubleshooting)
+  - [Fail to Deploy the `ansible-playbook` for magma Installation](#fail-to-deploy-the-ansible-playbook-for-magma-installation)
+  - [The Process Pipelined is not running](#the-process-pipelined-is-not-running)
+  - [Kernel Panic](#kernel-panic)
+  - [File `/etc/postfix/main.cf` not found](#file-etcpostfixmaincf-not-found)
 
 # Prerequisites
 Consider the following for AGW installation.

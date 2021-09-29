@@ -15,7 +15,21 @@ This page explains all the steps required to deploy the orchestrator using Docke
 
 The contents of the page are:
 
-[[_TOC_]]
+- [Author](#author)
+- [Description](#description)
+- [Prerequisites](#prerequisites)
+  - [Environment Variables](#environment-variables)
+- [Build the container images](#build-the-container-images)
+  - [Limit log writing](#limit-log-writing)
+- [Deploy the ochestrator backend containers](#deploy-the-ochestrator-backend-containers)
+  - [Fluentd bad starting](#fluentd-bad-starting)
+- [Deploy the orchestrator frontend containers](#deploy-the-orchestrator-frontend-containers)
+- [Deploy a `crontab` to remove logs](#deploy-a-crontab-to-remove-logs)
+- [Access to NMS UI and Controller API](#access-to-nms-ui-and-controller-api)
+  - [Magma NMS Interface](#magma-nms-interface)
+  - [Magma Controller API](#magma-controller-api)
+- [Publish the container images](#publish-the-container-images)
+- [Cleaning process](#cleaning-process)
 
 # Prerequisites
 Before starting this guide, you should have installed the following tools. You can check the adjacent links if you haven't already:
@@ -32,11 +46,14 @@ export MAGMA_ROOT=~/magma_v1.6
 export MAGMA_TAG=v1.6
 ```
 
+> ## Changes in Source Code
+> Any changes to the source code must be made before compiling the images to create the containers in the registry. This means that **changes should be made at this point**, and do not continue until all changes are made.
+
 First, start up the Docker daemon to log in to the Docker Hub account. Before execute this command **you should have installed Docker** as explained in section [Docker Installation](Docker-Installation). In `password` put your Docker Hub access token.
 ```bash
-docker login
+docker login registry.gitlab.com
 # Login with your Docker ID to push and pull images from Docker Hub. If you don't have a Docker ID, head over to https://hub.docker.com to create one.
-# Username:
+# Username: caprivm
 # Password:
 # Login Succeeded
 ```
@@ -233,7 +250,7 @@ sudo vi ~/.bashrc
 Add the the next variables:
 ```bash
 export PUBLISH=$MAGMA_ROOT/orc8r/tools/docker/publish.sh
-export REGISTRY=docker.io/caprivm
+export REGISTRY=registry.gitlab.com/everis_factory/fbc/magma
 ```
 Now, use `source` for initialice the variables:
 ```bash

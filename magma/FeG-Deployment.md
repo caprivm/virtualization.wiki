@@ -385,23 +385,23 @@ docker-compose exec magmad /usr/local/bin/show_gateway_info.py
 ```
 Go to the Orchestrator API. Based on the [FeG documentation](https://docs.magmacore.org/docs/feg/deploy_install), registration from the NMS GUI is in progress. Now, once you enter the API, you should see the following graphical interface on the screen:
 
-![FeG API Interface](../docs/images/ansible_playbook_error.PNG)
+![FeG API Interface](https://raw.githubusercontent.com/caprivm/virtualization/master/docs/images/feg_registration_APIInterface.PNG)
 
 Go to the **Federation Networks** part and create a new Network using a `POST` method, as shown in the following figure. Make sure the ID you are using for the new network is unique. In this case, a FeG Network with ID `network_2` is created:
 
-![Federation Network Creation](feg_registration_fegNetworkCreation.PNG)
+![Federation Network Creation](https://raw.githubusercontent.com/caprivm/virtualization/master/docs/images/feg_registration_fegNetworkCreation.PNG)
 
 You can validate the creation of the FeG Network by using the `GET` method as shown in the following figure:
 
-![Validate FeG Network Creation](feg_registration_fegNetworkCreationValidation.PNG)
+![Validate FeG Network Creation](https://raw.githubusercontent.com/caprivm/virtualization/master/docs/images/feg_registration_fegNetworkCreationValidation.PNG)
 
 Next to this, create a new `Tier` using the ID of the network you just created. Go to the **Upgrades** part and run a `POST` like the one seen in the following figure. Make sure to use the same ID and, for this case, remove the `gw1` gateway that comes by default in the body.
 
-![Tier Creation](feg_registration_tierCreation.PNG)
+![Tier Creation](https://raw.githubusercontent.com/caprivm/virtualization/master/docs/images/feg_registration_tierCreation.PNG)
 
 Then create the FeG using a `POST` in the **Federation Gateways** section. Make sure to use the same Network ID, Hardware ID, Challenge Key, and Tier from the previous steps. The following image shows this `POST` done from the Orchestrator UI API.
 
-![Federation Gateway Creation](feg_registration_FederationGatewayCreation.PNG)
+![Federation Gateway Creation](https://raw.githubusercontent.com/caprivm/virtualization/master/docs/images/feg_registration_FederationGatewayCreation.PNG)
 
 ## Validate the Registration Process
 You can validate the creation of the FeG by means of a `GET` or by executing the following command from the machine where you created the FeG.
@@ -419,14 +419,14 @@ If an error occurs in the execution of the above command, make sure you have in 
 
 Then, so that the FeG can be seen in the organization's interface in the NMS, it is necessary to enable it from the interface of the `master` NMS. For this, go to https://master.nms.magma.test, search for the organization `magma-test` and in its options, enable the view of the newly created FeG as shown in the following figure:
 
-![Enable FeG in NMS](feg_registration_enableFeGView.PNG)
+![Enable FeG in NMS](https://raw.githubusercontent.com/caprivm/virtualization/master/docs/images/feg_registration_enableFeGView.PNG)
 
 Save your changes and now go to your organization's NMS, in this case https://magma-test.nms.magma.svc.cluster.local/. Login to the interface (default credentials `admin@magma.test/password1234`) and select the network you just created, as shown in the following figure:
 
-![NMS FeG choosing](feg_registration_NMSFeGView.PNG)
+![NMS FeG choosing](https://raw.githubusercontent.com/caprivm/virtualization/master/docs/images/feg_registration_NMSFeGView.PNG)
 
 When selected, you should see the FeG ID plus its Hardware ID on the screen, as shown in the following figure:
 
-![FeG NMS View](feg_registration_NMSFeGViewSelection.PNG)
+![FeG NMS View](https://raw.githubusercontent.com/caprivm/virtualization/master/docs/images/feg_registration_NMSFeGViewSelection.PNG)
 
 Remember that if you have multiple FeG registered, the Orchestrator will select one of these as the primary. In case it is the primary, a star will appear on the screen next to its ID.

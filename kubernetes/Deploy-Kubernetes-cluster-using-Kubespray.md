@@ -2,7 +2,7 @@
   <tr style="border-collapse: collapse; border: none;">
     <td style="border-collapse: collapse; border: none;">
       <a href="https://kubespray.io/#/">
-         <img src="../images/kubespray-logo.png" alt="" border=3 height=40 width=120>
+         <img src="images/kubespray-logo.png" alt="" border=3 height=40 width=120>
          </img>
       </a>
     </td>

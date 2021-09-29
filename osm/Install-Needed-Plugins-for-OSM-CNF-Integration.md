@@ -14,8 +14,8 @@ This page shows how to install the needed plugins to the Kubernetes cluster adde
 
 # Prerequisites
 Before executing the step-by-step of this guide, it is important that in the `deployment-machine` that you have to install the cluster, you have the cluster management tools installed:
-1. [Intall `kubectl`](../gettingStarted/Install-kubernetes-commands-and-Helm)
-2. [Install `helm`](../gettingStarted/Install-kubernetes-commands-and-Helm)
+1. [Intall `kubectl`](../gettingStarted/Install-Kubernetes-Control-Client)
+2. [Install `helm`](../gettingStarted/Install-Helm-Client)
 
 # Install the needed plugins for OSM integration
 In order for the previously installed Kubernetes cluster to be integrated with OSM, it is necessary that you have some `plugins` available.

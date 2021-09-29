@@ -1,17 +1,3 @@
-<table style="border-collapse: collapse; border: none;">
-  <tr style="border-collapse: collapse; border: none;">
-    <td style="border-collapse: collapse; border: none;">
-      <a href="https://kubespray.io/#/">
-         <img src="images/kubespray-logo.png" alt="" border=3 height=40 width=120>
-         </img>
-      </a>
-    </td>
-    <td style="border-collapse: collapse; border: none; vertical-align: center;">
-      <b><font size = "8">Install Kubernetes cluster with Kubespray</font></b>
-    </td>
-  </tr>
-</table>
-
 # Author
 **caprivm** (jcaviede@nttdata.com)
 
@@ -37,13 +23,19 @@ For practical purposes, in this guide, **3 nodes are configured**. The nodes con
 | Home user                 | ubuntu                       |
 
 The contents of the page are:
-
-[[_TOC_]]
+- [Author](#author)
+- [Description](#description)
+- [Prerequisites](#prerequisites)
+  - [Environment Variables](#environment-variables)
+- [Deploy a Kubernetes Cluster](#deploy-a-kubernetes-cluster)
+  - [Config your `Kubernetes nodes`](#config-your-kubernetes-nodes)
+  - [Config your `deployment-machine`](#config-your-deployment-machine)
+- [Troubleshooting](#troubleshooting)
 
 # Prerequisites
 Before executing the step-by-step of this guide, it is important that in the `deployment-machine` that you have to install the cluster, you have the cluster management tools installed:
-1. [Intall `kubectl`](gettingStarted/Install-kubernetes-commands-and-Helm)
-2. [Install `helm`](gettingStarted/Install-kubernetes-commands-and-Helm)
+1. [Intall `kubectl`](../gettingStarted/Install-kubernetes-commands-and-Helm)
+2. [Install `helm`](../gettingStarted/Install-kubernetes-commands-and-Helm)
 
 ## Environment Variables
 The list of environment variables used for this implementation are summarized in the following `exports`:

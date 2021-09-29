@@ -1,17 +1,3 @@
-<table style="border-collapse: collapse; border: none;">
-  <tr style="border-collapse: collapse; border: none;">
-    <td style="border-collapse: collapse; border: none;">
-      <a href="https://www.python.org/">
-         <img src="../images/python-logo.png" alt="" border=3 height=40 width=120>
-         </img>
-      </a>
-    </td>
-    <td style="border-collapse: collapse; border: none; vertical-align: center;">
-      <b><font size = "8">Install Python using pyenv</font></b>
-    </td>
-  </tr>
-</table>
-
 # Author
 **caprivm** (jcaviede@nttdata.com)
 
@@ -27,8 +13,10 @@ This page shows how to install [Python](https://www.python.org/) using [`pyenv`]
 | Home user                 | ubuntu                       |
 
 The contents of the page are:
-
-[[_TOC_]]
+- [Author](#author)
+- [Description](#description)
+- [Install Python usging `pyenv`](#install-python-usging-pyenv)
+- [Install basic Python Packages using `pip3`](#install-basic-python-packages-using-pip3)
 
 # Install Python usging `pyenv`
 Run the following commands to download the `pyenv` repository and install Python. In this case, python 3.7.3 is installed:

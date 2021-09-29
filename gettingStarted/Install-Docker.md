@@ -1,17 +1,3 @@
-<table style="border-collapse: collapse; border: none;">
-  <tr style="border-collapse: collapse; border: none;">
-    <td style="border-collapse: collapse; border: none;">
-      <a href="https://www.docker.com/">
-         <img src="../images/docker-logo.png" alt="" border=3 height=40 width=120>
-         </img>
-      </a>
-    </td>
-    <td style="border-collapse: collapse; border: none; vertical-align: center;">
-      <b><font size = "8">Install docker and docker-compose</font></b>
-    </td>
-  </tr>
-</table>
-
 # Author
 **caprivm** (jcaviede@nttdata.com)
 
@@ -27,8 +13,11 @@ This page shows how to install [docker](https://www.docker.com/) and [docker-com
 | Home user                 | ubuntu                       |
 
 The contents of the page are:
-
-[[_TOC_]]
+- [Author](#author)
+- [Description](#description)
+- [Install Docker](#install-docker)
+- [Install Docker Compose](#install-docker-compose)
+- [(Optional) Configure Docker to start on boot](#optional-configure-docker-to-start-on-boot)
 
 # Install Docker
 To install docker, perform the following steps:

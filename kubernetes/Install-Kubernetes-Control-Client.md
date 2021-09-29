@@ -1,17 +1,3 @@
-<table style="border-collapse: collapse; border: none;">
-  <tr style="border-collapse: collapse; border: none;">
-    <td style="border-collapse: collapse; border: none;">
-      <a href="https://kubernetes.io/">
-         <img src="../images/helm-logo.svg" alt="" border=3 height=40 width=120>
-         </img>
-      </a>
-    </td>
-    <td style="border-collapse: collapse; border: none; vertical-align: center;">
-      <b><font size = "8">Install kubectl</font></b>
-    </td>
-  </tr>
-</table>
-
 # Author
 **caprivm** (jcaviede@nttdata.com)
 
@@ -27,8 +13,9 @@ This page shows how to install some Kubernetes cluster management tools such as 
 | Home user                 | ubuntu                       |
 
 The contents of the page are:
-
-[[_TOC_]]
+- [Author](#author)
+- [Description](#description)
+- [Install `kubectl`](#install-kubectl)
 
 # Install `kubectl`
 Install `kubectl` in your server using the next steps:

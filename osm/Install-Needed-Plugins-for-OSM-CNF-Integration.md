@@ -1,3 +1,22 @@
+# Author
+**caprivm** (jcaviede@nttdata.com)
+
+# Description
+This page shows how to install the needed plugins to the Kubernetes cluster added to OSM. The installation and configuration tasks were done on a server that serve as deployment machine with the following characteristics:
+
+| Feature                   | Value                        |
+|---------------------------|------------------------------|
+| OS Used                   | Ubuntu 18.04 LTS             |
+| vCPU                      | 2                            |
+| RAM (GB)                  | 4                            |
+| Disk (GB)                 | 50                           |
+| Home user                 | ubuntu                       |
+
+# Prerequisites
+Before executing the step-by-step of this guide, it is important that in the `deployment-machine` that you have to install the cluster, you have the cluster management tools installed:
+1. [Intall `kubectl`](../gettingStarted/Install-kubernetes-commands-and-Helm)
+2. [Install `helm`](../gettingStarted/Install-kubernetes-commands-and-Helm)
+
 # Install the needed plugins for OSM integration
 In order for the previously installed Kubernetes cluster to be integrated with OSM, it is necessary that you have some `plugins` available.
 

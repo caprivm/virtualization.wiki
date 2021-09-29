@@ -14,8 +14,18 @@ This page explains all the steps required to deploy FeG in a Ubuntu VM with Dock
 | Magma Tag                 | v1.6                         |
 
 The contents of the page are:
-
-[[_TOC_]]
+- [Author](#author)
+- [Description](#description)
+- [Prerequisites](#prerequisites)
+  - [Environment Variables](#environment-variables)
+- [Build the FeG Containers](#build-the-feg-containers)
+  - [Registry the FeG Containers](#registry-the-feg-containers)
+- [Installing Federation Gateway](#installing-federation-gateway)
+  - [Installation](#installation)
+    - [Show the Containers Status](#show-the-containers-status)
+    - [Add the `session_proxy` environment variables](#add-the-session_proxy-environment-variables)
+- [Registration](#registration)
+  - [Validate the Registration Process](#validate-the-registration-process)
 
 # Prerequisites
 Before starting this guide, you should have installed the following tools. You can check the adjacent links if you haven't already:
@@ -102,10 +112,7 @@ docker login registry.gitlab.com
 # Password:
 # Login Succeeded
 ```
-Make the next changes in the `publish.sh` file:
-```bash
-sudo vi $PUBLISH
-```
+Make the next changes in the `publish.sh` file `sudo vi $PUBLISH`:
 ```diff
 @@ -56,7 +56,7 @@ PROJECT=${COMPOSE_PROJECT_NAME}
 
@@ -136,8 +143,7 @@ Based on the [official documentation](https://docs.magmacore.org/docs/feg/deploy
 - `control_proxy.yml`: This file is used to configure the `magmad` and `control_proxy` services to point toward the appropriate Orchestrator. 
 - `.env`: This file provides any deployment specific environment variables used in the `docker-compose.yml` of the Federation Gateway.
 
-## `control_proxy.yml` example
-A sample configuration is provided below. The `bootstrap_address`, `bootstrap_port`, `controller_address`, and `controller_port` are the parameters that will likely need to be modified.
+A sample configuration of `control_proxy.yml` file is provided below. The `bootstrap_address`, `bootstrap_port`, `controller_address`, and `controller_port` are the parameters that will likely need to be modified.
 
 <p>
 <details>
@@ -187,8 +193,7 @@ allow_http_proxy: True
 </details>
 </p>
 
-## `.env` example
-A sample configuration is provided below.
+A sample configuration of `.env` file is provided below.
 
 <p>
 <details>
@@ -209,8 +214,8 @@ A sample configuration is provided below.
 COMPOSE_PROJECT_NAME=feg
 DOCKER_REGISTRY=registry.gitlab.com/everis_factory/fbc/magma/
 DOCKER_USERNAME=caprivm
-DOCKER_PASSWORD=KxBtWRzGTcKtNsG6mNFW
-IMAGE_VERSION=1.7.0
+DOCKER_PASSWORD=
+IMAGE_VERSION=latest
 GIT_HASH=master
 BUILD_CONTEXT=../../../
 
@@ -246,8 +251,7 @@ PCRF_91_COMPLIANT=1
 </details>
 </p>
 
-## `rootCA.pem` example
-A sample configuration is provided below.
+A sample configuration of `rootCA.pem` file is provided below.
 
 <p>
 <details>
@@ -381,7 +385,7 @@ docker-compose exec magmad /usr/local/bin/show_gateway_info.py
 ```
 Go to the Orchestrator API. Based on the [FeG documentation](https://docs.magmacore.org/docs/feg/deploy_install), registration from the NMS GUI is in progress. Now, once you enter the API, you should see the following graphical interface on the screen:
 
-![First API Interface](feg_registration_APIInterface.PNG)
+[[../images/feg_registration_APIInterface.PNG]]
 
 Go to the **Federation Networks** part and create a new Network using a `POST` method, as shown in the following figure. Make sure the ID you are using for the new network is unique. In this case, a FeG Network with ID `network_2` is created:
 

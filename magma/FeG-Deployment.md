@@ -385,7 +385,7 @@ docker-compose exec magmad /usr/local/bin/show_gateway_info.py
 ```
 Go to the Orchestrator API. Based on the [FeG documentation](https://docs.magmacore.org/docs/feg/deploy_install), registration from the NMS GUI is in progress. Now, once you enter the API, you should see the following graphical interface on the screen:
 
-![FeG API Interface](../images/feg_registration_APIInterface.PNG)
+![FeG API Interface](../docs/images/ansible_playbook_error.PNG)
 
 Go to the **Federation Networks** part and create a new Network using a `POST` method, as shown in the following figure. Make sure the ID you are using for the new network is unique. In this case, a FeG Network with ID `network_2` is created:
 

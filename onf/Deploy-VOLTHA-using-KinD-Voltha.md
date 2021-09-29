@@ -3,7 +3,7 @@
 # Description
 Based on the [ONF official page](https://opennetworking.org/voltha/), VOLTHA (Virtual OLT Hardware Abstraction) is an open source project to create a hardware abstraction for broadband access equipment. It supports the principle of multi-vendor, disaggregated, “any broadband access as a service” for the Central Office. Currently provides a common, vendor agnostic, GPON control and management system, for a set of white-box and vendor-specific PON hardware devices. This is the VOLTHA architecture:
 
-![VOLTHA architecture](https://docs.voltha.org/master/_images/voltha_components.svg)
+![VOLTHA architecture](https://docs.voltha.org/master/_images/voltha_diagram.svg)
 
 This deployment procedure has been tested on a VM with the following characteristics:
 

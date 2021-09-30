@@ -40,18 +40,8 @@ sudo apt-get install -y curl sed jq snapd git
 sudo snap install yq
 ```
 
-Now install `docker` container. After installation restart your session in the VM (exit and login again).
-```bash
-# Install docker container
-sudo apt-get remove docker docker-engine docker.io containerd runc
-sudo apt-get update
-sudo apt-get install apt-transport-https ca-certificates curl gnupg-agent software-properties-common
-curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
-sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable"
-sudo apt-get update
-sudo apt-get install docker-ce docker-ce-cli containerd.io
-sudo usermod -aG docker $USER
-```
+Also, before starting this guide, you should have installed the following tools. You can check the adjacent links if you haven't already:
+- [Install Docker](Install-Docker)
 
 # Deploy `kind-voltha`
 For deploy `kind-voltha`, execute the next commands. Two important things to take account: the term `kind` refers to Kubernetes in Docker, thus if you have an already cluster the flag `DEPLOY_K8S` must be configured as `no`. The second thing is that this guide implements the **TT workflow of VOLTHA**.

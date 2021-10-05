@@ -334,7 +334,7 @@ COMPOSE_PROJECT_NAME=magmalte ${PUBLISH} -r ${REGISTRY} -i magmalte -v ${MAGMA_T
 ```
 In your docker hub account you can validate that the images are already register as can be shown in the next figure:
 
-![Docker Images validation](uploads/validate_container_registration.PNG)
+![Docker Images validation](validate_containerRegistry_uploading_push.PNG)
 
 # Cleaning process
 To clear the deployed containers for the Magma orchestrator and Magma NMS, run the following commands:

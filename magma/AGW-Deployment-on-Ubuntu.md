@@ -540,8 +540,9 @@ sudo service magma@magmad restart
 **NOTE:** Some errors like HTTPv2 503 in status may appear due to missing connection to the orchestrator. Some of them prints messages like `Streaming from the cloud failed!`. See the next section for connect your AGW with the orchestrator.
 
 # How to install AGW from `.deb` packages?
-Another option to install AGW is to use `.deb` packages. For this, follow [this documentation](https://docs.magmacore.org/docs/lte/build_install_magma_pkg_in_agw). Follow the documentation and change the `fab` command to:
+Another option to install AGW is to use `.deb` packages. For this, follow [this documentation](https://docs.magmacore.org/docs/lte/build_install_magma_pkg_in_agw). Also, you need to install [Virtualbox](https://www.virtualbox.org/) and [Vagrant](https://www.vagrantup.com/) as suggested in [this documentation](AGW-AGW-Deployment-using-Vagrant). Follow the documentation and change the `fab` command to:
 ```bash
+cd $MAGMA_ROOT/lte/gateway/
 fab test package:vcs=git && fab copy_packages
 ```
 When the command finishes running, the packages will be created in the `/tmp` folder along with other files:
@@ -552,17 +553,13 @@ ls -1 /tmp
 # packages.tar.gz
 # packages.txt
 ```
-
 The `packages.tar.gz` file contains the `.deb` packages that will be used for the installation. The `magma_version` contains the information about the commit/tag used for generate the packages:
-
 ```bash
 cat /tmp/magma_version
 # Example of output:
 # 1.7.0-1625779552-d6169104
 ```
-
 In this case, the tag is `1.7.0` and the commit is `d6169104`. Finally, the `packages.txt` file lists all packages and them versions:
-
 ```bash
 cat /tmp/packages.txt
 # Example of output:
@@ -579,6 +576,15 @@ cat /tmp/packages.txt
 # python3-jsonschema 3.1.0 python3-jsonschema_3.1.0_all.deb
 # python3-protobuf 3.14.0 python3-protobuf_3.14.0_all.deb
 # python3-webcolors 1.11.1 python3-webcolors_1.11.1_all.deb
+```
+Before installing the packages, create a backup copy of the AGW configuration files.
+> **NOTE:**  Using this type of installation by `.deb` packages rewrites the previous configuration, so it may generate conflicts in the deployment of the `.deb` package.
+
+```bash
+# Make a backup copy of the Magma configuration files
+mkdir ~/magma-configs-backup && cd ~/magma-configs-backup
+mkdir -p etc/magma && sudo cp -R /etc/magma/* etc/magma/.
+mkdir -p var/opt/magma/configs && sudo cp /var/opt/magma/configs/* var/opt/magma/configs/.
 ```
 Take the `.tar.gz` file and pass it to the VM where you want to install Magma. Unzip it and then install the packages:
 ```bash

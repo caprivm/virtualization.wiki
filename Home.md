@@ -43,9 +43,11 @@ This part of this Wiki is to include all the important information about the ins
 
 3. **[Deploy the AGW on Ubuntu](AGW-Deployment-on-Ubuntu)**
 
-4. **[Deploy the FeG using Docker](FeG-Deployment)**
+4. **[Deploy the AGW using Vagrant and Virtualbox](AGW-Deployment-using-Vagrant)**
 
-5. **[Connect the Magma AGW with the Magma Orchestrator](Connect-AGW-with-Orchestrator)**
+5. **[Deploy the FeG using Docker](FeG-Deployment)**
+
+6. **[Connect the Magma AGW with the Magma Orchestrator](Connect-AGW-with-Orchestrator)**
 
 ### srsLTE
 The purpose of this part of the Wiki is to explain the installation and configuration of the tools associated with [srsLTE](https://www.srslte.com/). The intention is to cover simulation with srsRAN (without using hardware equipment) and to extend the documentation to the use of generic radio equipment such as USRPs.

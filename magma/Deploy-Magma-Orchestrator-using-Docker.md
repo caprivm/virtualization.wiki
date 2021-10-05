@@ -117,9 +117,9 @@ Close and save the file. Go with the next steps to deploy the orchestrator.
 # Clone and configure the Magma repository
 First, start up the Docker daemon to log in to the Docker Hub account. Before execute this command **you should have installed Docker** as explained in section [Docker Installation](Docker-Installation). In `password` put your Docker Hub access token.
 ```bash
-docker login registry.gitlab.com
+docker login 
 # Login with your Docker ID to push and pull images from Docker Hub. If you don't have a Docker ID, head over to https://hub.docker.com to create one.
-# Username: caprivm
+# Username:
 # Password:
 # Login Succeeded
 ```

@@ -24,6 +24,7 @@ The contents of the page are:
     - [Add the `session_proxy` environment variables](#add-the-session_proxy-environment-variables)
 - [Registration](#registration)
   - [Validate the Registration Process](#validate-the-registration-process)
+- [Upgrade the FeG deployment](#upgrade-the-feg-deployment)
 
 # Prerequisites
 Before starting this guide, you should have installed the following tools. You can check the adjacent links if you haven't already:
@@ -363,7 +364,6 @@ For the session_proxy to take the necessary changes for the FeG deployment, modi
 After this change, restart the containers using:
 ```bash
 cd /var/opt/magma/docker
-docker-compose down
 docker-compose up -d
 ```
 Verify again the status using `docker ps -a`.
@@ -428,3 +428,21 @@ When selected, you should see the FeG ID plus its Hardware ID on the screen, as 
 ![FeG NMS View](https://raw.githubusercontent.com/caprivm/virtualization/master/docs/images/feg_registration_NMSFeGViewSelection.PNG)
 
 Remember that if you have multiple FeG registered, the Orchestrator will select one of these as the primary. In case it is the primary, a star will appear on the screen next to its ID.
+
+# Upgrade the FeG deployment
+To upgrade the FeG using new containers, you must download the already deployed containers and create a new installation. Follow the steps below for that:
+```bash
+sudo apt update
+cd /var/opt/magma/docker
+docker-compose down
+docker ps -a    # <-- Validate that all docker containers are down
+# CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+cd ~/feg_install
+sudo vi .env    # <-- Modify the version for the new container
+# [...]
+# IMAGE_VERSION=latest
+# [...]
+sudo ./install_gateway.sh feg   # <-- Install the FeG
+cd /var/opt/magma/docker/
+```
+The last step is to [add the `session_proxy` environment variables](#add-the-session_proxy-environment-variables) and male a `docker-compose up -d`.

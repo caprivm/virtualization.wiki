@@ -100,6 +100,11 @@ ls -1 /var/opt/magma/certs/
 # gw_challenge.key
 # rootCA.pem    <--- Certificate for auth to orc8r
 ```
+> **NOTE:** Also, you can transfer the `rootCA.pem` cert using `sftp` or `scp`:
+> ```bash
+> sudo sftp ubuntu@<secrets_ip>:$MAGMA_ROOT/orc8r/cloud/helm/orc8r/charts/secrets/.secrets/certs/rootCA.pem .
+> ```
+
 Next, modify the `/etc/hosts` file in AGW machine for DNS resolution. Be sure to use the IPs assigned by the cluster for each service of interest. In this case, the services are specified in the beginning table:
 ```bash
 sudo vi /etc/hosts
@@ -107,6 +112,13 @@ sudo vi /etc/hosts
 # 192.168.1.248 controller.magma.svc.cluster.local
 # 192.168.1.248 bootstrapper-controller.magma.svc.cluster.local
 # 192.168.1.247 fluentd.magma.svc.cluster.local
+```
+
+Make sure that you have connectivity to the orchestrator services:
+```bash
+ping -c 4 controller.magma.svc.cluster.local
+ping -c 4 bootstrapper-controller.magma.svc.cluster.local
+pinc -c 4 fluentd.magma.svc.cluster.local
 ```
 
 ## Edit `control_proxy.yml`
@@ -195,27 +207,52 @@ When you start all AGW services, the AGW is able to connect with the orchestrato
 1. Using the API that orchestrator provides. 
 2. Using the NMS interface.
 
-In this case, we consider the second option. First, access to the UI. You should see something like the next image:
+In this case, **the second option is considered**. First, access to the UI. You should see something like the next image:
 
 ![NMS First Interface](https://raw.githubusercontent.com/caprivm/virtualization/master/docs/images/NMS_First_Interface.png)
 
-Next, go to **Networks** tab and click here. In the new interface, add a network. In this case, we add `everis_network` like you should see in the figure:
+Once in the NMS, go to the _Administrative Tools_ option:
 
-![NMS Network Tab](https://raw.githubusercontent.com/caprivm/virtualization/master/docs/images/NMS_Network_Tab.png)
+![Administrative Tools](https://raw.githubusercontent.com/caprivm/virtualization/master/docs/images/add_agw_to_orc8r_vagrant_01.PNG)
 
-With the network created, you can go to the **Network Management** option and, next, go to the network that you created in the previous step. These steps are shown in the following figures:
+Next, go to the _Networks_ tab and add a new network.
 
-![Network Management](https://raw.githubusercontent.com/caprivm/virtualization/master/docs/images/NMS_Network_Management.png)
-![Network Created](https://raw.githubusercontent.com/caprivm/virtualization/master/docs/images/NMS_Network_Created.png)
+> **NOTE:** You can have multiple AGWs on the same network.
 
-In the emerged interface, go to the **Equipment** tab and select it. You should see all the AGW that you add to the current network (in this case `everis_network`). Also, you can see the health of each AGW, latency and another statistics. In the up-right part of the UI, select the **Add New** option for add a new AGW:
+![Add Network](https://raw.githubusercontent.com/caprivm/virtualization/master/docs/images/add_agw_to_orc8r_vagrant_02.PNG)
 
-![Add a new AGW](https://raw.githubusercontent.com/caprivm/virtualization/master/docs/images/NMS_Add_AGW.png)
+With the network created, you can go to the _Network Management_ option and, next, go to the network that you created in the previous step. These steps are shown in the following figures:
 
-You should see a new interface where needed some AGW information. Please follow all info considering next:
+![Network Management](https://raw.githubusercontent.com/caprivm/virtualization/master/docs/images/add_agw_to_orc8r_vagrant_03.PNG)
+![Network Created](https://raw.githubusercontent.com/caprivm/virtualization/master/docs/images/add_agw_to_orc8r_vagrant_04.PNG)
+
+In the emerged interface, go to the _Equipment_ tab and select it. You should see all the AGW that you add to the current network. Also, you can see the health of each AGW, latency and another statistics.
+
+![Gateways](https://raw.githubusercontent.com/caprivm/virtualization/master/docs/images/add_agw_to_orc8r_vagrant_05.PNG)
+
+In the up-right part of the UI, select the **Add New** option for add a new AGW:
+
+You should see a new interface where needed some AGW information. 
+
+![Add New Gateway](https://raw.githubusercontent.com/caprivm/virtualization/master/docs/images/add_agw_to_orc8r_vagrant_06.PNG)
+
+Please follow all info considering next:
 * **Gateway Name:** Any. We suggest _lte_everis_
 * **Gateway ID:** Must be unique. We suggest IDs like _agw01_, _agw02_, etc.
-* **Hardware UUID:** Go to AGW VM and run `show_gateway_info.py`. 
+* **Hardware UUID:** Go to AGW VM and run `show_gateway_info.py`. An example of the output is showed below:
+
+```bash
+# In the AGW machine:
+cd && show_gateway_info.py
+# Hardware ID:
+# ------------
+# 9bf9e76c-672a-4b65-a30c-91322f53190a
+# 
+# Challenge Key:
+# -----------
+# MHYwEAYHKoZIzj0CAQYFK4EEACIDYgAEqOCYPNZsubMECAq1xqDjVgY853WFUbZnnA1svln2DP2c9m2KHnQN8lSmxyZWVsL6rqSFeaqRLnn/bq8dbSBFUNPT505OtBgsQnevDsmWoFGfOQtaAe8ga+ZujJzGbPU+
+```
+
 * **Version:** Leave it empty. The orchestrator must be recognize the version when the AGW Check In Successful.
 * **Gateway Description:** Any.
 
@@ -227,42 +264,39 @@ For EPC tab:
 * **DNS Primary:** We suggest leave empty. In any case, it is configurable after.
 * **DNS Secondary:** We suggest leave empty. In any case, it is configurable after.
 
-**NOTE:** If your AGW is connected to an operator's network, use the DNS primary/secondary that they suggest.
+> **NOTE:** If your AGW is connected to an operator's network, use the DNS primary/secondary that they suggest.
 
 For RAN leave it all by default.
 
-In Equipment tab you should see the AGW with a **Good Health**. For example, in this case we add the _lte_everis_ AGW with id _agw02_. You can see that, in NMS interface, this AGW has a good Health.
+In Equipment tab you should see the AGW with a _Good Health_. You can see that, in NMS interface, this AGW has a good Health.
 
-![AGW Status in NMS](https://raw.githubusercontent.com/caprivm/virtualization/master/docs/images/NMS_AGW_Status.png)
+![AGW Status in NMS](https://raw.githubusercontent.com/caprivm/virtualization/master/docs/images/add_agw_to_orc8r_vagrant_07.PNG)
 
-Finally, you can corrobore the connnection status between AGW and Orchestrator using `sudo service magma@* status` command. In the CLI, you should see a `200` response in logs of `control_proxy` service. Use the next commands:
+Finally, you can corrobore the connnection status between AGW and Orchestrator using `sudo service magma@control_proxy status` command. In the CLI, you should see a `200` response in logs of `control_proxy` service. Use the next commands:
 ```bash
 sudo service magma@control_proxy status
-# magma@control_proxy.service - Magma control_proxy service
+# ● magma@control_proxy.service - Magma control_proxy service
 #    Loaded: loaded (/etc/systemd/system/magma@control_proxy.service; disabled; vendor preset: enabled)
-#    Active: active (running) since Thu 2021-04-08 19:26:25 UTC; 2h 6min ago
-#   Process: 7938 ExecStartPre=/usr/bin/env python3 /usr/local/bin/generate_nghttpx_config.py (code=exited, status=0/SUCCESS)
-#  Main PID: 7942 (nghttpx)
+#    Active: active (running) since Mon 2021-05-10 21:38:37 UTC; 2 days ago
+#   Process: 22550 ExecStartPre=/usr/bin/env python3 /usr/local/bin/generate_nghttpx_config.py (code=exited, status=0/SUCCESS)
+#  Main PID: 22582 (nghttpx)
 #     Tasks: 2 (limit: 4915)
-#    Memory: 2.5M (limit: 300.0M)
+#    Memory: 2.7M (limit: 300.0M)
 #    CGroup: /system.slice/system-magma.slice/magma@control_proxy.service
-#            ├─7942 nghttpx --conf /var/opt/magma/tmp/nghttpx.conf
-#            └─7943 nghttpx --conf /var/opt/magma/tmp/nghttpx.conf
-# 
-# Apr 08 21:32:54 agw-magma control_proxy[7942]: 2021-04-08T21:32:54.401Z [127.0.0.1 -> metricsd-controller.magma.test,8443] "POST /magma.orc8r.MetricsController/Collect HTTP/2" 200 5bytes 0.020s
-# Apr 08 21:32:54 agw-magma control_proxy[7942]: 2021-04-08T21:32:54.401Z [127.0.0.1 -> metricsd-controller.magma.test,8443] "POST /magma.orc8r.MetricsController/Collect HTTP/2" 200 5bytes 0.027s
-# Apr 08 21:32:54 agw-magma control_proxy[7942]: 2021-04-08T21:32:54.401Z [127.0.0.1 -> metricsd-controller.magma.test,8443] "POST /magma.orc8r.MetricsController/Collect HTTP/2" 200 5bytes 0.025s
-# Apr 08 21:32:54 agw-magma control_proxy[7942]: 2021-04-08T21:32:54.401Z [127.0.0.1 -> metricsd-controller.magma.test,8443] "POST /magma.orc8r.MetricsController/Collect HTTP/2" 200 5bytes 0.022s
-# Apr 08 21:32:54 agw-magma control_proxy[7942]: 2021-04-08T21:32:54.401Z [127.0.0.1 -> metricsd-controller.magma.test,8443] "POST /magma.orc8r.MetricsController/Collect HTTP/2" 200 5bytes 0.024s
-# Apr 08 21:33:01 agw-magma control_proxy[7942]: 2021-04-08T21:33:01.162Z [127.0.0.1 -> streamer-controller.magma.test,8443] "POST /magma.orc8r.Streamer/GetUpdates HTTP/2" 200 7bytes 0.028
-# Apr 08 21:33:01 agw-magma control_proxy[7942]: 2021-04-08T21:33:01.162Z [127.0.0.1 -> state-controller.magma.test,8443] "POST /magma.orc8r.StateService/ReportStates HTTP/2" 200 5bytes 0.014s
-# Apr 08 21:33:01 agw-magma control_proxy[7942]: 2021-04-08T21:33:01.162Z [127.0.0.1 -> streamer-controller.magma.test,8443] "POST /magma.orc8r.Streamer/GetUpdates HTTP/2" 200 7bytes 0.011s 
-# Apr 08 21:33:01 agw-magma control_proxy[7942]: 2021-04-08T21:33:01.162Z [127.0.0.1 -> streamer-controller.magma.test,8443] "POST /magma.orc8r.Streamer/GetUpdates HTTP/2" 200 7bytes 0.011s
-# Apr 08 21:33:01 agw-magma control_proxy[7942]: 2021-04-08T21:33:01.162Z [127.0.0.1 -> streamer-controller.magma.test,8443] "POST /magma.orc8r.Streamer/GetUpdates HTTP/2" 200 7bytes 0.008s
-```
-The next figure shown the same result with the `200` response highlighted.
+#            ├─22582 nghttpx --conf /var/opt/magma/tmp/nghttpx.conf
+#            └─22594 nghttpx --conf /var/opt/magma/tmp/nghttpx.conf
 
-![AGW and Orchestrator Connection](https://raw.githubusercontent.com/caprivm/virtualization/master/docs/images/AGW_Controller_200_status.png)
+# May 13 16:31:09 magma-dev control_proxy[22582]: 2021-05-13T16:31:09.069Z [127.0.0.1 -> metricsd-controller.magma.test,8443] "POST /magma.orc8r.MetricsController/Collect HTTP/2" 200 5bytes 0.030s
+# May 13 16:31:09 magma-dev control_proxy[22582]: 2021-05-13T16:31:09.069Z [127.0.0.1 -> metricsd-controller.magma.test,8443] "POST /magma.orc8r.MetricsController/Collect HTTP/2" 200 5bytes 0.038s
+# May 13 16:31:09 magma-dev control_proxy[22582]: 2021-05-13T16:31:09.069Z [127.0.0.1 -> metricsd-controller.magma.test,8443] "POST /magma.orc8r.MetricsController/Collect HTTP/2" 200 5bytes 0.038s
+# May 13 16:31:09 magma-dev control_proxy[22582]: 2021-05-13T16:31:09.069Z [127.0.0.1 -> metricsd-controller.magma.test,8443] "POST /magma.orc8r.MetricsController/Collect HTTP/2" 200 5bytes 0.042s
+# May 13 16:31:09 magma-dev control_proxy[22582]: 2021-05-13T16:31:09.069Z [127.0.0.1 -> metricsd-controller.magma.test,8443] "POST /magma.orc8r.MetricsController/Collect HTTP/2" 200 5bytes 0.043s
+# May 13 16:31:20 magma-dev control_proxy[22582]: 2021-05-13T16:31:20.479Z [127.0.0.1 -> streamer-controller.magma.test,8443] "POST /magma.orc8r.Streamer/GetUpdates HTTP/2" 200 2054bytes 0.022s
+# May 13 16:31:33 magma-dev control_proxy[22582]: 2021-05-13T16:31:33.682Z [127.0.0.1 -> streamer-controller.magma.test,8443] "POST /magma.orc8r.Streamer/GetUpdates HTTP/2" 200 287bytes 0.019s
+# May 13 16:31:41 magma-dev control_proxy[22582]: 2021-05-13T16:31:41.716Z [127.0.0.1 -> streamer-controller.magma.test,8443] "POST /magma.orc8r.Streamer/GetUpdates HTTP/2" 200 67bytes 0.013s
+# May 13 16:31:41 magma-dev control_proxy[22582]: 2021-05-13T16:31:41.716Z [127.0.0.1 -> streamer-controller.magma.test,8443] "POST /magma.orc8r.Streamer/GetUpdates HTTP/2" 200 31bytes 0.012s
+# May 13 16:31:41 magma-dev control_proxy[22582]: 2021-05-13T16:31:41.716Z [127.0.0.1 -> streamer-controller.magma.test,8443] "POST /magma.orc8r.Streamer/GetUpdates HTTP/2" 200 7bytes 0.010s
+```
 
 # Troubleshooting
 This section is dedicated to reporting the known issues behind connecting the AGW to the orchestrator on Kubernetes.

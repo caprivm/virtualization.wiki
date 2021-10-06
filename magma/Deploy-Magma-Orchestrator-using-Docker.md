@@ -22,7 +22,6 @@ The contents of the page are:
 - [Build the container images](#build-the-container-images)
   - [Limit log writing](#limit-log-writing)
 - [Deploy the ochestrator backend containers](#deploy-the-ochestrator-backend-containers)
-  - [Fluentd bad starting](#fluentd-bad-starting)
 - [Deploy the orchestrator frontend containers](#deploy-the-orchestrator-frontend-containers)
 - [Deploy a `crontab` to remove logs](#deploy-a-crontab-to-remove-logs)
 - [Access to NMS UI and Controller API](#access-to-nms-ui-and-controller-api)
@@ -30,6 +29,8 @@ The contents of the page are:
   - [Magma Controller API](#magma-controller-api)
 - [Publish the container images](#publish-the-container-images)
 - [Cleaning process](#cleaning-process)
+- [Troubleshooting](#troubleshooting)
+  - [Fluentd bad starting](#fluentd-bad-starting)
 
 # Prerequisites
 Before starting this guide, you should have installed the following tools. You can check the adjacent links if you haven't already:
@@ -56,36 +57,36 @@ cd $MAGMA_ROOT/lte/cloud/go/lte/lte_bands.go
 sudo vi lte_bands.go
 ```
 Add the next lines in the file:
-```go
+```diff
 var bands = [...]LTEBand{
         // FDDMode
         {ID: 1, Mode: FDDMode, StartEarfcnDl: 0, StartEarfcnUl: 18000, CountEarfcn: 600},
         {ID: 2, Mode: FDDMode, StartEarfcnDl: 600, StartEarfcnUl: 18600, CountEarfcn: 600},
         {ID: 3, Mode: FDDMode, StartEarfcnDl: 1200, StartEarfcnUl: 19200, CountEarfcn: 750},
         {ID: 4, Mode: FDDMode, StartEarfcnDl: 1950, StartEarfcnUl: 19950, CountEarfcn: 450},
-        {ID: 5, Mode: FDDMode, StartEarfcnDl: 2400, StartEarfcnUl: 20400, CountEarfcn: 250},
-        {ID: 6, Mode: FDDMode, StartEarfcnDl: 2650, StartEarfcnUl: 20560, CountEarfcn: 100},
-        {ID: 7, Mode: FDDMode, StartEarfcnDl: 2750, StartEarfcnUl: 20750, CountEarfcn: 700},
-        {ID: 8, Mode: FDDMode, StartEarfcnDl: 3450, StartEarfcnUl: 21450, CountEarfcn: 350},
-        {ID: 9, Mode: FDDMode, StartEarfcnDl: 3800, StartEarfcnUl: 21800, CountEarfcn: 350},
-        {ID: 10, Mode: FDDMode, StartEarfcnDl: 4150, StartEarfcnUl: 22150, CountEarfcn: 600},
-        {ID: 11, Mode: FDDMode, StartEarfcnDl: 4750, StartEarfcnUl: 22750, CountEarfcn: 260},
-        {ID: 12, Mode: FDDMode, StartEarfcnDl: 5010, StartEarfcnUl: 23010, CountEarfcn: 170},
-        {ID: 13, Mode: FDDMode, StartEarfcnDl: 5180, StartEarfcnUl: 23180, CountEarfcn: 100},
-        {ID: 14, Mode: FDDMode, StartEarfcnDl: 5280, StartEarfcnUl: 23280, CountEarfcn: 450},
-        {ID: 17, Mode: FDDMode, StartEarfcnDl: 5730, StartEarfcnUl: 23730, CountEarfcn: 120},
-        {ID: 18, Mode: FDDMode, StartEarfcnDl: 5850, StartEarfcnUl: 23850, CountEarfcn: 150},
-        {ID: 19, Mode: FDDMode, StartEarfcnDl: 6000, StartEarfcnUl: 24000, CountEarfcn: 150},
-        {ID: 20, Mode: FDDMode, StartEarfcnDl: 6150, StartEarfcnUl: 24150, CountEarfcn: 300},
-        {ID: 21, Mode: FDDMode, StartEarfcnDl: 6450, StartEarfcnUl: 24450, CountEarfcn: 150},
-        {ID: 22, Mode: FDDMode, StartEarfcnDl: 6600, StartEarfcnUl: 24600, CountEarfcn: 900},
-        {ID: 23, Mode: FDDMode, StartEarfcnDl: 7500, StartEarfcnUl: 25500, CountEarfcn: 200},
-        {ID: 24, Mode: FDDMode, StartEarfcnDl: 7700, StartEarfcnUl: 25700, CountEarfcn: 340},
-        {ID: 25, Mode: FDDMode, StartEarfcnDl: 8040, StartEarfcnUl: 26040, CountEarfcn: 650},
-        {ID: 26, Mode: FDDMode, StartEarfcnDl: 8690, StartEarfcnUl: 26690, CountEarfcn: 350},
-        {ID: 27, Mode: FDDMode, StartEarfcnDl: 9040, StartEarfcnUl: 27040, CountEarfcn: 170},
++       {ID: 5, Mode: FDDMode, StartEarfcnDl: 2400, StartEarfcnUl: 20400, CountEarfcn: 250},
++       {ID: 6, Mode: FDDMode, StartEarfcnDl: 2650, StartEarfcnUl: 20560, CountEarfcn: 100},
++       {ID: 7, Mode: FDDMode, StartEarfcnDl: 2750, StartEarfcnUl: 20750, CountEarfcn: 700},
++       {ID: 8, Mode: FDDMode, StartEarfcnDl: 3450, StartEarfcnUl: 21450, CountEarfcn: 350},
++       {ID: 9, Mode: FDDMode, StartEarfcnDl: 3800, StartEarfcnUl: 21800, CountEarfcn: 350},
++       {ID: 10, Mode: FDDMode, StartEarfcnDl: 4150, StartEarfcnUl: 22150, CountEarfcn: 600},
++       {ID: 11, Mode: FDDMode, StartEarfcnDl: 4750, StartEarfcnUl: 22750, CountEarfcn: 260},
++       {ID: 12, Mode: FDDMode, StartEarfcnDl: 5010, StartEarfcnUl: 23010, CountEarfcn: 170},
++       {ID: 13, Mode: FDDMode, StartEarfcnDl: 5180, StartEarfcnUl: 23180, CountEarfcn: 100},
++       {ID: 14, Mode: FDDMode, StartEarfcnDl: 5280, StartEarfcnUl: 23280, CountEarfcn: 450},
++       {ID: 17, Mode: FDDMode, StartEarfcnDl: 5730, StartEarfcnUl: 23730, CountEarfcn: 120},
++       {ID: 18, Mode: FDDMode, StartEarfcnDl: 5850, StartEarfcnUl: 23850, CountEarfcn: 150},
++       {ID: 19, Mode: FDDMode, StartEarfcnDl: 6000, StartEarfcnUl: 24000, CountEarfcn: 150},
++       {ID: 20, Mode: FDDMode, StartEarfcnDl: 6150, StartEarfcnUl: 24150, CountEarfcn: 300},
++       {ID: 21, Mode: FDDMode, StartEarfcnDl: 6450, StartEarfcnUl: 24450, CountEarfcn: 150},
++       {ID: 22, Mode: FDDMode, StartEarfcnDl: 6600, StartEarfcnUl: 24600, CountEarfcn: 900},
++       {ID: 23, Mode: FDDMode, StartEarfcnDl: 7500, StartEarfcnUl: 25500, CountEarfcn: 200},
++       {ID: 24, Mode: FDDMode, StartEarfcnDl: 7700, StartEarfcnUl: 25700, CountEarfcn: 340},
++       {ID: 25, Mode: FDDMode, StartEarfcnDl: 8040, StartEarfcnUl: 26040, CountEarfcn: 650},
++       {ID: 26, Mode: FDDMode, StartEarfcnDl: 8690, StartEarfcnUl: 26690, CountEarfcn: 350},
++       {ID: 27, Mode: FDDMode, StartEarfcnDl: 9040, StartEarfcnUl: 27040, CountEarfcn: 170},
         {ID: 28, Mode: FDDMode, StartEarfcnDl: 9210, StartEarfcnUl: 27210, CountEarfcn: 450},
-        {ID: 71, Mode: FDDMode, StartEarfcnDl: 68586, StartEarfcnUl: 133122, CountEarfcn: 350},
++       {ID: 71, Mode: FDDMode, StartEarfcnDl: 68586, StartEarfcnUl: 133122, CountEarfcn: 350},
         // TDDMode
         {ID: 33, Mode: TDDMode, StartEarfcnDl: 36000, CountEarfcn: 200},
         {ID: 34, Mode: TDDMode, StartEarfcnDl: 36200, CountEarfcn: 150},
@@ -130,10 +131,7 @@ sudo apt install git -y
 git clone https://github.com/magma/magma.git $MAGMA_ROOT
 cd $MAGMA_ROOT
 git checkout $MAGMA_TAG
-```
-You can check if you chose the correct branch using the following command:
-```bash
-cd $MAGMA_ROOT
+# You can check if you chose the correct branch using the following command:
 git branch
 #   master
 # * v1.6
@@ -154,22 +152,37 @@ cd $MAGMA_ROOT/orc8r/cloud/docker
 sudo vi docker-compose.metrics.yml
 ```
 In `prometheus` service add the next lines:
-```yaml
-    logging:
-      driver: "json-file"
-      options:
-        max-file: "5"
-        max-size: "100m"
+```diff
+    prometheus:
+    image: prom/prometheus:v2.20.1
+    ports:
+      - 9090:9090/tcp
+    volumes:
+      - $PWD/../../../orc8r/cloud/docker/metrics-configs:/etc/prometheus:ro
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--web.enable-lifecycle'
++   restart: always
++   logging:
++     driver: "json-file"
++     options:
++       max-file: "5"
++       max-size: "100m"
 ```
 Next:
 ```bash
+cd $MAGMA_ROOT/orc8r/cloud/docker
 sudo vi docker-compose.yml
 ```
 In `postgres` service add the next lines:
-```yaml
-    logging:
-      options:
-        max-size: 10m
+```diff
+    postgres:
+    image: postgres
++   logging:
++     options:
++       max-size: 10m
+[...]
 ```
 
 # Deploy the ochestrator backend containers
@@ -177,11 +190,8 @@ After build, deploy the backend orchestrator applications using the next command
 ```bash
 cd $MAGMA_ROOT/orc8r/cloud/docker
 ./run.py --metrics
-```
-Wait until the command finish. After finished, in the folder `$MAGMA_ROOT/.cache/test_certs/` you should see the certificates (if not, wait an additional couple of minutes). An example for the expected output is:
-```bash
-cd $MAGMA_ROOT/.cache/test_certs/
-ls -1
+# Wait until the command finish. After finished, you should see the certificates
+ls -1 $MAGMA_ROOT/.cache/test_certs/.
 # admin_operator.key.pem
 # admin_operator.pem
 # admin_operator.pfx
@@ -198,35 +208,18 @@ ls -1
 # vpn_ca.key
 ```
 
-Remember that the certs are in `$MAGMA_ROOT/.cache/test_certs/`. Please consider download the `admin_operator.pfx` to import and add the client cert to keychain. The password for the cert is `magma`. If you use Firefox, you'll have to import this `admin_operator.pfx` file into your browser's installed client certificates. See [here](https://support.globalsign.com/digital-certificates/digital-certificate-installation/install-client-digital-certificate-firefox-windows) for instructions.
-
-## Fluentd bad starting
-It is normal that the `fluentd` container does not start after the execution of the command `./run.py --metrics`. So, this problem is related to certificate permissions. Execute the next commands to start the container without any issue:
-```bash
-cd $MAGMA_ROOT/.cache/test_certs/
-sudo chmod 644 * && cd
-docker restart fluentd
-```
-After this you can see the `fluentd` container in `Up` status using `docker ps -a` command.
+> **NOTE:** Please consider download the `admin_operator.pfx` to import and add the client cert to keychain. The password for the cert is `magma`. If you use Firefox, you'll have to import this `admin_operator.pfx` file into your browser's installed client certificates. See [here](https://support.globalsign.com/digital-certificates/digital-certificate-installation/install-client-digital-certificate-firefox-windows) for instructions.
 
 # Deploy the orchestrator frontend containers
 To deploy the rest of the orchestrator containers, build and deploy the frontend containers:
 ```bash
 cd $MAGMA_ROOT/nms/app/packages/magmalte
 docker-compose build magmalte
-```
-Next, Magma provides a frontend service for configuring and monitoring the networks named NMS (Network Management System). To set up the NMS:
-```bash
-cd $MAGMA_ROOT/nms/app/packages/magmalte/
+# To set up the NMS
 docker-compose up -d
-```
-Wait a couple of minutes to up all features. It is important to wait for the `magmalte_magmalte` container status to be health. To validate use the next command:
-```bash
-docker ps -a | grep magmalte_magmalte | awk  '{ print $10 }'
-# (healthy)
-```
-Next, execute:
-```bash
+# Wait a couple of minutes to up all features. Validate the health
+docker ps -a | grep magmalte_magmalte | awk  '{ print $10 }'  # <-- The output must be (healthy)
+# Create the user: admin@magma.test password: password1234
 ./scripts/dev_setup.sh
 ```
 When the script finishes, you can execute the next command for validate the state of the containers.
@@ -290,18 +283,18 @@ Now, go to your web browser (Firefox was tested) and access to https://magma-tes
 ## Magma NMS Interface
 When you access to https://magma-test/ you should see the next interface:
 
-![magma-test interface](uploads/nms_ui_login.png)
+![magma-test interface](https://raw.githubusercontent.com/caprivm/virtualization/master/docs/images/nms_ui_login.png)
 
 Now, when you access to NMS (default credentials are `admin@magma.test/password1234`) you should see the next interface:
 
-![magma-test interface once login](uploads/nms_ui_login_access.png)
+![magma-test interface once login](https://raw.githubusercontent.com/caprivm/virtualization/master/docs/images/nms_ui_login_access.png)
 
 You can navigate through the graphical interface by following the recommendations provided in the [official Magma documentation](https://docs.magmacore.org/docs/nms/overview).
 
 ## Magma Controller API
 Please note that you must import the certificate `admin_operator.pfx` in your browser. The certificate password is `magma`. When you access to https://magma-test:9443/apidocs/v1/ you should see the following interface:
 
-![magma API interface](uploads/apicontroller_ui.png)
+![magma API interface](https://raw.githubusercontent.com/caprivm/virtualization/master/docs/images/apicontroller_ui.png)
 
 For an idea of how the API can be used, check out [this magma documentation](https://docs.magmacore.org/docs/feg/federated_fwa_setup_guide). Although the documentation in this link is for the Federation Gateway, it gives an idea of how the API can be used.
 
@@ -309,20 +302,12 @@ For an idea of how the API can be used, check out [this magma documentation](htt
 
 > **NOTE:** This step is necessary only if the images have not been published before.
 
-The [Magma repository](https://github.com/magma/magma) provide some scripts to build and publish images to Docker Hub account. Before use, it's necessary define some environment variables:
-```bash
-sudo vi ~/.bashrc
-```
-Add the the next variables:
+The [Magma repository](https://github.com/magma/magma) provide some scripts to build and publish images to Docker Hub account. Before use, it's necessary define some environment variables. Add the the next variables:
 ```bash
 export PUBLISH=$MAGMA_ROOT/orc8r/tools/docker/publish.sh
-export REGISTRY=registry.gitlab.com/everis_factory/fbc/magma
+export REGISTRY=docker.io/caprivm
 ```
-Now, use `source` for initialice the variables:
-```bash
-source ~/.bashrc
-```
-You can validate the variables using `echo $PUBLISH`, `echo $REGISTRY`, `echo $MAGMA_TAG` and `echo $MAGMA_ROOT` in terminal. Wait until the deployment finish. Next, execute the next command to registry only the **controller** and **nginx** containers images:
+Once the deployment finish, execute the next command to registry only the **controller** and **nginx** containers images:
 ```bash
 cd $MAGMA_ROOT/orc8r/cloud/docker
 for image in controller nginx ; do ${PUBLISH} -r ${REGISTRY} -i ${image} -v ${MAGMA_TAG} ; done
@@ -334,16 +319,13 @@ COMPOSE_PROJECT_NAME=magmalte ${PUBLISH} -r ${REGISTRY} -i magmalte -v ${MAGMA_T
 ```
 In your docker hub account you can validate that the images are already register as can be shown in the next figure:
 
-![Docker Images validation](validate_containerRegistry_uploading_push.PNG)
+![Docker Images validation](https://raw.githubusercontent.com/caprivm/virtualization/master/docs/images/validate_containerRegistry_uploading_push.PNG)
 
 # Cleaning process
 To clear the deployed containers for the Magma orchestrator and Magma NMS, run the following commands:
 ```bash
 docker stop $(docker ps -a -q)
 docker rm $(docker ps -a -q)
-```
-You can also delete all stored containers and Docker configurations during the build process:
-```bash
 docker system prune --all
 # WARNING! This will remove:
 #   - all stopped containers
@@ -351,5 +333,17 @@ docker system prune --all
 #   - all images without at least one container associated to them
 #   - all build cache
 
-# Are you sure you want to continue? [y/N]
+# Are you sure you want to continue? [y/N] y
 ```
+
+# Troubleshooting
+These are some errors that have been detected with this type of installation.
+
+## Fluentd bad starting
+It is normal that the `fluentd` container does not start after the execution of the command `./run.py --metrics`. So, this problem is related to certificate permissions. Execute the next commands to start the container without any issue:
+```bash
+cd $MAGMA_ROOT/.cache/test_certs/
+sudo chmod 644 * && cd
+docker restart fluentd
+```
+After this you can see the `fluentd` container in `Up` status using `docker ps -a` command.

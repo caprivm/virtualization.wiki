@@ -436,7 +436,6 @@ sudo apt update
 cd /var/opt/magma/docker
 docker-compose down
 docker ps -a    # <-- Validate that all docker containers are down
-# CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
 cd ~/feg_install
 sudo vi .env    # <-- Modify the version for the new container
 # [...]

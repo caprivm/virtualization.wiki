@@ -537,10 +537,13 @@ sudo service sctpd stop
 sudo service magma@magmad restart
 ```
 
-**NOTE:** Some errors like HTTPv2 503 in status may appear due to missing connection to the orchestrator. Some of them prints messages like `Streaming from the cloud failed!`. See the next section for connect your AGW with the orchestrator.
+> **NOTE:** Some errors like HTTPv2 503 in status may appear due to missing connection to the orchestrator. Some of them prints messages like `Streaming from the cloud failed!`. See the next section for connect your AGW with the orchestrator.
 
 # How to install AGW from `.deb` packages?
-Another option to install AGW is to use `.deb` packages. For this, follow [this documentation](https://docs.magmacore.org/docs/lte/build_install_magma_pkg_in_agw). Also, you need to install [Virtualbox](https://www.virtualbox.org/) and [Vagrant](https://www.vagrantup.com/) as suggested in [this documentation](AGW-AGW-Deployment-using-Vagrant). Follow the documentation and change the `fab` command to:
+Another option to install AGW is to use `.deb` packages. For this, follow [this documentation](https://docs.magmacore.org/docs/lte/build_install_magma_pkg_in_agw). Prerequisites:
+
+- Install [Virtualbox](https://www.virtualbox.org/) and [Vagrant](https://www.vagrantup.com/) as suggested [here](AGW-AGW-Deployment-using-Vagrant).
+
 ```bash
 cd $MAGMA_ROOT/lte/gateway/
 fab test package:vcs=git && fab copy_packages
@@ -553,7 +556,7 @@ ls -1 /tmp
 # packages.tar.gz
 # packages.txt
 ```
-The `packages.tar.gz` file contains the `.deb` packages that will be used for the installation. The `magma_version` contains the information about the commit/tag used for generate the packages:
+The `packages.tar.gz` file contains the `.deb` packages that will be used for the installation. The `magma_version` contains the information about the tag/commit used for generate the packages:
 ```bash
 cat /tmp/magma_version
 # Example of output:
@@ -588,21 +591,24 @@ mkdir -p var/opt/magma/configs && sudo cp /var/opt/magma/configs/* var/opt/magma
 ```
 Take the `.tar.gz` file and pass it to the VM where you want to install Magma. Unzip it and then install the packages:
 ```bash
-tar -zxvf packages.tar.gz
+mkdir -p ~/magma-configs-backup/magma-packages
+tar -zxvf packages.tar.gz -C ~/magma-configs-backup/magma-packages/
 # Verify the magma packages installed before
 sudo apt list --installed | grep magma
 # Uninstall old packages of magma
 sudo apt-get remove --purge magma magma-sctpd
 sudo apt list --installed | grep magma
 # Install new packages
+cd ~/magma-configs-backup/magma-packages
 sudo apt -f install magma-sctpd_1.7.0-1625779552-d6169104_amd64.deb
 sudo apt -f install magma_1.7.0-1625779552-d6169104_amd64.deb
 ```
-**NOTE:** If during installation you are asked to overwrite settings, accept this option and overwrite the old settings.
+> **NOTE:** If during installation you are asked to overwrite settings, accept this option and overwrite the old settings.
 
-In this installation example, only the magma-sctpd and magma packages are considered. The other packages will be required only if the dependency does not exist in the VM. After this you can restart the services and validate the status:
+In this installation example, only the `magma-sctpd` and `magma` packages are considered. The other packages will be required only if the dependency does not exist in the VM. After this you can restart the services and validate the status:
 ```bash
 sudo service magma@* stop
+sudo service sctpd stop
 sudo service magma@magmad restart
 sudo service magma@* status
 ```
@@ -631,11 +637,11 @@ This section provides some known bugs in the tool that have been covered before.
 ## Fail to Deploy the `ansible-playbook` for magma Installation
 When the `ansible-playbook` is in `ovs_deploy : Installing magma.` task, it's possible that the CLI shows the next error.
 
-![ansible_playbook_task_error](uploads/installing_magma_task1_error.png)
+![ansible_playbook_task_error](https://raw.githubusercontent.com/caprivm/virtualization/master/docs/images/installing_magma_task1_error.png)
 
 If yes, for solving this problem execute `apt --fix-broken install -y` in `root` user and next, execute `sudo dpkg -i --force-overwrite <filename>` which `<filename>` refers to the name of `.deb` package that the `--fix-broken install` command report as an error (execute the command for each packet with error). For instance, when run this commands, CLI shows the next broken packages:
 
-![broken_packages_install_magma_ansible](uploads/broken_packages.png)
+![broken_packages_install_magma_ansible](https://raw.githubusercontent.com/caprivm/virtualization/master/docs/images/broken_packages.png)
 
 Then, for fixing these packages run first `sudo dpkg -i --force-overwrite /var/cache/apt/archives/oai-nettle_2.5-1_amd64.deb`, next execute again `apt --fix-broken install -y` (yes for all questions if any is made during upgrade). Then execute `sudo dpkg -i --force-overwrite /var/cache/apt/archives/oai-gnutls_3.1.23-1_amd64.deb` for the other package and run again `apt --fix-broken install -y`. Note that the commands are executed in any order that packages broken was reported.
 
@@ -653,7 +659,7 @@ Then, for fixing these packages run first `sudo dpkg -i --force-overwrite /var/c
 ```
 With these changes, try again to deploy `ovs_deploy`. Wait for deploy and the expected result is in the next figure:
 
-![ovs_deply_result](uploads/ovs_deploy_result.png)
+![ovs_deply_result](https://raw.githubusercontent.com/caprivm/virtualization/master/docs/images/ovs_deploy_result.png)
 
 ## The Process Pipelined is not running
 

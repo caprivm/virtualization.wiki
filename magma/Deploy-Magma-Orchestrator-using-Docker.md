@@ -153,6 +153,7 @@ sudo vi docker-compose.metrics.yml
 ```
 In `prometheus` service add the next lines:
 ```diff
+[...]
     prometheus:
     image: prom/prometheus:v2.20.1
     ports:
@@ -169,6 +170,7 @@ In `prometheus` service add the next lines:
 +     options:
 +       max-file: "5"
 +       max-size: "100m"
+[...]
 ```
 Next:
 ```bash
@@ -177,6 +179,7 @@ sudo vi docker-compose.yml
 ```
 In `postgres` service add the next lines:
 ```diff
+[...]
     postgres:
     image: postgres
 +   logging:
@@ -225,28 +228,25 @@ docker ps -a | grep magmalte_magmalte | awk  '{ print $10 }'  # <-- The output m
 When the script finishes, you can execute the next command for validate the state of the containers.
 ```bash
 docker ps -a
-```
-Output:
-```bash
-CONTAINER ID   IMAGE                                                 COMMAND                  CREATED      STATUS                  PORTS                                                                                                                                                    NAMES
-bc49228c1bb1   nginx                                                 "/docker-entrypoint.…"   3 days ago   Up 3 days               80/tcp, 0.0.0.0:443->443/tcp, :::443->443/tcp                                                                                                            magmalte_nginx-proxy_1
-7fe71628d1c9   magmalte_magmalte                                     "docker-entrypoint.s…"   3 days ago   Up 3 days (healthy)     0.0.0.0:8081->8081/tcp, :::8081->8081/tcp                                                                                                                magmalte_magmalte_1
-e74cf9a0a611   mariadb:10.4.12                                       "docker-entrypoint.s…"   3 days ago   Up 3 days (healthy)     3306/tcp                                                                                                                                                 magmalte_mariadb_1
-07f0b89d4395   60d16b088c54                                          "/bin/bash -lc 'echo…"   3 days ago   Exited (0) 3 days ago                                                                                                                                                            orc8r_test_1
-f2bd0099041b   orc8r_controller                                      "/bin/sh -c '/usr/lo…"   3 days ago   Up 3 days                                                                                                                                                                        orc8r_controller_1
-93bc68f06830   orc8r_fluentd                                         "tini -- /bin/entryp…"   3 days ago   Up 3 days               5140/tcp, 0.0.0.0:24224-24225->24224-24225/tcp, 0.0.0.0:24224-24225->24224-24225/udp, :::24224-24225->24224-24225/tcp, :::24224-24225->24224-24225/udp   fluentd
-021eb61abe05   docker.elastic.co/kibana/kibana:7.3.1                 "/usr/local/bin/dumb…"   3 days ago   Up 3 days               0.0.0.0:5601->5601/tcp, :::5601->5601/tcp                                                                                                                orc8r_kibana_1
-3571640d032c   prom/prometheus:v2.20.1                               "/bin/prometheus --c…"   3 days ago   Up 3 days               0.0.0.0:9090->9090/tcp, :::9090->9090/tcp                                                                                                                orc8r_prometheus_1
-88e1be6184b7   postgres                                              "docker-entrypoint.s…"   3 days ago   Up 3 days               0.0.0.0:5432->5432/tcp, :::5432->5432/tcp                                                                                                                orc8r_postgres_1
-5c59542f7135   grafana/grafana:6.6.2                                 "/run.sh"                3 days ago   Up 3 days               0.0.0.0:3000->3000/tcp, :::3000->3000/tcp                                                                                                                orc8r_user-grafana_1
-0b5591b8e058   prom/alertmanager                                     "/bin/alertmanager -…"   3 days ago   Up 3 days               0.0.0.0:9093->9093/tcp, :::9093->9093/tcp                                                                                                                orc8r_alertmanager_1
-82749a24dffb   facebookincubator/alertmanager-configurer:1.0.0       "alertmanager_config…"   3 days ago   Up 3 days                                                                                                                                                                        orc8r_alertmanager-configurer_1
-3e4039c54b10   facebookincubator/prometheus-edge-hub:1.1.0           "prometheus-edge-hub…"   3 days ago   Up 3 days               0.0.0.0:9091-9092->9091-9092/tcp, :::9091-9092->9091-9092/tcp                                                                                            orc8r_prometheus-cache_1
-59ac4c893d8f   orc8r_nginx                                           "/bin/sh -c '/usr/lo…"   3 days ago   Up 3 days               80/tcp, 0.0.0.0:9443->9443/tcp, :::9443->9443/tcp, 0.0.0.0:7443->8443/tcp, :::7443->8443/tcp, 0.0.0.0:7444->8444/tcp, :::7444->8444/tcp                  orc8r_nginx_1
-2d4698b762e5   docker.elastic.co/elasticsearch/elasticsearch:7.3.1   "/usr/local/bin/dock…"   3 days ago   Up 3 days               0.0.0.0:9200->9200/tcp, :::9200->9200/tcp, 0.0.0.0:9300->9300/tcp, :::9300->9300/tcp                                                                     elasticsearch
-b0fa840f0546   facebookincubator/prometheus-configurer:1.0.0         "prometheus_configur…"   3 days ago   Up 3 days                                                                                                                                                                        orc8r_prometheus-configurer_1
-893e39575fca   postgres                                              "docker-entrypoint.s…"   3 days ago   Up 3 days               0.0.0.0:5433->5432/tcp, :::5433->5432/tcp                                                                                                                orc8r_postgres_test_1
-74278cd1ceb1   mariadb:10.2                                          "docker-entrypoint.s…"   3 days ago   Up 3 days               3306/tcp                                                                                                                                                 orc8r_maria_1
+# CONTAINER ID   IMAGE                                                 COMMAND                  CREATED      STATUS                  PORTS                                                                                                                                                    NAMES
+# bc49228c1bb1   nginx                                                 "/docker-entrypoint.…"   3 days ago   Up 3 days               80/tcp, 0.0.0.0:443->443/tcp, :::443->443/tcp                                                                                                            magmalte_nginx-proxy_1
+# 7fe71628d1c9   magmalte_magmalte                                     "docker-entrypoint.s…"   3 days ago   Up 3 days (healthy)     0.0.0.0:8081->8081/tcp, :::8081->8081/tcp                                                                                                                magmalte_magmalte_1
+# e74cf9a0a611   mariadb:10.4.12                                       "docker-entrypoint.s…"   3 days ago   Up 3 days (healthy)     3306/tcp                                                                                                                                                 magmalte_mariadb_1
+# 07f0b89d4395   60d16b088c54                                          "/bin/bash -lc 'echo…"   3 days ago   Exited (0) 3 days ago                                                                                                                                                            orc8r_test_1
+# f2bd0099041b   orc8r_controller                                      "/bin/sh -c '/usr/lo…"   3 days ago   Up 3 days                                                                                                                                                                        orc8r_controller_1
+# 93bc68f06830   orc8r_fluentd                                         "tini -- /bin/entryp…"   3 days ago   Up 3 days               5140/tcp, 0.0.0.0:24224-24225->24224-24225/tcp, 0.0.0.0:24224-24225->24224-24225/udp, :::24224-24225->24224-24225/tcp, :::24224-24225->24224-24225/udp   fluentd
+# 021eb61abe05   docker.elastic.co/kibana/kibana:7.3.1                 "/usr/local/bin/dumb…"   3 days ago   Up 3 days               0.0.0.0:5601->5601/tcp, :::5601->5601/tcp                                                                                                                orc8r_kibana_1
+# 3571640d032c   prom/prometheus:v2.20.1                               "/bin/prometheus --c…"   3 days ago   Up 3 days               0.0.0.0:9090->9090/tcp, :::9090->9090/tcp                                                                                                                orc8r_prometheus_1
+# 88e1be6184b7   postgres                                              "docker-entrypoint.s…"   3 days ago   Up 3 days               0.0.0.0:5432->5432/tcp, :::5432->5432/tcp                                                                                                                orc8r_postgres_1
+# 5c59542f7135   grafana/grafana:6.6.2                                 "/run.sh"                3 days ago   Up 3 days               0.0.0.0:3000->3000/tcp, :::3000->3000/tcp                                                                                                                orc8r_user-grafana_1
+# 0b5591b8e058   prom/alertmanager                                     "/bin/alertmanager -…"   3 days ago   Up 3 days               0.0.0.0:9093->9093/tcp, :::9093->9093/tcp                                                                                                                orc8r_alertmanager_1
+# 82749a24dffb   facebookincubator/alertmanager-configurer:1.0.0       "alertmanager_config…"   3 days ago   Up 3 days                                                                                                                                                                        orc8r_alertmanager-configurer_1
+# 3e4039c54b10   facebookincubator/prometheus-edge-hub:1.1.0           "prometheus-edge-hub…"   3 days ago   Up 3 days               0.0.0.0:9091-9092->9091-9092/tcp, :::9091-9092->9091-9092/tcp                                                                                            orc8r_prometheus-cache_1
+# 59ac4c893d8f   orc8r_nginx                                           "/bin/sh -c '/usr/lo…"   3 days ago   Up 3 days               80/tcp, 0.0.0.0:9443->9443/tcp, :::9443->9443/tcp, 0.0.0.0:7443->8443/tcp, :::7443->8443/tcp, 0.0.0.0:7444->8444/tcp, :::7444->8444/tcp                  orc8r_nginx_1
+# 2d4698b762e5   docker.elastic.co/elasticsearch/elasticsearch:7.3.1   "/usr/local/bin/dock…"   3 days ago   Up 3 days               0.0.0.0:9200->9200/tcp, :::9200->9200/tcp, 0.0.0.0:9300->9300/tcp, :::9300->9300/tcp                                                                     elasticsearch
+# b0fa840f0546   facebookincubator/prometheus-configurer:1.0.0         "prometheus_configur…"   3 days ago   Up 3 days                                                                                                                                                                        orc8r_prometheus-configurer_1
+# 893e39575fca   postgres                                              "docker-entrypoint.s…"   3 days ago   Up 3 days               0.0.0.0:5433->5432/tcp, :::5433->5432/tcp                                                                                                                orc8r_postgres_test_1
+# 74278cd1ceb1   mariadb:10.2                                          "docker-entrypoint.s…"   3 days ago   Up 3 days               3306/tcp                                                                                                                                                 orc8r_maria_1
 ```
 If get any issue in containers status, execute `docker restart $(docker ps -a -q)` to restart all containers and verify. 
 

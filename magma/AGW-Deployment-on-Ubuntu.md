@@ -543,7 +543,7 @@ sudo service magma@magmad restart
 Another option to install AGW is to use `.deb` packages. For this, follow [this documentation](https://docs.magmacore.org/docs/lte/build_install_magma_pkg_in_agw). Prerequisites:
 
 - Install [Virtualbox](https://www.virtualbox.org/) and [Vagrant](https://www.vagrantup.com/) as suggested [here](AGW-AGW-Deployment-using-Vagrant).
-- Install Python as suggested in [this link](Install-Python-using-pyenv)
+- Install Python as suggested in [this link](Install-Python-using-pyenv).
 
 Remove before the vagrant box installed:
 ```bash
@@ -610,8 +610,8 @@ sudo apt-get remove --purge magma magma-sctpd
 sudo apt list --installed | grep magma
 # Install new packages
 cd ~/magma-configs-backup/magma-packages
-sudo apt -f install magma-sctpd_1.7.0-1625779552-d6169104_amd64.deb
-sudo apt -f install magma_1.7.0-1625779552-d6169104_amd64.deb
+sudo apt -f install ./magma-sctpd_1.7.0-1625779552-d6169104_amd64.deb
+sudo apt -f install ./magma_1.7.0-1625779552-d6169104_amd64.deb
 ```
 > **NOTE:** If during installation you are asked to overwrite settings, accept this option and overwrite the old settings.
 
@@ -647,7 +647,7 @@ This section provides some known bugs in the tool that have been covered before.
 ## Fail to Deploy the `ansible-playbook` for magma Installation
 When the `ansible-playbook` is in `ovs_deploy : Installing magma.` task, it's possible that the CLI shows the next error.
 
-![ansible_playbook_task_error](https://raw.githubusercontent.com/caprivm/virtualization/master/docs/images/installing_magma_task1_error.PNG)
+![ansible_playbook_task_error](https://raw.githubusercontent.com/caprivm/virtualization/master/docs/images/installing_magma_task1.PNG)
 
 If yes, for solving this problem execute `apt --fix-broken install -y` in `root` user and next, execute `sudo dpkg -i --force-overwrite <filename>` which `<filename>` refers to the name of `.deb` package that the `--fix-broken install` command report as an error (execute the command for each packet with error). For instance, when run this commands, CLI shows the next broken packages:
 

@@ -35,7 +35,7 @@ In this case, consider the next environment variables before continue the proced
 ```bash
 export MAGMA_ROOT=~/magma_v1.6
 export CUSTOM_MAGMA_TAG=v1.6
-export CUSTOM_REGISTRY=registry.gitlab.com/everis_factory/fbc/magma
+export CUSTOM_REGISTRY=docker.io/caprivm
 ```
 
 > ## Changes in Source Code
@@ -142,8 +142,6 @@ Based on the [official documentation](https://docs.magmacore.org/docs/feg/deploy
 - `control_proxy.yml`: This file is used to configure the `magmad` and `control_proxy` services to point toward the appropriate Orchestrator. 
 - `.env`: This file provides any deployment specific environment variables used in the `docker-compose.yml` of the Federation Gateway.
 
-A sample configuration of `control_proxy.yml` file is provided below. The `bootstrap_address`, `bootstrap_port`, `controller_address`, and `controller_port` are the parameters that will likely need to be modified.
-
 <p>
 <details>
 <summary>control_proxy.yml (example)</summary>
@@ -191,8 +189,6 @@ allow_http_proxy: True
 ```
 </details>
 </p>
-
-A sample configuration of `.env` file is provided below.
 
 <p>
 <details>
@@ -250,8 +246,6 @@ PCRF_91_COMPLIANT=1
 </details>
 </p>
 
-A sample configuration of `rootCA.pem` file is provided below.
-
 <p>
 <details>
 <summary>rootCA.pem (example)</summary>
@@ -287,10 +281,8 @@ The installation is done using the `install_gateway.sh` script located at `$MAGM
 mkdir -p ~/feg_install && cd ~/feg_install
 sudo cp $MAGMA_ROOT/orc8r/tools/docker/install_gateway.sh .
 # Create or copy the above control_proxy.yml, .env and rootCA.pem files
-sudo vi control_proxy.yml
-sudo vi .env
-sudo vi rootCA.pem
 ```
+> **NOTE:** Create or copy the above `control_proxy.yml`, `.env` and `rootCA.pem` files.
 Before install, edit the next lines in `install_gateway.sh` file:
 ```diff
 # Ensure this script hasn't changed

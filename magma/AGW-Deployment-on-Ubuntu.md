@@ -543,7 +543,17 @@ sudo service magma@magmad restart
 Another option to install AGW is to use `.deb` packages. For this, follow [this documentation](https://docs.magmacore.org/docs/lte/build_install_magma_pkg_in_agw). Prerequisites:
 
 - Install [Virtualbox](https://www.virtualbox.org/) and [Vagrant](https://www.vagrantup.com/) as suggested [here](AGW-AGW-Deployment-using-Vagrant).
+- Install Python as suggested in [this link](Install-Python-using-pyenv)
 
+Remove before the vagrant box installed:
+```bash
+cd $MAGMA_ROOT/lte/gateway
+vagrant halt magma      # Shutdown the machine
+vagrant destroy magma   # Delete the machine
+vagrant box remove magmacore/magma_dev      # Remove the vbox image from vagrant repo
+vagrant up magma --provision                # Provision again the machine with updates or changes
+```
+Deploy the magma into the vagrant box:
 ```bash
 cd $MAGMA_ROOT/lte/gateway/
 fab test package:vcs=git && fab copy_packages
@@ -637,11 +647,11 @@ This section provides some known bugs in the tool that have been covered before.
 ## Fail to Deploy the `ansible-playbook` for magma Installation
 When the `ansible-playbook` is in `ovs_deploy : Installing magma.` task, it's possible that the CLI shows the next error.
 
-![ansible_playbook_task_error](https://raw.githubusercontent.com/caprivm/virtualization/master/docs/images/installing_magma_task1_error.png)
+![ansible_playbook_task_error](https://raw.githubusercontent.com/caprivm/virtualization/master/docs/images/installing_magma_task1_error.PNG)
 
 If yes, for solving this problem execute `apt --fix-broken install -y` in `root` user and next, execute `sudo dpkg -i --force-overwrite <filename>` which `<filename>` refers to the name of `.deb` package that the `--fix-broken install` command report as an error (execute the command for each packet with error). For instance, when run this commands, CLI shows the next broken packages:
 
-![broken_packages_install_magma_ansible](https://raw.githubusercontent.com/caprivm/virtualization/master/docs/images/broken_packages.png)
+![broken_packages_install_magma_ansible](https://raw.githubusercontent.com/caprivm/virtualization/master/docs/images/broken_packages.PNG)
 
 Then, for fixing these packages run first `sudo dpkg -i --force-overwrite /var/cache/apt/archives/oai-nettle_2.5-1_amd64.deb`, next execute again `apt --fix-broken install -y` (yes for all questions if any is made during upgrade). Then execute `sudo dpkg -i --force-overwrite /var/cache/apt/archives/oai-gnutls_3.1.23-1_amd64.deb` for the other package and run again `apt --fix-broken install -y`. Note that the commands are executed in any order that packages broken was reported.
 
@@ -659,7 +669,7 @@ Then, for fixing these packages run first `sudo dpkg -i --force-overwrite /var/c
 ```
 With these changes, try again to deploy `ovs_deploy`. Wait for deploy and the expected result is in the next figure:
 
-![ovs_deply_result](https://raw.githubusercontent.com/caprivm/virtualization/master/docs/images/ovs_deploy_result.png)
+![ovs_deply_result](https://raw.githubusercontent.com/caprivm/virtualization/master/docs/images/ovs_deploy_result.PNG)
 
 ## The Process Pipelined is not running
 

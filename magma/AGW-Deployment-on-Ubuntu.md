@@ -35,7 +35,8 @@ The contents of the page are:
   - [File `/etc/postfix/main.cf` not found](#file-etcpostfixmaincf-not-found)
 
 # Prerequisites
-Consider the following for AGW installation.
+Before starting this guide, you should have installed the following tools. You can check the adjacent links if you haven't already:
+- [Install Python 3.7.3](Install-Python-using-pyenv)
 
 ## Networking prerequisites and recommendations
 Prerequisites for installing Magma:
@@ -548,6 +549,9 @@ Another option to install AGW is to use `.deb` packages. For this, follow [this 
 Remove before the vagrant box installed:
 ```bash
 cd $MAGMA_ROOT/lte/gateway
+# First desroy the machine
+vagrant global-status
+# Remove the box
 vagrant halt magma      # Shutdown the machine
 vagrant destroy magma   # Delete the machine
 vagrant box remove magmacore/magma_dev      # Remove the vbox image from vagrant repo

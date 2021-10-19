@@ -33,8 +33,8 @@ The contents of the page are:
 
 # Prerequisites
 Before executing the step-by-step of this guide, it is important that in the `deployment-machine` that you have to install the cluster, you have the cluster management tools installed:
-1. [Intall `kubectl`](Install-Kubernetes-Control-Client)
-2. [Install `helm`](Install-Helm-Client)
+- [Intall `kubectl`](Install-Kubernetes-Control-Client)
+- [Install `helm`](Install-Helm-Client)
 
 ## Environment Variables
 The list of environment variables used for this implementation are summarized in the following `exports`:

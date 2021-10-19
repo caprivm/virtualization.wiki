@@ -27,9 +27,11 @@ This part of this Wiki explains the installation and configuration of Kubernetes
 
 3. **[Deploy a Kubernetes Cluster using Kubespray](Deploy-Kubernetes-cluster-using-Kubespray)**
 
-4. **[Deploy a File System for PersitentVolume and PersistentVolumeClaim creation using LongHorn](Deploy-File-System-using-longhorn)**
+4. **[Deploy a Kubernetes Cluster using Minikube](Deploy-Kubernetes-using-Minikube)**
 
-5. **[Deploy a LoadBalancer service using MetalLB](Deploy-LB-using-MetalLB)**
+5. **[Deploy a File System for PersitentVolume and PersistentVolumeClaim creation using LongHorn](Deploy-File-System-using-longhorn)**
+
+6. **[Deploy a LoadBalancer service using MetalLB](Deploy-LB-using-MetalLB)**
 
 ## 4G Tools Documentation
 The purpose of this section of the Wiki is to explain the installation and configuration of tools that are commonly used for the implementation of a 4G core, including simulation tools that allow to test the core.

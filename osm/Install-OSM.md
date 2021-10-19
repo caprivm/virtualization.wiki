@@ -106,7 +106,13 @@ docker ps -a
 # Create a VIM for Orchestration
 In this case, we use OpenStack VIM. OpenStack provides an Identity API on `:5000` port. Also, into OpenStack a tenant, a user and a management network must be created. After this, is possible to create the VIM in OSM. Use the next command:
 ```bash
-osm vim-create --name <VIM_name_in_OSM> --user <user> --password <password> --auth_url http://<OpenStack_IP>:5000/v3/ --tenant "<tenant_name>" --account_type openstack --config='{management_network_name: <mgmt_network>}' --description "VIM for OSM"
+osm vim-create --name <VIM_name_in_OSM> \
+  --user <user> --password <password> \
+  --auth_url http://<OpenStack_IP>:5000/v3/ \
+  --tenant "<tenant_name>" \
+  --account_type openstack \
+  --config='{management_network_name: <mgmt_network>}' \
+  --description "VIM for OSM"
 ```
 For validating the VIM creation in OSM use:
 ```bash

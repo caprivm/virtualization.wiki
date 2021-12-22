@@ -47,16 +47,16 @@ The configuration used for **UE** in this experiment is as follows. Adjust it ba
 
 # Prerequisites
 Before starting this guide, you should have installed the following tools. You can check the adjacent links if you haven't already:
-- [Deploy the Magma Orchestrator using Docker](Install-Docker)
+- [Deploy the Magma Orchestrator using Docker](Deploy-Magma-Orchestrator-using-Docker)
 
 ## Verifying CPU Compatibility
 For the USRP to be able to radiate, the CPU must support AVX. Checking this is simple:
 ```bash
 cat /proc/cpuinfo | grep --color flags | grep --color avx
-# flags           : fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ht tm pbe syscall nx rdtscp lm constant_tsc arch_perfmon pebs bts nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx est tm2 ssse3 cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic popcnt tsc_deadline_timer xsave ------>avx<------ lahf_lm epb pti ssbd ibrs ibpb stibp tpr_shadow vnmi flexpriority ept vpid xsaveopt dtherm arat pln pts md_clear flush_l1d
-# flags           : fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ht tm pbe syscall nx rdtscp lm constant_tsc arch_perfmon pebs bts nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx est tm2 ssse3 cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic popcnt tsc_deadline_timer xsave ------>avx<------ lahf_lm epb pti ssbd ibrs ibpb stibp tpr_shadow vnmi flexpriority ept vpid xsaveopt dtherm arat pln pts md_clear flush_l1d
-# flags           : fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ht tm pbe syscall nx rdtscp lm constant_tsc arch_perfmon pebs bts nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx est tm2 ssse3 cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic popcnt tsc_deadline_timer xsave ------>avx<------ lahf_lm epb pti ssbd ibrs ibpb stibp tpr_shadow vnmi flexpriority ept vpid xsaveopt dtherm arat pln pts md_clear flush_l1d
-# flags           : fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ht tm pbe syscall nx rdtscp lm constant_tsc arch_perfmon pebs bts nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx est tm2 ssse3 cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic popcnt tsc_deadline_timer xsave ------>avx<------ lahf_lm epb pti ssbd ibrs ibpb stibp tpr_shadow vnmi flexpriority ept vpid xsaveopt dtherm arat pln pts md_clear flush_l1d
+# flags: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ht tm pbe syscall nx rdtscp lm constant_tsc arch_perfmon pebs bts nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx est tm2 ssse3 cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic popcnt tsc_deadline_timer xsave ------>avx<------ lahf_lm epb pti ssbd ibrs ibpb stibp tpr_shadow vnmi flexpriority ept vpid xsaveopt dtherm arat pln pts md_clear flush_l1d
+# flags: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ht tm pbe syscall nx rdtscp lm constant_tsc arch_perfmon pebs bts nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx est tm2 ssse3 cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic popcnt tsc_deadline_timer xsave ------>avx<------ lahf_lm epb pti ssbd ibrs ibpb stibp tpr_shadow vnmi flexpriority ept vpid xsaveopt dtherm arat pln pts md_clear flush_l1d
+# flags: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ht tm pbe syscall nx rdtscp lm constant_tsc arch_perfmon pebs bts nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx est tm2 ssse3 cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic popcnt tsc_deadline_timer xsave ------>avx<------ lahf_lm epb pti ssbd ibrs ibpb stibp tpr_shadow vnmi flexpriority ept vpid xsaveopt dtherm arat pln pts md_clear flush_l1d
+# flags: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ht tm pbe syscall nx rdtscp lm constant_tsc arch_perfmon pebs bts nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx est tm2 ssse3 cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic popcnt tsc_deadline_timer xsave ------>avx<------ lahf_lm epb pti ssbd ibrs ibpb stibp tpr_shadow vnmi flexpriority ept vpid xsaveopt dtherm arat pln pts md_clear flush_l1d
 ```
 Another very important aspect to validate is that USRPs use CPU times to emulate the radiation frequency. In CPUs that are old (in my case, I tested <2011), they usually have a drawback at the time of radiating (when executing `sudo oai-ran.enb`) that manifests itself with the error: `Illegal instruction (core dumped)` error. Consider executing the following command:
 ```bash
@@ -84,7 +84,7 @@ sudo lshw | grep -i -A 3 -B 3 -i cpu
 ```
 Compare this information with that provided in this issue: https://github.com/facebookresearch/demucs/issues/134
 
-Also, you can use the following links to understand the root cause of a Core Dumped problem:
+Also, you can use the following links to understand the root cause of a `Illegal instruction (core dumped)` problem:
 - https://github.com/tensorflow/tensorflow/issues/45744
 - https://github.com/XENONnT/base_environment/issues/433
 
@@ -133,7 +133,7 @@ uhd_find_devices
 ```
 
 ## Building and Installing UHD from source
-https://files.ettus.com/manual/page_build_guide.html
+**_Reference:_** _https://files.ettus.com/manual/page_build_guide.html_
 
 You can install the USRP dependencies from its source code. This way, if you make any changes to the code, you can regenerate it here. However, this procedure is more time-consuming and usually has a higher degree of complexity:
 ```bash
@@ -151,7 +151,7 @@ sudo ldconfig
 ```
 
 ### Setup Udev for USB (Linux)
-https://files.ettus.com/manual/page_transport.html#transport_usb_udev
+**_Reference:_** _https://files.ettus.com/manual/page_transport.html#transport_usb_udev_
 
 On Linux, Udev handles USB plug and unplug events. The following commands install a Udev rule so that non-root users may access the device:
 ```bash

@@ -48,6 +48,6 @@ The hardware and software for the Magma orchestrator was tested on this:
 | Magma Tag                 | v1.6                         |
 
 # Deploy the LTE environment
-Given the number of steps under consideration and how graphical the deployment of this environment is, a video tutorial (in Spanish) is provided to simulate the LTE environment:
+Given the number of steps under consideration and how graphical the deployment of this environment is, a video tutorial (in Spanish) is provided to simulate the LTE environment.
 
-**Videotutorial link:** https://youtu.be/ve2jKymE-pI
+> **Videotutorial link:** https://youtu.be/ve2jKymE-pI

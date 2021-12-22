@@ -19,10 +19,12 @@ The hardware and software it was tested on a single-machine with the next consid
 
 ## vEPC (Magma) consideration:
 **_Reference:_** **_[Deploy the AGW on Ubuntu](AGW-Deployment-on-Ubuntu)_**
+
 **_Reference:_** **_[Deploy the Magma Orchestrator using Docker](Deploy-Magma-Orchestrator-using-Docker)_**
+
 **_Reference:_** **_[Connect the Magma AGW with the Magma Orchestrator](Connect-AGW-with-Orchestrator)_**
 
-The hardware and software for the AGW was tested on is:
+The hardware and software for the AGW was tested on this:
 
 | Feature                   | Value                           |
 |---------------------------|---------------------------------|
@@ -34,7 +36,7 @@ The hardware and software for the AGW was tested on is:
 | Home user                 | ubuntu                          |
 | Magma Tag                 | v1.6                            |
 
-The hardware and software for the Magma orchestrator was tested on is: 
+The hardware and software for the Magma orchestrator was tested on this: 
 
 | Feature                   | Value                        |
 |---------------------------|------------------------------|

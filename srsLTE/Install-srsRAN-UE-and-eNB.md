@@ -12,6 +12,8 @@ This page explains all the steps required to deploy the srsRAN (UE+eNB) in a sin
 | Home user                 | ubuntu                       |
 | srsLTE Tag                | master                       |
 
+**Videotutorial** (in spanish) of this procedure is available in: https://youtu.be/yTZOPhK3_9Q
+
 The contents of the page are:
 - [Description](#description)
 - [ZeroMQ Application](#zeromq-application)

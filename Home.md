@@ -56,6 +56,12 @@ The purpose of this part of the Wiki is to explain the installation and configur
 
 1. **[Install srsRAN (UE+eNB) in a Single Machine](Install-srsRAN-UE-and-eNB)**
 
+### 4G Environment
+
+1. **[Deploy an LTE Environment using srsRAN (UE+eNB) and Magma](Deploy-an-LTE-Environment-using-srsLTE-and-Magma)**
+
+2. **[Deploy an LTE Environment using USRP and Magma](Deploy-an-LTE-Environment-using-USRP-and-Magma)**
+
 ## 5G Tools Documentation
 The purpose of this section of the Wiki is to explain the installation and configuration of tools that are commonly used for the implementation of a 5G core, including simulation tools that allow to test the core.
 

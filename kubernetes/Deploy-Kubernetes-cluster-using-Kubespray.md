@@ -5,18 +5,18 @@ This page shows how to install a Kubernetes Cluster, using the open source tool 
 
 | Feature                   | Value                        |
 |---------------------------|------------------------------|
-| OS Used                   | Ubuntu 18.04 LTS             |
+| OS Used                   | Ubuntu 20.04 LTS             |
 | vCPU                      | 2                            |
 | RAM (GB)                  | 4                            |
 | Disk (GB)                 | 50                           |
 | Home user                 | ubuntu                       |
-| Kubespray Tag             | v2.17.0                      |
+| Kubespray Tag             | v2.18.0                      |
 
-For practical purposes, in this guide, **3 nodes are configured**. The nodes configured for the Kubernetes cluster have the following dimensioning. It is important to mention that this dimensioning is hardly sufficient. Any added value can improve cluster performance:
+For practical purposes, in this guide, **3 nodes are configured** (1 master node, 2 worker nodes). The nodes configured for the Kubernetes cluster have the following dimensioning. It is important to mention that this dimensioning is hardly sufficient. Any added value can improve cluster performance:
 
 | Feature                   | Value                        |
 |---------------------------|------------------------------|
-| OS Used                   | Ubuntu 18.04 LTS             |
+| OS Used                   | Ubuntu 20.04 LTS             |
 | vCPU                      | 4                            |
 | RAM (GB)                  | 8                            |
 | Disk (GB)                 | 80                           |
@@ -40,17 +40,17 @@ Before executing the step-by-step of this guide, it is important that in the `de
 The list of environment variables used for this implementation are summarized in the following `exports`:
 ```bash
 export NODE_USER="ubuntu"
-export KUBESPRAY_TAG="v2.17.0"
+export KUBESPRAY_TAG="v2.18.0"
 export CLUSTER_NAME="myk8s_cluster"
-export NODES_HOSTNAME_PREFIX="compute"
+export NODES_HOSTNAME_PREFIX="k8scompute-"
 ```
 To make this guide more practical, three nodes are deployed in virtual machines with the following IPs:
 
 | Node                   | IP                       |
 |------------------------|--------------------------|
-| <node-1>               | 192.168.1.10             |
-| <node-2>               | 192.168.1.20             |
-| <node-3>               | 192.168.1.30             |
+| node-1                 | 192.168.1.10             |
+| node-2                 | 192.168.1.20             |
+| node-3                 | 192.168.1.30             |
 
 **NOTE:** Replace or configure each of the variables according to your environment.
 
@@ -60,11 +60,18 @@ This section shows how to deploy a Kubernetes cluster using open source tools su
 ## Config your `Kubernetes nodes`
 On each of the nodes arranged for the Kubernetes deployment:
 ```bash
-# Add user to root privileges
-sudo vi /etc/sudoers
-# Add the next line
-ubuntu  ALL=(ALL) NOPASSWD:ALL
 sudo apt update && sudo apt upgrade -y
+sudo apt install vim
+sudo visudo
+```
+Add the next line:
+```diff
+# User privilege specification
+root    ALL=(ALL:ALL) ALL
++ ubuntu  ALL=(ALL) NOPASSWD:ALL
+
+# Members of the admin group may gain root privileges
+%admin ALL=(ALL) ALL
 ```
 
 ## Config your `deployment-machine`
@@ -83,12 +90,23 @@ ssh $NODE_USER@192.168.1.30
 Create an `alias` in your deployment machine for each node so that you can access it more easily:
 ```bash
 sudo vi ~/.bashrc
-# Add the next lines
-# ...
-# alias k8scompute-1='ssh $NODE_USER@192.168.1.10'
-# alias k8scompute-2='ssh $NODE_USER@192.168.1.20'
-# alias k8scompute-2='ssh $NODE_USER@192.168.1.30'
-# ....
+```
+Add the next lines:
+```diff
+#export GCC_COLORS='error=01;31:warning=01;35:note=01;36:caret=01;32:locus=01:quote=01'
+
+# some more ls aliases
+alias ll='ls -alF'
+alias la='ls -A'
+alias l='ls -CF'
++ alias k8scompute-1='ssh $NODE_USER@192.168.1.10'
++ alias k8scompute-2='ssh $NODE_USER@192.168.1.20'
++ alias k8scompute-2='ssh $NODE_USER@192.168.1.30'
+
+# Add an "alert" alias for long running commands.  Use like so:
+```
+Load the new alias:
+```bash
 source ~/.bashrc
 ```
 Install the Python prerequisites on this machine:
@@ -101,38 +119,59 @@ Clone and configure the Kubespray repository:
 # Clone Kubespray repository
 cd && git clone https://github.com/kubernetes-sigs/kubespray.git ~/kubespray
 cd ~/kubespray && git checkout tags/$KUBESPRAY_TAG -b $KUBESPRAY_TAG
-# Install dependencies from ``requirements.txt``
-# In the Entel environment it is necessary use the proxy variable
+# Install dependencies from requirements.txt
 sudo pip3 install -r requirements.txt
-# Copy ``inventory/sample`` as ``inventory/onf``
+# Copy inventory/sample as inventory/$CLUSTER_NAME
 cp -rfp inventory/sample inventory/$CLUSTER_NAME
-# declare IPs of the ubuntu nodes (staging)
+# declare IPs of the ubuntu nodes
 declare -a IPS=(192.168.1.10 192.168.1.20 192.168.1.30)
+# Update the ansible inventory with the variables related to the nodes
+HOST_PREFIX=$NODES_HOSTNAME_PREFIX KUBE_MASTERS=1 CONFIG_FILE=inventory/$CLUSTER_NAME/hosts.yml python3 contrib/inventory_builder/inventory.py ${IPS[@]}
 ```
-Now, to deploy a full cluster, some additional variables may be needed. The configuration file is usually delivered as an external variable to the `ansible-playbook` used for cluster deployment. For a cluster to be integrated with OSM, create a `deploy_ansible_vars.yaml` file:
+Now, to deploy a full cluster, some additional variables may be needed. The configuration file is usually delivered as an external variable to the `ansible-playbook` used for cluster deployment. For a cluster to be integrated with OSM, create a `deploy_ansible_vars.yaml` file. Create the file:
+```bash
+sudo vim ~/kubespray/inventory/$CLUSTER_NAME/deploy_ansible_vars.yaml
+```
+Add the next lines:
 ```yaml
-ansible_user: $NODE_USER
-bootstrap_os: $NODE_USER
+# Ansible variables
+ansible_user: ubuntu
+bootstrap_os: ubuntu
 
+# App variables
 helm_enabled: true
+kubevirt_enabled: false
+
+# Networking configuration
 kube_network_plugin: calico
 kube_network_plugin_multus: true
-
-kube_apiserver_port: 6443
 kube_pods_subnet: 10.233.64.0/18
+kube_apiserver_port: 6443
 kube_network_node_prefix: 24
 kube_service_addresses: 10.233.0.0/18
-kubeadm_control_plane: "true"
-etcd_kubeadm_enabled: true
 kube_proxy_mode: ipvs
-enable_nodelocaldns: true
-resolvconf_mode: host_resolvconf
+
+# Kubernetes configuration
+cluster_name: idtcluster.local
+kubeadm_control_plane: true
+etcd_kubeadm_enabled: true
+kube_config_dir: /etc/kubernetes
+kube_version: v1.23.1
+dashboard_enabled: true
 
 # Copies kubectl and kubeconfig to your ansible host
 kubectl_localhost: true
 kubeconfig_localhost: true
 
-# Change these to your private nameservers if needed
+# cGroup configuration
+docker_cgroup_driver: systemd
+kubelet_cgroup_driver: systemd
+
+# DNS configuration
+dns_mode: coredns
+resolvconf_mode: host_resolvconf
+dns_domain: idtcluster.local
+enable_nodelocaldns: true
 nameservers:
   - 8.8.8.8
   - 8.8.4.4
@@ -140,66 +179,48 @@ upstream_dns_servers:
   - 8.8.8.8
   - 8.8.4.4
 
-docker_cgroup_driver: systemd
-kubelet_cgroup_driver: systemd
-
-# Advanced options for enabling/disabling Helm charts
-kubevirt_enabled: false
-dashboard_enabled: true
-enable_nodelocaldns: true
-dns_mode: coredns
-```
-Next, you have to update the ansible inventory with the variables related to the nodes. Kubespray provides a script for this:
-```bash
-HOST_PREFIX=$NODES_HOSTNAME_PREFIX KUBE_MASTERS_MASTERS=2 CONFIG_FILE=inventory/$CLUSTER_NAME/hosts.yml python3 contrib/inventory_builder/inventory.py ${IPS[@]}
+# Kubectl configuration
+kubeconfig_localhost: true
+kubectl_localhost: true
 ```
 You can check what the configuration file looks like using `cat ~/kubespray/inventory/$CLUSTER_NAME/hosts.yml`. Now deploy the Kubernetes cluster using:
 ```bash
 cd ~/kubespray
-ansible-playbook -b -i inventory/$CLUSTER_NAME/hosts.yml cluster.yml --user ubuntu -e @deploy_ansible_vars.yaml -vvv > install.log
+ansible-playbook -b -i inventory/$CLUSTER_NAME/hosts.yml cluster.yml --user $NODE_USER -e @inventory/idt-cluster/deploy_ansible_vars.yaml
 ```
-Go to one of the `master` nodes and verify the cluster operation:
+Go to one of the `master` nodes with alias (`k8scompute-1`) and verify the cluster operation:
 ```bash
-# Use alias
-k8scompute-1
 # In master node
 mkdir -p ~/.kube
 sudo cat /root/.kube/config > ~/.kube/config
 sudo chown $NODE_USER:$NODE_USER ~/.kube/config
 sudo chmod go-r ~/.kube/config
-# Verify cluster status
 kubectl get pods -A
-```
-Output example:
-```
-NAMESPACE        NAME                                          READY   STATUS    RESTARTS   AGE
-kube-system      calico-kube-controllers-8b5ff5d58-zw68r       1/1     Running   2          2d15h
-kube-system      calico-node-2rnjb                             1/1     Running   1          2d15h
-kube-system      calico-node-4w85q                             1/1     Running   1          2d15h
-kube-system      calico-node-gbs5r                             1/1     Running   2          2d15h
-kube-system      coredns-7cc786fc97-9f5qt                      1/1     Running   1          2d15h
-kube-system      coredns-7cc786fc97-rv95x                      1/1     Running   1          2d15h
-kube-system      dns-autoscaler-5b7b5c9b6f-f98nx               1/1     Running   1          2d15h
-kube-system      etcd-node1                                    1/1     Running   2          2d15h
-kube-system      etcd-node2                                    1/1     Running   2          2d15h
-kube-system      kube-apiserver-node1                          1/1     Running   3          2d15h
-kube-system      kube-apiserver-node2                          1/1     Running   2          2d15h
-kube-system      kube-controller-manager-node1                 1/1     Running   2          2d15h
-kube-system      kube-controller-manager-node2                 1/1     Running   2          2d15h
-kube-system      kube-multus-ds-amd64-22xnz                    1/1     Running   1          2d15h
-kube-system      kube-multus-ds-amd64-28xtl                    1/1     Running   1          2d15h
-kube-system      kube-multus-ds-amd64-6687k                    1/1     Running   1          2d15h
-kube-system      kube-proxy-2z98q                              1/1     Running   2          2d15h
-kube-system      kube-proxy-6tnrw                              1/1     Running   2          2d15h
-kube-system      kube-proxy-msrc9                              1/1     Running   2          2d15h
-kube-system      kube-scheduler-node1                          1/1     Running   3          2d15h
-kube-system      kube-scheduler-node2                          1/1     Running   2          2d15h
-kube-system      kubernetes-dashboard-86c6f9df5b-hjrb4         1/1     Running   0          2d14h
-kube-system      kubernetes-metrics-scraper-678c97765c-jk5t2   1/1     Running   0          2d14h
-kube-system      nginx-proxy-node3                             1/1     Running   1          2d15h
-kube-system      nodelocaldns-5t6jm                            1/1     Running   2          2d15h
-kube-system      nodelocaldns-66vjw                            1/1     Running   2          2d15h
-kube-system      nodelocaldns-8hjwq                            1/1     Running   2          2d15h
+# NAMESPACE         NAME                                                     READY   STATUS    RESTARTS      AGE
+# kube-system       calico-kube-controllers-bd5fc6b6-vcmwt                   1/1     Running   0             21h
+# kube-system       calico-node-9rn2t                                        1/1     Running   0             21h
+# kube-system       calico-node-cp6lp                                        1/1     Running   0             21h
+# kube-system       calico-node-sdp5k                                        1/1     Running   0             21h
+# kube-system       coredns-5c5b9c5cb-gcdfk                                  1/1     Running   0             21h
+# kube-system       coredns-5c5b9c5cb-r6frv                                  1/1     Running   0             21h
+# kube-system       dns-autoscaler-7979fb6659-kxjbp                          1/1     Running   0             21h
+# kube-system       etcd-k8scompute-1                                        1/1     Running   0             21h
+# kube-system       kube-apiserver-k8scompute-1                              1/1     Running   1             21h
+# kube-system       kube-controller-manager-k8scompute-1                     1/1     Running   2 (21h ago)   21h
+# kube-system       kube-multus-ds-amd64-25922                               1/1     Running   0             21h
+# kube-system       kube-multus-ds-amd64-gxg24                               1/1     Running   0             21h
+# kube-system       kube-multus-ds-amd64-pf4c8                               1/1     Running   0             21h
+# kube-system       kube-proxy-dfdpl                                         1/1     Running   0             21h
+# kube-system       kube-proxy-s6l69                                         1/1     Running   0             21h
+# kube-system       kube-proxy-tch4k                                         1/1     Running   0             21h
+# kube-system       kube-scheduler-k8scompute-1                              1/1     Running   2 (21h ago)   21h
+# kube-system       kubernetes-dashboard-6b49db6997-g4l7v                    1/1     Running   0             21h
+# kube-system       kubernetes-metrics-scraper-5dc755864d-ljdzj              1/1     Running   0             21h
+# kube-system       nginx-proxy-k8scompute-2                                 1/1     Running   0             21h
+# kube-system       nginx-proxy-k8scompute-3                                 1/1     Running   0             21h
+# kube-system       nodelocaldns-rvtqx                                       1/1     Running   0             21h
+# kube-system       nodelocaldns-vbl7s                                       1/1     Running   0             21h
+# kube-system       nodelocaldns-w4sl8                                       1/1     Running   0             21h
 ```
 Bring the `config` file to the `deployment-machine` of one of the `master` nodes for cluster management:
 ```bash
@@ -209,14 +230,22 @@ sudo sftp $NODE_USER@192.168.1.10:/home/$NODE_USER/.kube/config ~/.kube/.
 sudo chown $NODE_USER:$NODE_USER ~/.kube/config
 sudo chmod go-r ~/.kube/config
 ```
+In some cases is necessary to change the server IP of the `~/.kube/config` file:
+```diff
+-    server: https://127.0.0.1:6443
++    server: https://192.168.1.10:6443
+```
+> NOTE: Make sure it reaches the configured IP (in this case `192.168.1.10`) and port (in this case `6443`).
+
 Now in your `deployment-machine` you should be able to run any `kubectl` or `helm` command:
 ```bash
 kubectl version --short
-# Client Version: v1.21.1
-# Server Version: v1.20.7
-helm version
-# version.BuildInfo{Version:"v3.6.0", GitCommit:"7f2df6467771a75f5646b7f12afb408590ed1755", GitTreeState:"clean", GoVersion:"go1.16.3"}
+# Client Version: v1.23.2
+# Server Version: v1.23.1
+helm version --short
+# v3.7.2+g663a896
 ```
+Enjoy!
 
 # Troubleshooting
 If any of the `kubectl` or `helm` commands fail, you may have `swap` memory configured on the device from which you launch the commands. Check and disable it:

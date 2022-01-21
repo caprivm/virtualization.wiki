@@ -13,17 +13,21 @@ This page shows how to install some Kubernetes cluster management tools such as 
 
 The contents of the page are:
 - [Description](#description)
-- [Install Helm v3](#install-helm-v3)
-- [Install Helm v2](#install-helm-v2)
+- [Install Helm](#install-helm)
+  - [Helm v2 Considerations](#helm-v2-considerations)
 
-# Install Helm v3
-Install Helm v3 in your server following the next steps:
+# Install Helm
+Install Helm v3/v2 in your server following the next steps:
 ```bash
 curl https://baltocdn.com/helm/signing.asc | sudo apt-key add -
 sudo apt-get install apt-transport-https --yes
 echo "deb https://baltocdn.com/helm/stable/debian/ all main" | sudo tee /etc/apt/sources.list.d/helm-stable-debian.list
 sudo apt-get update
-sudo apt-get install helm
+sudo apt-get install helm   # helm2 for Helm v2
+```
+For installing the Helm v2 version, replace the last command with:
+```bash
+sudo apt-get install helm2
 ```
 Add a Helm repository for testing the correct installation. In this case, add bitnami:
 ```bash
@@ -37,15 +41,7 @@ helm repo list
 # bitnami         https://charts.bitnami.com/bitnami
 ```
 
-# Install Helm v2
-Install Helm v2 in your server following the next steps:
-```bash
-curl https://baltocdn.com/helm/signing.asc | sudo apt-key add -
-sudo apt-get install apt-transport-https --yes
-echo "deb https://baltocdn.com/helm/stable/debian/ all main" | sudo tee /etc/apt/sources.list.d/helm-stable-debian.list
-sudo apt-get update
-sudo apt-get install helm2
-```
+## Helm v2 Considerations
 Init the `tiller-deploy` agent in the cluster using:
 ```bash
 helm init

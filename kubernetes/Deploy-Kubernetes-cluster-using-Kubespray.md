@@ -160,8 +160,8 @@ kube_version: v1.23.1
 dashboard_enabled: true
 
 # Copies kubectl and kubeconfig to your ansible host
-kubectl_localhost: true
-kubeconfig_localhost: true
+kubectl_localhost: false
+kubeconfig_localhost: false
 
 # cGroup configuration
 docker_cgroup_driver: systemd

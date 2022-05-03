@@ -29,6 +29,8 @@ The contents of the page are:
 - [Deploy a Kubernetes Cluster](#deploy-a-kubernetes-cluster)
   - [Config your `Kubernetes nodes`](#config-your-kubernetes-nodes)
   - [Config your `deployment-machine`](#config-your-deployment-machine)
+  - [Deploy the cluster](#deploy-the-cluster)
+  - [Verify the deployment](#verify-the-deployment)
 - [Troubleshooting](#troubleshooting)
 
 # Prerequisites
@@ -41,7 +43,7 @@ The list of environment variables used for this implementation are summarized in
 ```bash
 export NODE_USER="ubuntu"
 export KUBESPRAY_TAG="v2.18.0"
-export CLUSTER_NAME="myk8s_cluster"
+export CLUSTER_NAME="myk8s-cluster"
 export NODES_HOSTNAME_PREFIX="k8scompute-"
 ```
 To make this guide more practical, three nodes are deployed in virtual machines with the following IPs:
@@ -128,7 +130,7 @@ declare -a IPS=(192.168.1.10 192.168.1.20 192.168.1.30)
 # Update the ansible inventory with the variables related to the nodes
 HOST_PREFIX=$NODES_HOSTNAME_PREFIX KUBE_MASTERS=1 CONFIG_FILE=inventory/$CLUSTER_NAME/hosts.yml python3 contrib/inventory_builder/inventory.py ${IPS[@]}
 ```
-Now, to deploy a full cluster, some additional variables may be needed. The configuration file is usually delivered as an external variable to the `ansible-playbook` used for cluster deployment. For a cluster to be integrated with OSM, create a `deploy_ansible_vars.yaml` file. Create the file:
+Now, to deploy a full cluster, some additional variables may be needed. The configuration file is usually delivered as an external variable to the `ansible-playbook` used for cluster deployment. Create a `deploy_ansible_vars.yaml` file:
 ```bash
 sudo vim ~/kubespray/inventory/$CLUSTER_NAME/deploy_ansible_vars.yaml
 ```
@@ -170,7 +172,7 @@ kubelet_cgroup_driver: systemd
 # DNS configuration
 dns_mode: coredns
 resolvconf_mode: host_resolvconf
-dns_domain: idtcluster.local
+dns_domain: cluster.local
 enable_nodelocaldns: true
 nameservers:
   - 8.8.8.8
@@ -183,11 +185,17 @@ upstream_dns_servers:
 kubeconfig_localhost: true
 kubectl_localhost: true
 ```
-You can check what the configuration file looks like using `cat ~/kubespray/inventory/$CLUSTER_NAME/hosts.yml`. Now deploy the Kubernetes cluster using:
+You can check what the configuration file looks like using `cat ~/kubespray/inventory/$CLUSTER_NAME/hosts.yml`. 
+
+## Deploy the cluster
+Now deploy the Kubernetes cluster using:
 ```bash
 cd ~/kubespray
-ansible-playbook -b -i inventory/$CLUSTER_NAME/hosts.yml cluster.yml --user $NODE_USER -e @inventory/idt-cluster/deploy_ansible_vars.yaml
+ansible-playbook -b -i inventory/$CLUSTER_NAME/hosts.yml cluster.yml --user $NODE_USER -e @inventory/$CLUSTER_NAME/deploy_ansible_vars.yaml
 ```
+Wait until the kubernetes cluster is deployed.
+
+## Verify the deployment
 Go to one of the `master` nodes with alias (`k8scompute-1`) and verify the cluster operation:
 ```bash
 # In master node

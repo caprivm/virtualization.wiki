@@ -27,6 +27,8 @@ This part of this Wiki explains the installation and configuration of Kubernetes
 
 3. **[Deploy a Kubernetes Cluster using Kubespray](Deploy-Kubernetes-cluster-using-Kubespray)**
 
+   3.1. **[Deploy a Kubernetes Cluster using Kubespray in a Single Machine](Deploy-Kubernetes-cluster-using-Kubespray-in-Single-Machine)**
+
 4. **[Deploy a Kubernetes Cluster using Minikube](Deploy-Kubernetes-using-Minikube)**
 
 5. **[Deploy a File System for PersitentVolume and PersistentVolumeClaim creation using LongHorn](Deploy-File-System-using-longhorn)**
@@ -43,16 +45,20 @@ This part of this Wiki is to include all the important information about the ins
 
 2. **[Deploy the Magma Orchestrator using Docker](Deploy-Magma-Orchestrator-using-Docker)**
 
-3. **[Deploy the AGW on Ubuntu](AGW-Deployment-on-Ubuntu)**
+3. **[Deploy the Magma Orchestrator using Helm](Deploy-Magma-Orchestrator-using-Helm)**
 
-4. **[Deploy the AGW using Vagrant and Virtualbox](AGW-Deployment-using-Vagrant)**
+4. **[Deploy the AGW on Ubuntu](AGW-Deployment-on-Ubuntu)**
 
-5. **[Deploy the FeG using Docker](FeG-Deployment)**
+5. **[Deploy the AGW using Vagrant and Virtualbox](AGW-Deployment-using-Vagrant)**
 
-6. **[Connect the Magma AGW with the Magma Orchestrator](Connect-AGW-with-Orchestrator)**
+6. **[Deploy the FeG using Docker](FeG-Deployment)**
 
-### srsLTE
-The purpose of this part of the Wiki is to explain the installation and configuration of the tools associated with [srsLTE](https://www.srslte.com/). The intention is to cover simulation with srsRAN (without using hardware equipment) and to extend the documentation to the use of generic radio equipment such as USRPs.
+7. **[Connect the Magma AGW with the Magma Orchestrator](Connect-AGW-with-Orchestrator)**
+
+8. **[EFK Deployment using Helm for Orchestrator logging](EFK-Deployment-using-Helm)**
+
+### srsRAN
+The purpose of this part of the Wiki is to explain the installation and configuration of the tools associated with [srsRAN](https://www.srslte.com/). The intention is to cover simulation with srsRAN (without using hardware equipment) and to extend the documentation to the use of generic radio equipment such as USRPs.
 
 1. **[Install srsRAN (UE+eNB) in a Single Machine](Install-srsRAN-UE-and-eNB)**
 
@@ -65,9 +71,17 @@ The purpose of this part of the Wiki is to explain the installation and configur
 ## 5G Tools Documentation
 The purpose of this section of the Wiki is to explain the installation and configuration of tools that are commonly used for the implementation of a 5G core, including simulation tools that allow to test the core.
 
-1. **[Deploy the free5GC on Kubernetes]()**
+1. **[Deploy the free5GC on Kubernetes](Deploy-free5GC-using-Helm-Charts)**
 
-2. **[Install the UERANSIM emulator]()**
+2. **[Install the UERANSIM emulator](Install-UERANSIM-UE-and-gNB)**
+
+3. **[Install OpenAirInterface 5G Core Network using Helm Charts](Deploy-OAI-5G-Core-Network-using-Helm-Charts)**
+
+### 5G Environment
+
+1. **[Deploy an 5G Environment using free5GC and UERANSIM](Deploy-a-5G-Environment-using-UERANSIM-and-Free5GC)**
+
+2. **[Deploy an 5G Environment using OAI-5G-CN and UERANSIM](Deploy-a-5G-Environment-using-UERANSIM-and-OAI-5G-CN)**
 
 ## ONF (Open Networking Foundation)
 The purpose of this part of the Wiki is the installation and configuration of ONF tools that are open source and open repositories. The documentation covers, for the moment, the deployment of [VOLTHA](https://opennetworking.org/voltha/).

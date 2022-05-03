@@ -123,7 +123,7 @@ ssh ubuntu@$KUBERNETES_SINGLE_NODE_IP -L 8081:$UI_SERVICE_IP:80
 ```
 Now, in your remote server access via browser to http://localhost:8081. You can see an interface like the following:
 
-![Longhorn main UI]()
+![Longhorn main UI](https://raw.githubusercontent.com/caprivm/virtualization/master/docs/images/Longhorn-Main_Interface.PNG)
 
 ## Using NodePort
 You can access the service by changing its type to `NodePort`. Modify the service `longhorn-frontend` exposed before:

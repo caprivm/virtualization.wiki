@@ -70,7 +70,7 @@ export KUBERNETES_SINGLE_NODE_IP="10.1.3.152"
 # Deploy the free5GC Solution using Helm Charts
 To install free5GC with Helm Charts, you have to follow an official documentation from the [Orange-OpenSource project](https://github.com/Orange-OpenSource). The result of this step-by-step guide is the installation of a 5GC based on free5GC with the following architecture:
 
-![free5GC architecture]()
+![Free5GC architecture](https://raw.githubusercontent.com/caprivm/virtualization/master/docs/images/Free5GC-Architecture.PNG)
 
 ## Deploy free5GC
 Download the repository where the Helm Charts are available:
@@ -214,22 +214,22 @@ kubectl -n free5gc get svc webui-service
 ```
 Now, on an external server that has connectivity to the Kubernetes node, enter the Free5GC Web-UI through the browser using http://$KUBERNETES_SINGLE_NODE_IP:30500. You can see an interface like the following:
 
-![Free5GC Web-UI]()
+![Free5GC Web-UI](https://raw.githubusercontent.com/caprivm/virtualization/master/docs/images/Free5GC-WebUI_Access.PNG)
 
 The credentials for accessing the Web-UI are `admin:free5gc`. When the interface is accessed, the following interface is displayed on the screen:
 
-![Free5GC Web-UI First Access]()
+![Free5GC Web-UI First Access](https://raw.githubusercontent.com/caprivm/virtualization/master/docs/images/Free5GC-WebUI_First_Interface.PNG)
 
 > **NOTE:** The use of NodePort is not a recommended practice within Kubernetes due to the security implications that it can bring.
 
 ## Add a Subscriber using Free5GC Web-UI
 To add a user to Free5GC, go to the `SUBSCRIBERS` tab and click the `New Subscriber` button:
 
-![Free5GC Add Subscriber]()
+![Free5GC Add Subscriber](https://raw.githubusercontent.com/caprivm/virtualization/master/docs/images/Free5GC-WebUI_Add_Subscriber.PNG)
 
 A form appears on the screen with values already filled out. Keep those default values and then go to the bottom `Submit` option to add the new user:
 
-![Free5GC Add Subscriber Values]()
+![Free5GC Add Subscriber Values](https://raw.githubusercontent.com/caprivm/virtualization/master/docs/images/Free5GC-WebUI_Add_Subscriber_Values.PNG)
 
 You can see in the `SUBSCRIBERS` tab that a new user was created.
 

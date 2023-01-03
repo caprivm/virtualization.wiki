@@ -35,7 +35,7 @@ The hardware and software it was tested on a single-machine with the next consid
 ## OAI-5GCN Installation
 **_Reference:_** **_[Deploy OAI-5GCN using Docker](Deploy-OAI-5G-Core-Network-using-Docker)_**
 
-The hardware and software for the free5GC was tested on this:
+The hardware and software for the OAI-5GCN was tested on this:
 
 | Feature                   | Value                              |
 |---------------------------|------------------------------------|
@@ -57,7 +57,7 @@ The contents of the page are:
 - [Deploy the 5G environment](#deploy-the-5g-environment)
   - [Edit the `oai5gc-gnb.yaml`](#edit-the-oai5gc-gnbyaml)
   - [Edit the `oai5gc-ue.yaml`](#edit-the-oai5gc-ueyaml)
-  - [Connect UERANSIM and Free5GC](#connect-ueransim-and-free5gc)
+  - [Connect UERANSIM and OAI-5GCN](#connect-ueransim-and-oai-5gcn)
 
 # Deploy the 5G environment
 After the installation of OAI-5GCN and UERANSIM, the connection between them is made from the server where UERANSIM is hosted. For this, go to the `~/UERANSIM/config` folder and consider create and edit the `oai5gc-gnb.yaml` and `oai5gc-ue.yaml` with the following information.
@@ -171,7 +171,7 @@ integrityMaxRate:
 
 > **NOTE:** Replace `$UERANSIM_IP` with your value.
 
-## Connect UERANSIM and Free5GC
+## Connect UERANSIM and OAI-5GCN
 With the UERANSIM files configured, run in different terminals the gNB first, and then UE (with `sudo` permissions) to generate the connection. For the gNB:
 ```bash
 cd ~/UERANSIM/build
@@ -185,7 +185,7 @@ cd ~/UERANSIM/build
 # [2023-01-03 04:40:58.186] [ngap] [debug] NG Setup Response received
 # [2023-01-03 04:40:58.186] [ngap] [info] NG Setup procedure is successful
 ```
-For the UE:
+In another tab, for the UE:
 ```bash
 cd ~/UERANSIM/build
 sudo ./nr-ue -c ../config/oai5gc-ue.yaml
@@ -266,4 +266,4 @@ iperf3 -c 192.168.70.135 -p 5201 -B 12.1.1.3
 # [  5]   0.00-10.00  sec   128 MBytes   107 Mbits/sec                  receiver
 ```
 
-Enjoy 108 Mbps of UERANSIM + OAI-5GCN!
+Enjoy ~108 Mbps of UERANSIM + OAI-5GCN!

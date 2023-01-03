@@ -176,7 +176,6 @@ With the UERANSIM files configured, run in different terminals the gNB first, an
 ```bash
 cd ~/UERANSIM/build
 ./nr-gnb -c ../config/oai5gc-gnb.yaml
-./nr-gnb -c ../config/oai5gc-gnb.yaml
 # UERANSIM v3.2.6
 # [2023-01-03 04:40:58.178] [sctp] [info] Trying to establish SCTP connection... (192.168.70.132:38412)
 # [2023-01-03 04:40:58.181] [sctp] [info] SCTP connection established (192.168.70.132:38412)

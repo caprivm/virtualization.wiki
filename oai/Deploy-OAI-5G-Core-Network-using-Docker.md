@@ -23,6 +23,7 @@ The contents of the page are:
   - [Prepare the Environment](#prepare-the-environment)
   - [Run OAI-5GCN](#run-oai-5gcn)
   - [Get the `AuthenticationSubscription` Database](#get-the-authenticationsubscriptiondatabase)
+- [Configure a User Subscription Profile](#configure-a-user-subscription-profile)
 
 # Prerequisites
 Before executing the step-by-step of this guide, it is important that in the server that you have to install the cluster, you have the cluster management tools installed:
@@ -131,3 +132,29 @@ mysql> select * from AuthenticationSubscription;
 # +-----------------+----------------------+----------------------------------+----------------------------------+------------------------------------------------------------------------------------+-------------------------------+-------------+----------------------------------+------------+-----------------------+----------------+---------------------+-----------------+
 ```
 As you can see, the Core 5G deployment brings by default some users loaded in the database. The information displayed is used to configure tests on the RAN.
+
+# Configure a User Subscription Profile
+There are two ways to configure the User Subscription Profile:
+1. Pre-configure all the users in the [database file](https://gitlab.eurecom.fr/oai/openairinterface5g/-/raw/develop/doc/tutorial_resources/oai_db.sql). This way when the core network starts it will have all the users.
+2. Add a new user when the core-network is already running using the `mysql` container.
+
+For the first method, you have to edit the [database file](https://gitlab.eurecom.fr/oai/openairinterface5g/-/raw/develop/doc/tutorial_resources/oai_db.sql) and add or change the entries in table `AuthenticationSubscription`, either remove the already present entries or add a new one like below:
+```sql
+INSERT INTO `AuthenticationSubscription` (`ueid`, `authenticationMethod`, `encPermanentKey`, `protectionParameterId`, `sequenceNumber`, `authenticationManagementField`, `algorithmId`, `encOpcKey`, `encTopcKey`, `vectorGenerationInHss`, `n5gcAuthMethod`, `rgAuthenticationInd`, `supi`) VALUES
+('208950000000031', '5G_AKA', '0C0A34601D4F07677303652C0462535B', '0C0A34601D4F07677303652C0462535B', '{\"sqn\": \"000000000020\", \"sqnScheme\": \"NON_TIME_BASED\", \"lastIndexes\": {\"ausf\": 0}}', '8000', 'milenage', '63bfa50ee6523365ff14c1f45f88737d', NULL, NULL, NULL, NULL, '208950000000031'),
+```
+Next restart the `mysql` container:
+```bash
+docker restart mysql
+```
+
+For the second method, you have to add the entry when the core network is already running. This step can only be performed after deploying the Core 5G.
+```bash
+docker exec -it mysql mysql -u root -p
+# Enter password: linux
+mysql> show databases;
+mysql> use oai_db;
+mysql> INSERT INTO `AuthenticationSubscription` (`ueid`, `authenticationMethod`, `encPermanentKey`, `protectionParameterId`, `sequenceNumber`, `authenticationManagementField`, `algorithmId`, `encOpcKey`, `encTopcKey`, `vectorGenerationInHss`, `n5gcAuthMethod`, `rgAuthenticationInd`, `supi`) VALUES
+('208950000000031', '5G_AKA', '0C0A34601D4F07677303652C0462535B', '0C0A34601D4F07677303652C0462535B', '{\"sqn\": \"000000000020\", \"sqnScheme\": \"NON_TIME_BASED\", \"lastIndexes\": {\"ausf\": 0}}', '8000', 'milenage', '63bfa50ee6523365ff14c1f45f88737d', NULL, NULL, NULL, NULL, '208950000000031'),
+```
+Make sure you edit the `IMSI`, `opc` and `key` according to the settings of your user device.

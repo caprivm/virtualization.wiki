@@ -1,4 +1,6 @@
-**caprivm** (jcaviede@nttdata.com)
+**caprivm** (jcaviedesv@unal.edu.co)
+
+**_Updated:_** _January 2, 2023_
 
 On this home page you will find an index of documentation that addresses the installation, configuration or operation of different virtualization tools for **experimental or academic purposes**. 
 
@@ -75,13 +77,15 @@ The purpose of this section of the Wiki is to explain the installation and confi
 
 2. **[Install the UERANSIM emulator](Install-UERANSIM-UE-and-gNB)**
 
-3. **[Install OpenAirInterface 5G Core Network using Helm Charts](Deploy-OAI-5G-Core-Network-using-Helm-Charts)**
+3. **[Install OpenAirInterface 5G Core Network using Docker](Deploy-OAI-5G-Core-Network-using-Docker)**
+
+4. **[Install OpenAirInterface 5G Core Network using Helm Charts](Deploy-OAI-5G-Core-Network-using-Helm-Charts)**
 
 ### 5G Environment
 
 1. **[Deploy an 5G Environment using free5GC and UERANSIM](Deploy-a-5G-Environment-using-UERANSIM-and-Free5GC)**
 
-2. **[Deploy an 5G Environment using OAI-5G-CN and UERANSIM](Deploy-a-5G-Environment-using-UERANSIM-and-OAI-5G-CN)**
+2. **[Deploy an 5G Environment using OAI-5GCN and UERANSIM](Deploy-a-5G-Environment-using-UERANSIM-and-OAI-5G-CN)**
 
 ## ONF (Open Networking Foundation)
 The purpose of this part of the Wiki is the installation and configuration of ONF tools that are open source and open repositories. The documentation covers, for the moment, the deployment of [VOLTHA](https://opennetworking.org/voltha/).

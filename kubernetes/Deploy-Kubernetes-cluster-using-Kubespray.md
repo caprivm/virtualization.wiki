@@ -1,26 +1,29 @@
-**caprivm** (jcaviede@nttdata.com)
+**caprivm** (jcaviedesv@unal.edu.co)
+
+**_Updated:_** _January 2, 2023_
 
 # Description
 This page shows how to install a Kubernetes Cluster, using the open source tool [Kubespray](https://kubespray.io/#/). The purpose is to deploy, from a `deployment-machine`, a Kubernetes cluster on `n` nodes created as virtual machines. The sizing used for the `deployment-machine` is:
 
 | Feature                   | Value                        |
 |---------------------------|------------------------------|
-| OS Used                   | Ubuntu 20.04 LTS             |
+| OS Used                   | Ubuntu 22.04 LTS             |
 | vCPU                      | 2                            |
 | RAM (GB)                  | 4                            |
 | Disk (GB)                 | 50                           |
 | Home user                 | ubuntu                       |
-| Kubespray Tag             | v2.18.0                      |
+| Kubespray Tag             | v2.19.1                      |
 
 For practical purposes, in this guide, **3 nodes are configured** (1 master node, 2 worker nodes). The nodes configured for the Kubernetes cluster have the following dimensioning. It is important to mention that this dimensioning is hardly sufficient. Any added value can improve cluster performance:
 
 | Feature                   | Value                        |
 |---------------------------|------------------------------|
-| OS Used                   | Ubuntu 20.04 LTS             |
+| OS Used                   | Ubuntu 22.04 LTS             |
 | vCPU                      | 4                            |
 | RAM (GB)                  | 8                            |
 | Disk (GB)                 | 80                           |
 | Home user                 | ubuntu                       |
+| Number of NICs            | 2 (ens160, ens192)           |
 
 The contents of the page are:
 - [Description](#description)
@@ -42,7 +45,7 @@ Before executing the step-by-step of this guide, it is important that in the `de
 The list of environment variables used for this implementation are summarized in the following `exports`:
 ```bash
 export NODE_USER="ubuntu"
-export KUBESPRAY_TAG="v2.18.0"
+export KUBESPRAY_TAG="v2.19.1"
 export CLUSTER_NAME="myk8s-cluster"
 export NODES_HOSTNAME_PREFIX="k8scompute-"
 ```
@@ -137,33 +140,31 @@ sudo vim ~/kubespray/inventory/$CLUSTER_NAME/deploy_ansible_vars.yaml
 Add the next lines:
 ```yaml
 # Ansible variables
-ansible_user: ubuntu
-bootstrap_os: ubuntu
+ansible_user: $NODE_USER
+bootstrap_os: $NODE_USER
 
 # App variables
 helm_enabled: true
 kubevirt_enabled: false
+local_volume_provisioner_enabled: true
 
 # Networking configuration
 kube_network_plugin: calico
 kube_network_plugin_multus: true
+multus_version: stable
 kube_pods_subnet: 10.233.64.0/18
 kube_apiserver_port: 6443
 kube_network_node_prefix: 24
 kube_service_addresses: 10.233.0.0/18
 kube_proxy_mode: ipvs
+kube_apiserver_node_port_range: 30000-36767
 
 # Kubernetes configuration
-cluster_name: idtcluster.local
 kubeadm_control_plane: true
 etcd_kubeadm_enabled: true
 kube_config_dir: /etc/kubernetes
-kube_version: v1.23.1
+kube_version: v1.23.7
 dashboard_enabled: true
-
-# Copies kubectl and kubeconfig to your ansible host
-kubectl_localhost: false
-kubeconfig_localhost: false
 
 # cGroup configuration
 docker_cgroup_driver: systemd
@@ -181,9 +182,8 @@ upstream_dns_servers:
   - 8.8.8.8
   - 8.8.4.4
 
-# Kubectl configuration
-kubeconfig_localhost: true
-kubectl_localhost: true
+# Swap configuration
+disable_swap: true
 ```
 You can check what the configuration file looks like using `cat ~/kubespray/inventory/$CLUSTER_NAME/hosts.yml`. 
 
@@ -215,9 +215,6 @@ kubectl get pods -A
 # kube-system       etcd-k8scompute-1                                        1/1     Running   0             21h
 # kube-system       kube-apiserver-k8scompute-1                              1/1     Running   1             21h
 # kube-system       kube-controller-manager-k8scompute-1                     1/1     Running   2 (21h ago)   21h
-# kube-system       kube-multus-ds-amd64-25922                               1/1     Running   0             21h
-# kube-system       kube-multus-ds-amd64-gxg24                               1/1     Running   0             21h
-# kube-system       kube-multus-ds-amd64-pf4c8                               1/1     Running   0             21h
 # kube-system       kube-proxy-dfdpl                                         1/1     Running   0             21h
 # kube-system       kube-proxy-s6l69                                         1/1     Running   0             21h
 # kube-system       kube-proxy-tch4k                                         1/1     Running   0             21h

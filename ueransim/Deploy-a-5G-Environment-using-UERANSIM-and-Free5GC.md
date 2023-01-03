@@ -1,7 +1,9 @@
-**caprivm** (jcaviede@nttdata.com)
+**caprivm** (jcaviedesv@unal.edu.co)
+
+**_Updated:_** _January 2, 2023_
 
 # Description
-This page explains all the steps required to connect the UERANSIM (UE+gNB) simulation to a 5GC (5G Core) based on Free5GC (https://www.free5gc.org/). The following specifications show the hardware and software used to deploy the environment.
+This page explains all the steps required to connect the UERANSIM (UE+gNB) simulation to a 5GC (5G Core) based on [Free5GC](https://www.free5gc.org/). The following specifications show the hardware and software used to deploy the environment.
 
 # Prerequisites
 Before executing the step-by-step of this guide, it is important to install the next tools:

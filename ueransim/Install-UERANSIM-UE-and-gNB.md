@@ -1,4 +1,6 @@
-**caprivm** (jcaviede@nttdata.com)
+**caprivm** (jcaviedesv@unal.edu.co)
+
+**_Updated:_** _January 2, 2023_
 
 # Description
 This page explains how to deploy a 5G UE and RAN (gNodeB) simulator based on [UERANSIM](https://github.com/aligungr/UERANSIM). Based on the [official documentation](https://github.com/aligungr/UERANSIM), "UERANSIM can be considered as a 5G mobile phone and a base station in basic terms. The project can be used for testing 5G Core Network and studying 5G System". The server used for the deployment has the following sizing:
@@ -58,6 +60,6 @@ And that's it. After successfully compiling the project, output binaries will be
 
 Run `nr-gnb` and `nr-ue` to start using UE and gNB. More details about them can be found in next steps:
 - [Deploy an 5G Environment using free5GC and UERANSIM](Deploy-a-5G-Environment-using-UERANSIM-and-Free5GC)
-- [Deploy an 5G Environment using OAI-5G-CN and UERANSIM](Deploy-a-5G-Environment-using-UERANSIM-and-OAI-5G-CN)
+- [Deploy an 5G Environment using OAI-5G-CN and UERANSIM](Deploy-a-5G-Environment-using-UERANSIM-and-OAI-5GCN)
 
 Enjoy UERANSIM!

@@ -1,4 +1,4 @@
-**caprivm** (jcaviede@nttdata.com)
+**caprivm** (jcaviedesv@unal.edu.co)
 
 # Description
 This page explains all the steps required to deploy the OAI 5G-CN (OpenAirInterface 5G Core Network) using Helm Charts. As it says in the official page (https://gitlab.eurecom.fr/oai/cn5g/oai-cn5g-fed/-/blob/master/docs/DEPLOY_SA5G_HC.md), "OAI 5G-CN is being designed to keep up with the latest cloud native deployment scenarios. This release of helm charts is focused on deploying each Cloud-native Network Function (CNF) individually". The software it was tested on is:
@@ -17,7 +17,8 @@ This page explains all the steps required to deploy the OAI 5G-CN (OpenAirInterf
 | Helm Version              | v3.8.2+g6e3701e                   |
 
 The contents of the page are:
-
+- [Description](#description)
+- [Install Helm Charts](#install-helm-charts)
 
 # Install Helm Charts
 

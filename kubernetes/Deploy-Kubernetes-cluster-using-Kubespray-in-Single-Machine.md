@@ -1,17 +1,19 @@
-**caprivm** (jcaviede@nttdata.com)
+**caprivm** (jcaviedesv@unal.edu.co)
+
+**_Updated:_** _January 2, 2023_
 
 # Description
 This page explains how to deploy a Kubernetes Cluster on a single server using [Kubespray](https://kubespray.io/#/). It is important to note that the same server will serve as control-plane, master and worker (this is the reason why is a single server deployment). The server used for the deployment has the following sizing:
 
 | Feature                   | Value                        |
 |---------------------------|------------------------------|
-| OS Used                   | Ubuntu 20.04 LTS             |
+| OS Used                   | Ubuntu 22.04 LTS             |
 | vCPU                      | 8                            |
 | RAM (GB)                  | 16                           |
 | Disk (GB)                 | 140                          |
 | Home user                 | ubuntu                       |
 | Number of NICs            | 2 (ens160, ens192)           |
-| Kubespray Version         | v2.18.1                      |
+| Kubespray Version         | v2.19.1                      |
 
 The contents of the page are:
 - [Description](#description)
@@ -33,7 +35,7 @@ The list of environment variables used for this implementation are summarized in
 export NODE_USER="ubuntu"
 export NODE_HOSTNAME_PREFIX="kubernetes"
 export NODE_IP="10.1.3.152"
-export KUBESPRAY_TAG="v2.18.1"
+export KUBESPRAY_TAG="v2.19.1"
 export CLUSTER_NAME="myk8s-cluster"
 ```
 > **NOTE:** Replace or configure each of the variables according to your environment.
@@ -52,7 +54,7 @@ Add the next line:
 ```diff
 # User privilege specification
 root    ALL=(ALL:ALL) ALL
-+ ubuntu  ALL=(ALL) NOPASSWD:ALL
++ $NODE_USER  ALL=(ALL) NOPASSWD:ALL
 
 # Members of the admin group may gain root privileges
 %admin ALL=(ALL) ALL
@@ -92,6 +94,8 @@ ssh-copy-id -i ~/.ssh/id_rsa $NODE_USER@$NODE_IP
 # Now try logging into the machine, with:   "ssh 'ubuntu@10.1.3.152'"
 # and check to make sure that only the key(s) you wanted were added.
 ```
+> NOTE: If you are on your `localhost` and the command `ssh-copy-id -i ~/.ssh/id_rsa $NODE_USER@$localhost` results in a `$NODE_USER@localhost: Permission denied (publickey)` to get around this error run: `cat ~/.ssh/id_rsa.pub >> /home/$NODE_USER/.ssh/authorized_keys` and continue with the validation.
+
 Confirm target doesn't need password to access to the `ubuntu` session in server:
 ```bash
 ssh $NODE_USER@$NODE_IP
@@ -113,7 +117,7 @@ cp -rfp inventory/sample inventory/$CLUSTER_NAME
 # declare IPs of the ubuntu nodes
 declare -a IPS=($NODE_IP)
 # Update the ansible inventory with the variables related to the nodes
-HOST_PREFIX=$NODES_HOSTNAME_PREFIX CONFIG_FILE=inventory/$CLUSTER_NAME/hosts.yml python3 contrib/inventory_builder/inventory.py ${IPS[@]}
+HOST_PREFIX=$NODE_HOSTNAME_PREFIX CONFIG_FILE=inventory/$CLUSTER_NAME/hosts.yml python3 contrib/inventory_builder/inventory.py ${IPS[@]}
 ```
 Now, to deploy a full cluster, some additional variables may be needed. The configuration file is usually delivered as an external variable to the `ansible-playbook` used for cluster deployment. Create a `deploy_ansible_vars.yaml` file:
 ```bash
@@ -139,13 +143,13 @@ kube_apiserver_port: 6443
 kube_network_node_prefix: 24
 kube_service_addresses: 10.233.0.0/18
 kube_proxy_mode: ipvs
-kube_apiserver_node_port_range: 2000-36767
+kube_apiserver_node_port_range: 30000-36767
 
 # Kubernetes configuration
 kubeadm_control_plane: true
 etcd_kubeadm_enabled: true
 kube_config_dir: /etc/kubernetes
-kube_version: v1.23.1
+kube_version: v1.23.7
 dashboard_enabled: true
 
 # cGroup configuration
@@ -234,7 +238,7 @@ kubectl get pods -n kube-system
 Finally, you should be able to see the Kubernetes version in client and server using:
 ```bash
 kubectl version --short
-# Client Version: v1.23.2
-# Server Version: v1.23.1
+# Client Version: v1.23.7
+# Server Version: v1.23.7
 ```
-Enjoy!
+Enjoy Kubernetes!

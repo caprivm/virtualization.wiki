@@ -87,6 +87,8 @@ The purpose of this section of the Wiki is to explain the installation and confi
 
 2. **[Deploy an 5G Environment using OAI-5GCN and UERANSIM](Deploy-a-5G-Environment-using-UERANSIM-and-OAI-5GCN)**
 
+3. **[Deploy an 5G Environment using OAI-5GCN and an USRP B200 mini](Deploy-an-LTE-Environment-using-OAI-5GCN-and-USRP-B200-mini)**
+
 ## ONF (Open Networking Foundation)
 The purpose of this part of the Wiki is the installation and configuration of ONF tools that are open source and open repositories. The documentation covers, for the moment, the deployment of [VOLTHA](https://opennetworking.org/voltha/).
 

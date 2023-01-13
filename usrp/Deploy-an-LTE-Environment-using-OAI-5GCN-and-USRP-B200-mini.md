@@ -1,6 +1,4 @@
-**caprivm** (jcaviedesv@unal.edu.co)
-
-**jhonny9211** (jatehortua@nttdata.com)
+**caprivm** (jcaviedesv@unal.edu.co), **jhonny9211** (jatehortua@nttdata.com)
 
 **_Updated:_** _January 12, 2023_
 
@@ -51,15 +49,15 @@ The RAN controller was tested on a single server with the next considerations:
 
 SIM Card parameters:
 
-| Parameter             | Value                             | Description                           |
-|-----------------------|-----------------------------------|---------------------------------------|
-| adm                   | 48535313                          | SIM card security code                |
-| imsi                  | 001010000000001                   | PLMN (MCC + MNC) configuration + MSIN |
-| isdn                  | 00000001                          | Phone number of UE                    |
-| acc                   | 0001                              | Security code for the base station    |
-| key                   | fec86ba6eb707ed08905757b1bb44b8f  | Secret key                            |
-| opc                   | C42449363BBAD02B66D16BC975D77CC1  | Operator key                          |
-| spn                   | "OpenAirInterface"                | Service provider name                 |
+| Parameter             | Value                               | Description                           |
+|-----------------------|-------------------------------------|---------------------------------------|
+| adm                   | `48535313`                          | SIM card security code                |
+| imsi                  | `001010000000001`                   | PLMN (MCC + MNC) configuration + MSIN |
+| isdn                  | `00000001`                          | Phone number of UE                    |
+| acc                   | `0001`                              | Security code for the base station    |
+| key                   | `fec86ba6eb707ed08905757b1bb44b8f`  | Secret key                            |
+| opc                   | `C42449363BBAD02B66D16BC975D77CC1`  | Operator key                          |
+| spn                   | `"OpenAirInterface"`                | Service provider name                 |
 
 The scenario included two frequency bands with the following configuration.
 
@@ -679,19 +677,19 @@ Before starting the step-by-step procedure, you should have installed the follow
 
 The 5GCN parameters to connect the RAN are shown in next table.
 
-| Parameter                         | Value                 |
-|-----------------------------------|-----------------------|
-| mcc               |               | 001                   |
-| mnc                               | 01                    |
-| sst                               | 1                     |
-| sd                                | 0x1                   |
-| amf_ip_address                    | 192.168.70.132        |
-| GNB_INTERFACE_NAME_FOR_NG_AMF     | demo-oai              |
-| GNB_IPV4_ADDRESS_FOR_NG_AMF       | 192.168.70.129/26     |
-| GNB_INTERFACE_NAME_FOR_NGU        | demo-oai              |
-| GNB_IPV4_ADDRESS_FOR_NGU          | 192.168.70.129/26     |
-| GNB_PORT_FOR_S1U                  | 2152                  |
-| integrity_algorithms              | ( "nia2", "nia0" )    |
+| Parameter                         | Value                   |
+|-----------------------------------|-------------------------|
+| mcc                               | `001`                   |
+| mnc                               | `01`                    |
+| sst                               | `1`                     |
+| sd                                | `0x1 `                  |
+| amf_ip_address                    | `192.168.70.132`        |
+| GNB_INTERFACE_NAME_FOR_NG_AMF     | `demo-oai`              |
+| GNB_IPV4_ADDRESS_FOR_NG_AMF       | `192.168.70.129/26`     |
+| GNB_INTERFACE_NAME_FOR_NGU        | `demo-oai`              |
+| GNB_IPV4_ADDRESS_FOR_NGU          | `192.168.70.129/26`     |
+| GNB_PORT_FOR_S1U                  | `2152`                  |
+| integrity_algorithms              | `( "nia2", "nia0" )`    |
 
 > **NOTE:** This scenario assumes that the 5G Core is installed on the same server where the RAN Controller is running.
 

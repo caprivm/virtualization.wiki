@@ -1,10 +1,11 @@
 **caprivm** (jcaviedesv@unal.edu.co)
+
 **jhonny9211** (jatehortua@nttdata.com)
 
 **_Updated:_** _January 12, 2023_
 
 # Description
-This page explains all the steps required to connect a 5G NR RAN using the USRP B200 (mini) to a 5G SA CN (Core Network) based on OpenAirInterface (https://openairinterface.org/oai-5g-core-network-project/). This scenario was tested in an infrastructure with the following characteristics.
+This page explains all the steps required to connect a 5G NR RAN using the USRP B200 (mini) to a 5G Stand-Alone Core Network (5G SA CN) based on [OpenAirInterface (OAI)](https://openairinterface.org/oai-5g-core-network-project/). This scenario was tested in an infrastructure with the following characteristics.
 
 ## RAN Minimum Requirements
 The RAN controller was tested on a single server with the next considerations:
@@ -17,8 +18,6 @@ The RAN controller was tested on a single server with the next considerations:
 | Swap (GB)                 | 2                                  |
 | Disk SSD (GB)             | 250                                |
 | Home User                 | ubuntu                             |
-| Docker Version            | Client: 20.10.22, Server: 20.10.22 |
-| Docker Compose Version    | v2.14.2                            |
 | Server Model              | DELL XPS 8940                      |
 | Number of NICs            | 1 (ens160)                         |
 | Kernel                    | LowLatency Kernel                  |
@@ -41,7 +40,7 @@ The configuration used for **Band 78** is shown in the next table:
 | RX Gain               | 110               |
 | RX Attenuation        | 10                |
 
-Consider the following configuration file to use this band when you start the `gNB`. The variable for file name is `gNB_CONFIG_FILE='band78.106PRB.usrpb210.conf'`.
+Consider the following configuration file `gNB_CONFIG_FILE='band78.106PRB.usrpb210.conf'` to use this band when you start the `gNB`.
 
 <p>
 <details>
@@ -339,7 +338,7 @@ The configuration used for **Band 7** is shown in the next table:
 | RX Gain               | 110               |
 | RX Attenuation        | 13                |
 
-Consider the following configuration file to use this band when you start the `gNB`. The variable for file name is `gNB_CONFIG_FILE='band7.106PRB.usrpb210.conf'`.
+Consider the following configuration file `gNB_CONFIG_FILE='band7.106PRB.usrpb210.conf'` to use this band when you start the `gNB`.
 
 <p>
 <details>

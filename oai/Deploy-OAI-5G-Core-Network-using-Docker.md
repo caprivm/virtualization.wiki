@@ -51,9 +51,6 @@ sudo apt upgrade -y
 sudo apt install net-tools python3
 sudo sysctl net.ipv4.conf.all.forwarding=1
 sudo iptables -P FORWARD ACCEPT
-# sudo ip route add $DOCKER_NETWORK via $NODE_IP dev $NODE_MAIN_IF_NAME
-ping 192.168.70.132         # Ping AMF service
-nc -zv 192.168.70.132 80    # Validate connection to a test port
 
 # Pull docker images
 docker pull oaisoftwarealliance/oai-amf:develop
@@ -81,6 +78,9 @@ wget -O ~/oai-cn5g-fed/docker-compose/docker-compose-basic-nrf.yaml https://gitl
 wget -O ~/oai-cn5g-fed/docker-compose/database/oai_db.sql https://gitlab.eurecom.fr/oai/openairinterface5g/-/raw/develop/doc/tutorial_resources/oai_db.sql?inline=false
 chmod +x ~/oai-cn5g-fed/docker-compose/database/oai_db.sql
 ```
+
+> **NOTE:** Before starting Core 5G, you might want to add a user to the AMF database for authentication and authorization. To do this, follow the procedure indicated in the section [Configure a User Subscription Profile](#configure-a-user-subscription-profile).
+
 Modify the cipher type in the file `~/oai-cn5g-fed/docker-compose/docker-compose-basic-nrf.yaml` by `NEA1` to make it compatible with simulators like [UERANSIM](https://github.com/aligungr/UERANSIM):
 ```diff
 @@ -122,32 +122,32 @@ services:
@@ -95,6 +95,12 @@ Modify the cipher type in the file `~/oai-cn5g-fed/docker-compose/docker-compose
 +           - INT_ALGO_LIST=["NIA1", "NIA2"]
 +           - CIPH_ALGO_LIST=["NEA1", "NEA2"]
 ```
+
+Para este ejemplo los parámetros de configuración del core están pensados para conectar una PLMN con la siguiente información:
+
+- MCC
+- MNC
+- APN
 
 ## Run OAI-5GCN
 To run Core 5G, consider the following commands:
@@ -112,6 +118,11 @@ docker ps -a
 # bdacfb26de33   oai-udr:develop          "/bin/bash /openair-…"   5 days ago    Up 8 hours (healthy)   80/tcp                         oai-udr
 # c089f68ca750   mysql:5.7                "docker-entrypoint.s…"   5 days ago    Up 8 hours (healthy)   3306/tcp, 33060/tcp            mysql
 # 30afd9292053   oai-nrf:develop          "/bin/bash /openair-…"   5 days ago    Up 8 hours (healthy)   80/tcp, 9090/tcp               oai-nrf
+```
+Probar la conexión después del despliegue.
+```bash
+ping 192.168.70.132         # Ping AMF service
+nc -zv 192.168.70.132 80    # Validate connection to a test port
 ```
 
 ## Get the `AuthenticationSubscription` Database
@@ -136,7 +147,7 @@ As you can see, the Core 5G deployment brings by default some users loaded in th
 # Configure a User Subscription Profile
 There are two ways to configure the User Subscription Profile:
 1. Pre-configure all the users in the [database file](https://gitlab.eurecom.fr/oai/openairinterface5g/-/raw/develop/doc/tutorial_resources/oai_db.sql). This way when the core network starts it will have all the users.
-2. Add a new user when the core-network is already running using the `mysql` container.
+2. Add a new user when the Core 5G is already running using the `mysql` container.
 
 For the first method, you have to edit the [database file](https://gitlab.eurecom.fr/oai/openairinterface5g/-/raw/develop/doc/tutorial_resources/oai_db.sql) and add or change the entries in table `AuthenticationSubscription`, either remove the already present entries or add a new one like below:
 ```sql
@@ -155,6 +166,6 @@ docker exec -it mysql mysql -u root -p
 mysql> show databases;
 mysql> use oai_db;
 mysql> INSERT INTO `AuthenticationSubscription` (`ueid`, `authenticationMethod`, `encPermanentKey`, `protectionParameterId`, `sequenceNumber`, `authenticationManagementField`, `algorithmId`, `encOpcKey`, `encTopcKey`, `vectorGenerationInHss`, `n5gcAuthMethod`, `rgAuthenticationInd`, `supi`) VALUES
-('208950000000031', '5G_AKA', '0C0A34601D4F07677303652C0462535B', '0C0A34601D4F07677303652C0462535B', '{\"sqn\": \"000000000020\", \"sqnScheme\": \"NON_TIME_BASED\", \"lastIndexes\": {\"ausf\": 0}}', '8000', 'milenage', '63bfa50ee6523365ff14c1f45f88737d', NULL, NULL, NULL, NULL, '208950000000031'),
+('208930100001102', '5G_AKA', '8baf473f2f8fd09487cccbd7097c6862', '8baf473f2f8fd09487cccbd7097c6862', '{\"sqn\": \"000000000000\", \"sqnScheme\": \"NON_TIME_BASED\", \"lastIndexes\": {\"ausf\": 0}}', '8000', 'milenage', '8e27b6af0e692e750f32667a3b14605d', NULL, NULL, NULL, NULL, '208930100001102'),
 ```
 Make sure you edit the `IMSI`, `opc` and `key` according to the settings of your user device.

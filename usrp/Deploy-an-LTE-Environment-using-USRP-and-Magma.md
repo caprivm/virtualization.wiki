@@ -1,6 +1,7 @@
-**caprivm** (jcaviede@nttdata.com)
-
+**caprivm** (jcaviedesv@unal.edu.co)
 **jhonny9211** (jatehortua@nttdata.com)
+
+**_Updated:_** _January 12, 2023_
 
 # Description
 This page explains all the steps required to connect the USRP B200 (mini) to a vEPC based on Magma (https://www.magmacore.org/). The RAN controller was tested on a single-machine with the next considerations:

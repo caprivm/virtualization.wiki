@@ -7,7 +7,21 @@
 # Description
 This page explains all the steps required to connect a 5G NR RAN using the USRP B200 (mini) to a 5G Stand-Alone Core Network (5G SA CN) based on [OpenAirInterface (OAI)](https://openairinterface.org/oai-5g-core-network-project/). This scenario was tested in an infrastructure with the following characteristics.
 
-## RAN Minimum Requirements
+The contents of the page are:
+- [Description](#description)
+- [RAN Minimum Requirements](#ran-minimum-requirements)
+  - [USRP B200 (mini) Requirements](#usrp-b200-mini-requirements)
+  - [User Equipment (UE) Requirements](#user-equipment-ue-requirements)
+    - [Band 78](#band-78)
+    - [Band 7](#band-7)
+- [Prepare the Scenario](#prepare-the-scenario)
+  - [Prerequisites](#prerequisites)
+- [Write the SIM Card](#write-the-sim-card)
+- [Build and Install UHD from Source](#build-and-install-uhd-from-source)
+- [Deploy the RAN (gNB)](#deploy-the-ran-gnb)
+- [Troubleshooting](#troubleshooting)
+
+# RAN Minimum Requirements
 The RAN controller was tested on a single server with the next considerations:
 
 | Feature                   | Value                              |
@@ -23,6 +37,29 @@ The RAN controller was tested on a single server with the next considerations:
 | Kernel                    | LowLatency Kernel                  |
 
 > **NOTE:** The server has a Serial/USB converter MA-8910P.
+
+## USRP B200 (mini) Requirements
+- The **USRP** used for the scenario is the [Ettus Research USRP B200 mini](https://www.ettus.com/all-products/usrp-b200mini-i-2/) with USB 3.0 port.
+- The **Antennas** connected to the USRP are VERT2450 model.
+- The **UHD Version** is `v4.3.0`.
+
+## User Equipment (UE) Requirements
+- The **UE** used is a Google Pixel 6a - International Model. 
+- The **5G SIM Card** used is a [Open cells SIM card](https://open-cells.com/index.php/sim-cards/).
+- The **Card Reader** (Smart IO - SIO PL2303) is used for writing information into the SIM.
+- The **SIM Programming** use [`uiccsim` software](https://open-cells.com/index.php/uiccsim-programing/) for writing information.
+
+SIM Card parameters:
+
+| Parameter             | Value                             | Description                           |
+|-----------------------|-----------------------------------|---------------------------------------|
+| adm                   | 48535313                          | SIM card security code                |
+| imsi                  | 001010000000001                   | PLMN (MCC + MNC) configuration + MSIN |
+| isdn                  | 00000001                          | Phone number of UE                    |
+| acc                   | 0001                              | Security code for the base station    |
+| key                   | fec86ba6eb707ed08905757b1bb44b8f  | Secret key                            |
+| opc                   | C42449363BBAD02B66D16BC975D77CC1  | Operator key                          |
+| spn                   | "OpenAirInterface"                | Service provider name                 |
 
 The scenario included two frequency bands with the following configuration.
 
@@ -622,29 +659,6 @@ log_config :
 </details>
 </p>
 
-### USRP B200 Mini Requirements
-- The **USRP** used for the scenario is the [Ettus Research USRP B200 mini](https://www.ettus.com/all-products/usrp-b200mini-i-2/) with USB 3.0 port.
-- The **Antennas** connected to the USRP are VERT2450 model.
-- The **UHD Version** is `v4.3.0`.
-
-### User Equipment (UE) Requirements
-- The **UE** used is a Google Pixel 6a - International Model. 
-- The **5G SIM Card** used is a [Open cells SIM card](https://open-cells.com/index.php/sim-cards/).
-- The **Card Reader** (Smart IO - SIO PL2303) is used for writing information into the SIM.
-- The **SIM Programming** use [`uiccsim` software](https://open-cells.com/index.php/uiccsim-programing/) for writing information.
-
-SIM Card parameters:
-
-| Parameter             | Value                             | Description                           |
-|-----------------------|-----------------------------------|---------------------------------------|
-| adm                   | 48535313                          | SIM card security code                |
-| imsi                  | 001010000000001                   | PLMN (MCC + MNC) configuration + MSIN |
-| isdn                  | 00000001                          | Phone number of UE                    |
-| acc                   | 0001                              | Security code for the base station    |
-| key                   | fec86ba6eb707ed08905757b1bb44b8f  | Secret key                            |
-| opc                   | C42449363BBAD02B66D16BC975D77CC1  | Operator key                          |
-| spn                   | "OpenAirInterface"                | Service provider name                 |
-
 # Prepare the Scenario
 Initially, the USRP model that is used to distinguish _known issues_ that happens is identified. Errors can be minimized by correctly adjusting the physical conditions of the radio equipment when it is used. It should be noted that parameters such as temperature, distance between the RAN equipments, possible sources of interference, location of the antennas or type of antenna, can affect the performance of the scenario. Therefore, it is good practice to perform a **careful initial calibration**. If parameters are used that exceed the capabilities of the equipment, the radio frequency system of the USRP could be damaged.
 
@@ -658,6 +672,28 @@ For this scenario, it was considered that for **Mobile Networks** a relatively h
 We have identified that one way to reduce this interference is to modify the attenuation and gain parameters, without affecting the power. You should avoid modifying these parameters randomly, and proportionally lower the reception parameters.
 
 The last thing is not to modify the power parameters of the device. These parameters are found in the USRP Tx/Rx module specifications. Although the UHD is programmed to prevent this from happening, when making changes to the UHD version of each device depending on the type of application, the power parameter can be forced to vary and cause damage.
+
+## Prerequisites
+Before starting the step-by-step procedure, you should have installed the following tools. You can check the adjacent links if you haven't already:
+- [Deploy OAI-5GCN using Docker](Deploy-OAI-5G-Core-Network-using-Docker)
+
+The 5GCN parameters to connect the RAN are shown in next table.
+
+| Parameter                         | Value                 |
+|-----------------------------------|-----------------------|
+| mcc               |               | 001                   |
+| mnc                               | 01                    |
+| sst                               | 1                     |
+| sd                                | 0x1                   |
+| amf_ip_address                    | 192.168.70.132        |
+| GNB_INTERFACE_NAME_FOR_NG_AMF     | demo-oai              |
+| GNB_IPV4_ADDRESS_FOR_NG_AMF       | 192.168.70.129/26     |
+| GNB_INTERFACE_NAME_FOR_NGU        | demo-oai              |
+| GNB_IPV4_ADDRESS_FOR_NGU          | 192.168.70.129/26     |
+| GNB_PORT_FOR_S1U                  | 2152                  |
+| integrity_algorithms              | ( "nia2", "nia0" )    |
+
+> **NOTE:** This scenario assumes that the 5G Core is installed on the same server where the RAN Controller is running.
 
 # Write the SIM Card
 The SIM Card reader must be located to verify that it's correctly installed on the server:

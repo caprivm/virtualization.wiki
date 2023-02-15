@@ -35,7 +35,7 @@ Before executing the step-by-step of this guide, it is important that in the ser
 # Deploy the OAI-5GCN on Kubernetes
 To install OAI-5GCN with Helm Charts, you have to follow an official documentation from the [GitLab page](https://gitlab.eurecom.fr/oai/cn5g/oai-cn5g-fed/-/blob/master/docs/DEPLOY_SA5G_HC.md). The result of this step-by-step guide is the installation of a 5G Core based on OpenAirInterface with the following architecture.
 
-![OAI-5GCN architecture](https://raw.githubusercontent.com/caprivm/virtualization/master/docs/images/oai-5gcn_architecture.PNG)
+![OAI-5GCN architecture](https://raw.githubusercontent.com/caprivm/virtualization/master/docs/images/oai-5gcn_architecture.png)
 
 ## Deploy the OAI-5GCN
 Download the repository where the Helm Charts are available, inspect the `values.yaml` file and install.

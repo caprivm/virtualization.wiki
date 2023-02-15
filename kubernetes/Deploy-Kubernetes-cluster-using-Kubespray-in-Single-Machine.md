@@ -1,6 +1,6 @@
 **caprivm** (jcaviedesv@unal.edu.co)
 
-**_Updated:_** _January 2, 2023_
+**_Updated:_** _January 25, 2023_
 
 # Description
 This page explains how to deploy a Kubernetes Cluster on a single server using [Kubespray](https://kubespray.io/#/). It is important to note that the same server will serve as control-plane, master and worker (this is the reason why is a single server deployment). The server used for the deployment has the following sizing:
@@ -23,21 +23,25 @@ The contents of the page are:
   - [Config the server](#config-the-server)
   - [Deploy the cluster](#deploy-the-cluster)
   - [Verify the deployment](#verify-the-deployment)
+- [Troubleshooting](#troubleshooting)
+  - [Missing sudo password](#missing-sudo-password)
 
 # Prerequisites
-Before executing the step-by-step of this guide, it is important that in the server that you have to install the cluster, you have the cluster management tools installed:
+Before executing the step-by-step of this guide, it is important that in the server that you have to install the cluster, you have the cluster management tools installed.
 - [Intall `kubectl`](Install-Kubernetes-Control-Client)
 - [Install `helm`](Install-Helm-Client)
 
 ## Environment Variables
-The list of environment variables used for this implementation are summarized in the following `exports`:
-```bash
-export NODE_USER="ubuntu"
-export NODE_HOSTNAME_PREFIX="kubernetes"
-export NODE_IP="10.1.3.152"
-export KUBESPRAY_TAG="v2.19.1"
-export CLUSTER_NAME="myk8s-cluster"
-```
+The list of environment variables used for this implementation are summarized in the following table.
+
+| **Variable**            | **Value**           |
+|-------------------------|---------------------|
+| `NODE_USER`             | `ubuntu`            |
+| `NODE_HOSTNAME_PREFIX`  | `kubernetes`        |
+| `NODE_IP`               | `10.1.3.152`        |
+| `KUBESPRAY_TAG`         | `v2.19.1`           |
+| `CLUSTER_NAME`          | `myk8s-cluster`     |
+
 > **NOTE:** Replace or configure each of the variables according to your environment.
 
 # Deploy the Kubernetes Cluster on Single Server
@@ -111,7 +115,7 @@ Clone and configure the Kubespray repository:
 cd && git clone https://github.com/kubernetes-sigs/kubespray.git ~/kubespray
 cd ~/kubespray && git checkout tags/$KUBESPRAY_TAG -b $KUBESPRAY_TAG
 # Install dependencies from requirements.txt
-sudo pip3 install -r requirements.txt
+pip3 install -r requirements.txt
 # Copy inventory/sample as inventory/$CLUSTER_NAME
 cp -rfp inventory/sample inventory/$CLUSTER_NAME
 # declare IPs of the ubuntu nodes
@@ -242,3 +246,21 @@ kubectl version --short
 # Server Version: v1.23.7
 ```
 Enjoy Kubernetes!
+
+# Troubleshooting
+This section provides some known bugs in the tool that have been covered before.
+
+## Missing sudo password
+When you execute the next commands, it is possible that you will be facing with this issue: `Missing sudo password`.
+```bash
+# Commands that you should have executed
+cd ~/kubespray
+ansible-playbook -b -i inventory/$CLUSTER_NAME/hosts.yml cluster.yml --user $NODE_USER -e @inventory/$CLUSTER_NAME/deploy_ansible_vars.yaml
+```
+If yes, install the `sshpass` package and retry the `ansible-playbook` command with the `-kK` flag.
+```bash
+# Solution
+sudo apt update
+sudo apt install sshpass
+ansible-playbook -b -i inventory/$CLUSTER_NAME/hosts.yml cluster.yml -kK --user $NODE_USER -e @inventory/$CLUSTER_NAME/deploy_ansible_vars.yaml
+```

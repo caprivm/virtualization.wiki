@@ -1,4 +1,16 @@
-**caprivm** (jcaviede@nttdata.com)
+**caprivm** (jcaviedesv@unal.edu.co)
+
+**_Updated:_** _February 14, 2023_
+
+The contents of the page are:
+- [Description](#description)
+- [Prerequisites](#prerequisites)
+  - [Install the `gtp5g` Kernel Module](#install-the-gtp5g-kernel-module)
+  - [Environment Variables](#environment-variables)
+- [Deploy the free5GC on Kubernetes](#deploy-the-free5gc-on-kubernetes)
+  - [Deploy free5GC](#deploy-free5gc)
+- [Access to Free5GC Web-UI](#access-to-free5gc-web-ui)
+  - [Add a Subscriber using Free5GC Web-UI](#add-a-subscriber-using-free5gc-web-ui)
 
 # Description
 This page explains all the steps required to deploy [free5GC](https://www.free5gc.org/) using Helm Charts. As it says in the official page (https://www.free5gc.org/), "The free5GC is an open-source project for 5th generation (5G) mobile core networks. The ultimate goal of this project is to implement the 5G core network (5GC) defined in 3GPP Release 15 (R15) and beyond". The software it was tested on is:
@@ -16,16 +28,6 @@ This page explains all the steps required to deploy [free5GC](https://www.free5g
 | Kubernetes Version        | Client: v1.22.1, Server: v1.21.2  |
 | Helm Version              | v3.8.2+g6e3701e                   |
 | Number of NICs            | 2 (ens160, ens192)                |
-
-The contents of the page are:
-- [Description](#description)
-- [Prerequisites](#prerequisites)
-  - [Install the `gtp5g` Kernel Module](#install-the-gtp5g-kernel-module)
-  - [Environment Variables](#environment-variables)
-- [Deploy the free5GC Solution using Helm Charts](#deploy-the-free5gc-solution-using-helm-charts)
-  - [Deploy free5GC](#deploy-free5gc)
-- [Access to Free5GC Web-UI](#access-to-free5gc-web-ui)
-  - [Add a Subscriber using Free5GC Web-UI](#add-a-subscriber-using-free5gc-web-ui)
 
 # Prerequisites
 Before executing the step-by-step of this guide, it is important to install the next tools:
@@ -67,7 +69,7 @@ export KUBERNETES_SINGLE_NODE_IP="10.1.3.152"
 ```
 > **NOTE:** Replace or configure each of the variables according to your environment.
 
-# Deploy the free5GC Solution using Helm Charts
+# Deploy the free5GC on Kubernetes
 To install free5GC with Helm Charts, you have to follow an official documentation from the [Orange-OpenSource project](https://github.com/Orange-OpenSource). The result of this step-by-step guide is the installation of a 5GC based on free5GC with the following architecture:
 
 ![Free5GC architecture](https://raw.githubusercontent.com/caprivm/virtualization/master/docs/images/Free5GC-Architecture.PNG)

@@ -1,6 +1,6 @@
 **caprivm** (jcaviedesv@unal.edu.co)
 
-**_Updated:_** _January 2, 2023_
+**_Updated:_** _January 25, 2023_
 
 On this home page you will find an index of documentation that addresses the installation, configuration or operation of different virtualization tools for **experimental or academic purposes**. 
 
@@ -73,7 +73,7 @@ The purpose of this part of the Wiki is to explain the installation and configur
 ## 5G Tools Documentation
 The purpose of this section of the Wiki is to explain the installation and configuration of tools that are commonly used for the implementation of a 5G core, including simulation tools that allow to test the core.
 
-1. **[Deploy the free5GC on Kubernetes](Deploy-free5GC-using-Helm-Charts)**
+1. **[Deploy the free5GC 5G Core using Helm Charts](Deploy-free5GC-using-Helm-Charts)**
 
 2. **[Install the UERANSIM emulator](Install-UERANSIM-UE-and-gNB)**
 

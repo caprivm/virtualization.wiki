@@ -13,6 +13,7 @@ Content
   - [Verify the deployment](#verify-the-deployment)
 - [Troubleshooting](#troubleshooting)
   - [Missing sudo password](#missing-sudo-password)
+  - [Reset the Kubernetes Cluster](#reset-the-kubernetes-cluster)
 
 # Introduction
 This page explains how to deploy a Kubernetes Cluster on a single server using [Kubespray](https://kubespray.io/#/). As the [official documentation of Kubernetes](https://kubernetes.io/docs/setup/production-environment/tools/) says, **Kubespray** is another way to deploy a cluster in a _Production_ environment. Broadly speaking, **Kubespray** is a composition of `ansible` playbooks, inventory, provisioning tools, and domain knowledge for generic OS/Kubernetes clusters configuration management tasks. You can reach out to the community on [Slack channel](https://kubernetes.slack.com/?redir=%2Fmessages%2Fkubespray%2F). It is important to note that, in this case, the same server will serve as control-plane, master and worker (this is the reason why is a single server deployment).
@@ -113,7 +114,7 @@ ssh-copy-id -i ~/.ssh/id_rsa $NODE_USER@$NODE_IP
 ```
 > :pushpin: If you are on your `localhost` and the command `ssh-copy-id -i ~/.ssh/id_rsa $NODE_USER@$localhost` results in a `$NODE_USER@localhost: Permission denied (publickey)` to get around this error run: `cat ~/.ssh/id_rsa.pub >> /home/$NODE_USER/.ssh/authorized_keys` and continue with the validation. Don't forget to confirm that target doesn't need password to access to the `root` session in server.
 
-Clone and configure the Kubespray repository:
+Clone and configure the Kubespray repository.
 ```bash
 # Clone Kubespray repository
 cd && git clone https://github.com/kubernetes-sigs/kubespray.git ~/kubespray
@@ -183,7 +184,7 @@ upstream_dns_servers:
 # Swap configuration
 disable_swap: true
 ```
-An example of all the variables you can use to deploy a cluster is found in the path `~/kubespray/inventory/cisco-bpa-cluster/group_vars/all/all.yml`.
+An example of all the variables you can use to deploy a cluster is found in the path `~/kubespray/inventory/$CLUSTER_NAME/group_vars/all/all.yml`.
 
 > :bulb: If you have your Kubernetes nodes behind a [Proxy](https://umbrella.cisco.com/blog/what-is-a-proxy-server#:~:text=A%20proxy%20server%20acts%20just,and%20the%20requested%20web%20address.), you can add it as variables to the `deploy_ansible_vars.yaml` file. Below is an example of what the variables would look like if a _Proxy_ existed in the environment used as reference.
 > ```yaml
@@ -199,9 +200,9 @@ Just to verify, you can check what the configuration file looks like using `cat 
 all:
   hosts:
     k8s-node1:
-      ansible_host: 10.221.242.163
-      ip: 10.221.242.163
-      access_ip: 10.221.242.163
+      ansible_host: $NODE_IP
+      ip: $NODE_IP
+      access_ip: $NODE_IP
   children:
     kube_control_plane:
       hosts:
@@ -221,7 +222,7 @@ all:
 ```
 
 ## Deploy the cluster
-Now deploy the Kubernetes cluster using:
+Now deploy the Kubernetes cluster using the next command. Remember to have activated your Python virtual environment created in previous steps with the name `venv`.
 ```bash
 cd ~/kubespray
 ansible-playbook --ask-become-pass -b -i inventory/$CLUSTER_NAME/hosts.yml --become-user=$NODE_USER -e @inventory/$CLUSTER_NAME/deploy_ansible_vars.yaml cluster.yml
@@ -280,4 +281,11 @@ If yes, install the `sshpass` package and retry the `ansible-playbook` command w
 sudo apt update
 sudo apt install sshpass
 ansible-playbook --ask-become-pass -b -i inventory/$CLUSTER_NAME/hosts.yml -kK --become-user $NODE_USER -e @inventory/$CLUSTER_NAME/deploy_ansible_vars.yaml cluster.yml
+```
+
+## Reset the Kubernetes Cluster
+If something happens during the installation, the result is not as expected, or simply the `pods` of the `kube-system` namespace are never `Running`, you can **reset** the cluster installation using the following command. Remember to have activated your Python virtual environment created in previous steps with the name `venv`.
+```bash
+cd ~/kubespray
+ansible-playbook --ask-become-pass -b -i inventory/$CLUSTER_NAME/hosts.yml --become-user=$NODE_USER -e @inventory/$CLUSTER_NAME/deploy_ansible_vars.yaml reset.yml
 ```

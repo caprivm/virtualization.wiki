@@ -1,6 +1,6 @@
 **caprivm** (jcaviedesv@unal.edu.co), **jhonny9211** (jatehortua@nttdata.com)
 
-**_Updated:_** _January 12, 2023_
+**_Updated:_** _January 31, 2023_
 
 # Description
 This page explains all the steps required to connect a 5G NR RAN using the USRP B200 (mini) to a 5G Stand-Alone Core Network (5G SA CN) based on [OpenAirInterface (OAI)](https://openairinterface.org/oai-5g-core-network-project/). This scenario was tested in an infrastructure with the following characteristics.
@@ -32,7 +32,7 @@ The RAN controller was tested on a single server with the next considerations:
 | Home User                 | ubuntu                             |
 | Server Model              | DELL XPS 8940                      |
 | Number of NICs            | 1 (ens160)                         |
-| Kernel                    | LowLatency Kernel                  |
+| Kernel                    | 5.15.0-58-lowlatency               |
 
 > **NOTE:** The server has a Serial/USB converter MA-8910P.
 
@@ -64,16 +64,16 @@ The scenario included two frequency bands with the following configuration.
 ### Band 78
 The configuration used for **Band 78** is shown in the next table:
 
-| Feature               | Value             |
-|-----------------------|-------------------|
-| Frecuency             | 3619.200 MHz      |
-| NR-ARFCN Downlink     | 641280            |
-| NR-ARFCN Uplink       | 640008            |
-| Bandwidth             | 106 PRB           |
-| TX PWR                | -27               |
-| TX Attenuation        | 10                |
-| RX Gain               | 110               |
-| RX Attenuation        | 10                |
+| Feature                 | Value               |
+|-------------------------|---------------------|
+| Frecuency (MHz)         | `3619.200`          |
+| NR-ARFCN Downlink (kHz) | `641280`            |
+| NR-ARFCN Uplink (kHz)   | `640008`            |
+| Bandwidth (PRB)         | `106`               |
+| TX PWR (dBm)            | `-27`               |
+| TX Attenuation (dB)     | `10`                |
+| RX Gain (dB)            | `110`               |
+| RX Attenuation (dB)     | `10`                |
 
 Consider the following configuration file `gNB_CONFIG_FILE='band78.106PRB.usrpb210.conf'` to use this band when you start the `gNB`.
 
@@ -81,7 +81,7 @@ Consider the following configuration file `gNB_CONFIG_FILE='band78.106PRB.usrpb2
 <details>
 <summary>band78.106PRB.usrpb210.conf</summary>
 
-```
+```c++
 Active_gNBs = ( "gNB-OAI");
 # Asn1_verbosity, choice in: none, info, annoying
 Asn1_verbosity = "none";
@@ -379,7 +379,7 @@ Consider the following configuration file `gNB_CONFIG_FILE='band7.106PRB.usrpb21
 <details>
 <summary>band7.106PRB.usrpb210.conf</summary>
 
-```
+```c++
 Active_gNBs = ( "gNB-OAI");
 # Asn1_verbosity, choice in: none, info, annoying
 Asn1_verbosity = "none";
@@ -677,19 +677,19 @@ Before starting the step-by-step procedure, you should have installed the follow
 
 The 5GCN parameters to connect the RAN are shown in next table.
 
-| Parameter                         | Value                   |
-|-----------------------------------|-------------------------|
-| mcc                               | `001`                   |
-| mnc                               | `01`                    |
-| sst                               | `1`                     |
-| sd                                | `0x1 `                  |
-| amf_ip_address                    | `192.168.70.132`        |
-| GNB_INTERFACE_NAME_FOR_NG_AMF     | `demo-oai`              |
-| GNB_IPV4_ADDRESS_FOR_NG_AMF       | `192.168.70.129/26`     |
-| GNB_INTERFACE_NAME_FOR_NGU        | `demo-oai`              |
-| GNB_IPV4_ADDRESS_FOR_NGU          | `192.168.70.129/26`     |
-| GNB_PORT_FOR_S1U                  | `2152`                  |
-| integrity_algorithms              | `( "nia2", "nia0" )`    |
+| Parameter                           | Value                   |
+|-------------------------------------|-------------------------|
+| `mcc`                               | `001`                   |
+| `mnc`                               | `01`                    |
+| `sst`                               | `1`                     |
+| `sd`                                | `0x1 `                  |
+| `amf_ip_address`                    | `192.168.70.132`        |
+| `GNB_INTERFACE_NAME_FOR_NG_AMF`     | `demo-oai`              |
+| `GNB_IPV4_ADDRESS_FOR_NG_AMF`       | `192.168.70.129/26`     |
+| `GNB_INTERFACE_NAME_FOR_NGU`        | `demo-oai`              |
+| `GNB_IPV4_ADDRESS_FOR_NGU`          | `192.168.70.129/26`     |
+| `GNB_PORT_FOR_S1U`                  | `2152`                  |
+| `integrity_algorithms`              | `( "nia2", "nia0" )`    |
 
 > **NOTE:** This scenario assumes that the 5G Core is installed on the same server where the RAN Controller is running.
 
@@ -753,7 +753,7 @@ sudo ./nr-softmodem --sa -E --continuous-tx -O $gNB_CONFIG_FILE
 
 # Troubleshooting
 Some UE level suggestions for the attach:
-- The UE must have the APN configured and it must match the one specified in the Core. By default, OAI (OpenAirInterface) define the APN (or `DNN_0`) as `oai`. In a 5G phone, by preference you should specify the "Bearer" as NR. This parameter is defined in the APN configuration itself.
+- The UE must have the APN configured and it must match the one specified in the Core. By default, OAI (OpenAirInterface) define the APN (or `DNN_0`) as `oai`. In a 5G UE, by preference you should specify the "Bearer" as NR. This parameter is defined in the APN configuration itself.
 - Verify the operating bands of the UE. Depending on the model, the 5G scenario may fail if it does not support the configured bands.
 - Always try to attach by turning on/off Airplane mode. If it is done through _search networks_, it usually takes more time (although it still works).
 - An important parameter in the attach is the PRB (Physical Resource Blocks). Many times the UE does not see the Mobile Network if a very high or very low PRB is used.

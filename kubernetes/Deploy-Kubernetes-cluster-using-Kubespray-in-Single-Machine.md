@@ -11,6 +11,8 @@ Content
   - [Config the server](#config-the-server)
   - [Deploy the cluster](#deploy-the-cluster)
   - [Verify the deployment](#verify-the-deployment)
+- [Troubleshooting](#troubleshooting)
+  - [Missing sudo password](#missing-sudo-password)
 
 # Introduction
 This page explains how to deploy a Kubernetes Cluster on a single server using [Kubespray](https://kubespray.io/#/). As the [official documentation of Kubernetes](https://kubernetes.io/docs/setup/production-environment/tools/) says, **Kubespray** is another way to deploy a cluster in a _Production_ environment. Broadly speaking, **Kubespray** is a composition of `ansible` playbooks, inventory, provisioning tools, and domain knowledge for generic OS/Kubernetes clusters configuration management tasks. You can reach out to the community on [Slack channel](https://kubernetes.slack.com/?redir=%2Fmessages%2Fkubespray%2F). It is important to note that, in this case, the same server will serve as control-plane, master and worker (this is the reason why is a single server deployment).
@@ -261,3 +263,21 @@ kubectl version --short
 # Server Version: v1.28.6
 ```
 Enjoy **Kubernetes**! :rocket:
+
+# Troubleshooting
+This section provides some known bugs in the tool that have been covered before.
+
+## Missing sudo password
+When you execute the next commands, it is possible that you will be facing with this issue: `Missing sudo password`.
+```bash
+# Commands that you should have executed
+cd ~/kubespray
+ansible-playbook --ask-become-pass -b -i inventory/$CLUSTER_NAME/hosts.yml --become-user $NODE_USER -e @inventory/$CLUSTER_NAME/deploy_ansible_vars.yaml cluster.yml
+```
+If yes, install the `sshpass` package and retry the `ansible-playbook` command with the `-kK` flag.
+```bash
+# Solution
+sudo apt update
+sudo apt install sshpass
+ansible-playbook --ask-become-pass -b -i inventory/$CLUSTER_NAME/hosts.yml -kK --become-user $NODE_USER -e @inventory/$CLUSTER_NAME/deploy_ansible_vars.yaml cluster.yml
+```
